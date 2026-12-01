@@ -191,7 +191,7 @@ LP Agent 会显示是哪个应用在请求，以及允许后会回到哪里。Cu
 - 你的跟单、跟单设置和跟单日志
 - 任意一个仓位的分享卡片：一个链接，在 App 里打开 LP Agent 的 PnL 卡片，可选图片或视频，带上你的邀请链接，可以直接保存或发到 X
 - 在对话里直接显示你的资产组合卡片（支持显示的应用里；其他应用会收到同样内容的文字）：总价值、PnL、未领取的手续费，以及每个当前仓位的交易对、链、价值、PnL、手续费和是否在区间内。有多个代理钱包时，每个仓位会标出它的代理钱包。
-- 池子和代币：Discover 列表（支持排序和筛选，包括按代币最近 5 分钟、1、6 或 24 小时的涨跌幅找代币）和单个池子的详情
+- 池子和代币：Pools 和 Discover 列表，筛选项和应用里一样，以及单个池子的详情。池子可以按类型（Solana 上的 DLMM、DAMM v2、DLMM Pro；Robinhood Chain 上的 Uniswap V3 或 V4）、计价代币、Robinhood Chain 上的代币化股票，以及流动性、交易量、手续费、基础费率、市值、bin step、有机评分和池龄的最小值和最大值来找。代币可以按最近 5 分钟、1、6 或 24 小时的涨跌幅、交易量及其变化、Fee/TVL、LP 流动性、持有人数、年龄和安全分来找。例如：“和 SOL 配对、流动性至少 $500 的 DLMM Pro 池子”
 
 ### 复盘仓位
 
@@ -256,8 +256,8 @@ LP Agent 会显示是哪个应用在请求，以及允许后会回到哪里。Cu
   | `get_position_history` | 仓位的交易记录 |
   | `review_position` | 仓位为什么赚了或亏了 |
   | `share_position` | 仓位 PnL 分享卡片的链接 |
-  | `discover_pools` | Discover 池子列表，支持排序和筛选 |
-  | `discover_tokens` | Discover 代币列表，含涨跌幅 |
+  | `discover_pools` | 池子列表，排序和筛选和应用里一样，包括池子类型 |
+  | `discover_tokens` | Discover 代币列表，含涨跌幅和应用里的筛选 |
   | `get_pool` | 单个池子的详情 |
   | `estimate_withdraw` | 减仓或平仓能拿回多少 |
   | `open_position` | 开一个新仓位 |

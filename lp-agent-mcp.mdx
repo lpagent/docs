@@ -191,7 +191,7 @@ You can have up to 10 active tokens and connected apps. Make one token per app o
 - Your copies, their settings and the Copy Logs
 - A share card for any of your positions: a link that opens LP Agent's PnL card in the app, as an image or a video, with your invite link, ready to save or post to X
 - Your portfolio as a card right in the chat, in apps that can show it (others get the same as text): total value, PnL, unclaimed fees, and each open position with its pair, chain, value, PnL, fees and whether it is in range. With several agent wallets, each position shows its agent wallet.
-- Pools and tokens: the Discover lists with their sorts and filters, including tokens by how much their price moved in the last 5 minutes, 1, 6 or 24 hours, and one pool's detail
+- Pools and tokens: the Pools and Discover lists with the same filters as the app, and one pool's detail. Pools by type (DLMM, DAMM v2, DLMM Pro on Solana; Uniswap V3 or V4 on Robinhood Chain), quote token, tokenized stocks on Robinhood Chain, and min and max for liquidity, volume, fees, base fee, market cap, bin step, organic score and age. Tokens by how much their price moved in the last 5 minutes, 1, 6 or 24 hours, volume and its change, Fee/TVL, LP liquidity, holders, age and safety score. For example: "DLMM Pro pools paired with SOL, at least $500 of liquidity"
 
 ### Review a position
 
@@ -256,8 +256,8 @@ It searches these docs to answer how-to questions, at any balance.
   | `get_position_history` | A position's transactions |
   | `review_position` | Why a position made or lost money |
   | `share_position` | A link to the PnL share card of a position |
-  | `discover_pools` | Discover's pool list, with sorts and filters |
-  | `discover_tokens` | Discover's token list, with price moves |
+  | `discover_pools` | The pool list, with the app's sorts and filters, pool type included |
+  | `discover_tokens` | Discover's token list, with price moves and the app's filters |
   | `get_pool` | One pool's detail |
   | `estimate_withdraw` | What a withdraw or close would pay out |
   | `open_position` | Open a new position |
