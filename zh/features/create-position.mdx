@@ -3,7 +3,15 @@ title: "创建仓位"
 description: "用单一代币 Zap In 进池子，选好价格区间和策略"
 ---
 
-从[池子](/zh/features/pools)页面或 [Discover](/zh/features/discover) 打开一个池子。右边的面板就是用来添加流动性的。仓位从你的[代理钱包（agent wallet）](/zh/account-and-wallet)开出，所以不会弹出钱包确认窗口。
+从[池子](/zh/features/pools)页面或 [Discover](/zh/features/discover) 打开一个池子。右边的面板就是用来添加流动性的。仓位从你的[代理钱包（agent wallet）](/zh/features/agent-wallets)开出，所以不会弹出钱包确认窗口。
+
+## 用哪个代理钱包出钱
+
+仓位从顶栏里选中的那个代理钱包开出，面板上显示的也是这个钱包的余额。钱从这个代理钱包里出，新仓位也归它。
+
+- 如果顶栏里选中的代理钱包和池子不在同一条链上，就用池子所在链的默认代理钱包（**Main Solana** 或 **Main EVM**）。
+- 面板本身没有代理钱包选择器。想用另一个代理钱包开仓，先在顶栏里选它。
+- 给已有仓位加仓时，总是用持有这个仓位的代理钱包，所以钱不会从一个代理钱包流进另一个代理钱包的仓位。
 
 你的代币还没有池子？可以[自己创建一个](/zh/features/pools#create-a-pool)。
 
@@ -103,7 +111,7 @@ description: "用单一代币 Zap In 进池子，选好价格区间和策略"
 
     ### 3. 确认
 
-    确认卡片会显示 **Swap slippage**（兑换滑点，齿轮图标打开 Settings）、**You deposit**、**Price range**、**Current price** 和 **Signed by: Your agent wallet**。按 **Zap In**。
+    确认卡片会显示 **Swap slippage**（兑换滑点，齿轮图标打开 Settings）、**You deposit**、**Price range**、**Current price** 和 **Signed by: Your agent wallet**，也就是顶栏里选中的那个代理钱包。按 **Zap In**。
 
     交易上链后会响一声提示音，仓位会马上出现在 **Your Positions** 里，显示它的 token ID、你投入了什么和价格区间。价值、手续费和 uPnL 同步完成后才会填上。
   </Tab>

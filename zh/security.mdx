@@ -1,19 +1,19 @@
 ---
 title: "安全"
-description: "你的代理钱包如何受到保护，以及自动化能做什么、不能做什么"
+description: "你的各个代理钱包如何受到保护，以及自动化能做什么、不能做什么"
 ---
 
 ## 谁掌握私钥
 
-你的代理钱包私钥由 [Turnkey](https://www.turnkey.com) 生成和保管。Turnkey 是一家基于安全硬件的钱包基础设施服务商。私钥从不经过 LP Agent 的服务器。
+你的代理钱包私钥由 [Turnkey](https://www.turnkey.com) 生成和保管。Turnkey 是一家基于安全硬件的钱包基础设施服务商。私钥从不经过 LP Agent 的服务器。每个代理钱包都有自己的私钥，全部放在一个属于你的私钥保管库里。
 
-- **钱包归你所有**。你用来登录的钱包或邮箱，就是你私钥保管库的所有者。
-- **私钥你可以随时带走**。你随时都可以[导出私钥](/zh/account-and-wallet)。私钥在 Turnkey 的安全窗口里解密，所以 LP Agent 永远看不到它。
-- **你随时可以离开**。把所有代币提现到任意地址。没有锁仓期。
+- **钱包归你所有**。你用来登录的钱包或邮箱，就是你私钥保管库的所有者，也就拥有里面的每一个代理钱包。
+- **私钥你可以随时带走**。你随时都可以[导出](/zh/account-and-wallet)任意一个代理钱包的私钥。私钥在 Turnkey 的安全窗口里解密，所以 LP Agent 永远看不到它。
+- **你随时可以离开**。把任意代理钱包里的所有代币提现到任意地址。没有锁仓期。
 
 ## 自动化能做什么
 
-要替你开仓、跟单和平仓，需要一把不用每次都问你就能签名的密钥。LP Agent 为此使用一把**独立的、受限的密钥**。它不是你钱包的所有者，而且由钱包服务商强制执行的规则限制了它能签什么。
+要替你开仓、跟单和平仓，需要一把不用每次都问你就能签名的密钥。LP Agent 为此使用一把**独立的、受限的密钥**。它不是你钱包的所有者，而且由钱包服务商强制执行的规则限制了它能签什么。同样的规则适用于你保管库里的每一个代理钱包。
 
 <CardGroup cols={2}>
   <Card title="Solana" icon="sun">
@@ -21,7 +21,8 @@ description: "你的代理钱包如何受到保护，以及自动化能做什么
     - 通过已批准的兑换路由进行兑换（swap）
     - 为 Meteora 推荐计划签署钱包所有权证明，不会转移任何资金
     - SOL 只能在你代理钱包自己的账户之间转移，外加网络小费、兑换路由的手续费和 LP Agent 平台手续费
-    - 禁止直接把代币转出
+    - [转移资金](#在你的代理钱包之间转移资金)只能转到你的其他 Solana 代理钱包，或者存入 Relay 的跨链桥合约
+    - 禁止直接把代币转给任何其他人
     - 禁止代币授权和权限变更
   </Card>
   <Card title="Robinhood Chain、BNB Chain、Elysium" icon="link">
@@ -30,22 +31,32 @@ description: "你的代理钱包如何受到保护，以及自动化能做什么
     - 代币授权只能给 Uniswap（BNB Chain 上是 PancakeSwap）和已批准的兑换路由
     - 这条链的币（ETH、BNB 或 HYPE）的包装和解包（wrap / unwrap）
     - 支付 LP Agent 平台手续费
+    - [转移资金](#在你的代理钱包之间转移资金)只能转到你的其他 EVM 代理钱包，或者存入 Relay 的跨链桥合约
     - 每条链的规则只绑定在这条链上，用的是它自己的合约
   </Card>
 </CardGroup>
 
 **提现和导出私钥始终需要你本人签名**（邮箱账户则需要邮件验证码）。
 
+## 在你的代理钱包之间转移资金
+
+当你点击 **Move**（转移）并确认报价后，LP Agent 会替你签名这笔转移，不会弹出钱包确认。密钥规则只允许转移到你自己的代理钱包：
+
+- **同一条链上**，只能转给你保管库里的另一个代理钱包。
+- **跨链时**，只能存入 Relay 的跨链桥合约。Relay 的报价写明资金到达哪里，LP Agent 在签名之前会检查那是不是你自己的代理钱包。
+
+由 LP Agent 客服发起的转移（显示为 **Started by LP Agent support**）也遵守同样的规则。要把资金转到其他任何地址，请用 **Withdraw**（提现），它需要你本人签名。详见[代理钱包](/zh/features/agent-wallets)。
+
 ## 交易保护
 
 在密钥规则之外，LP Agent 还加了几道由你自己控制的防护：
 
-- **Token filters**（代币过滤），位于 **Settings > Security**：最低市值、24h 交易量和持币地址数，Solana 上还有 Jupiter organic score 下限，以及代币黑名单。不达标的代币会被跳过。详见[设置](/zh/features/settings)。
+- **Token filters**（代币过滤），位于 **Settings > Security**：最低市值、24h 交易量和持币地址数，Solana 上还有 Jupiter organic score 下限，以及代币黑名单。不达标的代币会被跳过。每个代理钱包有自己的过滤设置。详见[设置](/zh/features/settings)。
 - 跟单的 **Meme Protection**（Meme 保护）会跳过可信一侧代币（比如 SOL、USDC、USDT、ETH、WETH、USDG、BNB、WBNB 或 HYPE）几乎为空的仓位。
 - **带 Hook 的 Uniswap V4 池子**默认不跟单，除非你允许。
 - **Max Pool Fee**（Robinhood Chain、BNB Chain、Elysium）会跳过那些每次买入或卖出代币都要抽一大笔的池子，不往里跟单。
 - 在 **BNB Chain** 上，LP Agent 永远不会买入在买入、卖出或转账时收税的代币，也不会买入被标记为貔貅盘（honeypot）的代币。交易通过 PancakeSwap 的 MEV Guard 发送。
-- **Fund protection**（资金保护，仅 Solana）会在你的跟单亏损达到你设定的上限时暂停跟单。
+- **Fund protection**（资金保护，Solana 和 Robinhood Chain）会在某个代理钱包的跟单亏损达到你给它设定的上限时，暂停这个钱包的跟单。每个代理钱包有自己的上限。
 - **止盈和止损**会在你设定的阈值处平仓。
 
 详见[跟单设置](/zh/features/copy-settings)和[管理你的跟单](/zh/features/copy-management)。

@@ -3,7 +3,16 @@ title: "管理你的跟单"
 description: "Copied Wallets、Analysis、Copy Logs，以及会暂停跟单的保护机制"
 ---
 
-顶部菜单里的 **Copy LP** 页面有三个标签页：**Copied Wallets**（已跟单钱包）、**Analysis**（分析）和 **Copy Logs**（跟单日志）。在 EVM 账户上，这个页面显示你在顶部 **Chain** 菜单里选的网络（Robinhood Chain、BNB Chain 或 Elysium）。
+顶部菜单里的 **Copy LP** 页面有三个标签页：**Copied Wallets**（已跟单钱包）、**Analysis**（分析）和 **Copy Logs**（跟单日志）。
+
+这个页面一次只显示一个[代理钱包](/zh/features/agent-wallets)：就是你在顶部代理选择器里选中的那个。三个标签页都只包含这个代理执行的跟单。想看另一个代理的跟单，就在顶部选那个代理。比如选中 **Whale A** 时，你看到的是 Whale A 的跟单、收益和日志，不会有 **Main Solana** 的内容。
+
+<Frame>
+  ![一个代理钱包的 Copy LP 页面](/images/app/copy-agents-filter.png)
+  <em>Copy LP 页面显示顶部所选的代理钱包。示例数据（Example data）。</em>
+</Frame>
+
+对 EVM 代理钱包来说，**Copied Wallets** 会把它在所有 EVM 网络上的跟单列在一起，每一行标着它的网络。**Analysis** 和 **Copy Logs** 显示你在顶部 **Chain** 菜单里选的网络（Robinhood Chain、BNB Chain 或 Elysium）。
 
 ## Copied Wallets
 
@@ -16,7 +25,7 @@ description: "Copied Wallets、Analysis、Copy Logs，以及会暂停跟单的�
 
 | 列 | 显示内容 |
 | --- | --- |
-| **Wallet** | 你的标签和钱包地址。点击打开跟单设置。 |
+| **Wallet** | 你的标签和钱包地址，下面还有执行这笔跟单的代理钱包（**Agent: Whale A**）及其地址。点击打开跟单设置。 |
 | **Copy size** | 例如 "10% of each position, up to 2 SOL"（每个仓位的 10%，最多 2 SOL），以及任何池子类型筛选。 |
 | **Auto exit** | 你的止盈和止损，或者 Off。 |
 | **Positions** | 从这个钱包跟单开了多少个仓位。 |
@@ -29,7 +38,7 @@ description: "Copied Wallets、Analysis、Copy Logs，以及会暂停跟单的�
 行菜单里有 **Edit settings**、**View portfolio**、**Copy address** 和 **Stop copying**。**Find Smart LP** 会带你去排行榜。
 
 - **Pause**（关掉开关）：这个钱包的任何操作都不会被跟，**包括平仓**。你现有的跟单仓位保持开着，保留各自的止盈和止损。
-- **Stop copying**：把这个钱包从你的列表里移除。已经跟单的仓位会一直开着，直到你自己平仓。
+- **Stop copying**：把这个钱包从你的列表里移除。已经跟单的仓位会一直留在那个代理钱包里开着，直到你自己平仓。
 
 ## Analysis
 
@@ -38,6 +47,7 @@ description: "Copied Wallets、Analysis、Copy Logs，以及会暂停跟单的�
   <em>每个已跟单钱包的总盈亏、手续费收益和累计盈亏。示例数据。</em>
 </Frame>
 
+- Analysis 只包含顶部所选的代理钱包。每个代理的收益分开统计，所以你可以来回切换，对比 **Whale A** 和 **Main Solana**。
 - 选择时间范围：**7D**、**1M**（默认）、**3M**、**1Y**、**YTD** 或 **ALL**。
 - 顶部卡片显示 **Total PnL**、**Fees earned** 和 **Copies opened**。
 - 图表显示每个已跟单钱包的累计盈亏。把鼠标悬停在图例里的名字上，可以高亮它的曲线。
@@ -47,7 +57,7 @@ description: "Copied Wallets、Analysis、Copy Logs，以及会暂停跟单的�
 
 ## Copy Logs
 
-Copy Logs 记录最近 7 天里有动静的每一次跟单：开了的、平了的，还有没发生的那些以及原因。
+Copy Logs 记录顶部所选代理钱包在最近 7 天里有动静的每一次跟单：开了的、平了的，还有没发生的那些以及原因。
 
 <Frame>
   ![Copy Logs](/images/app/rh-copy-logs.jpg)
@@ -100,7 +110,7 @@ Copy Logs 记录最近 7 天里有动静的每一次跟单：开了的、平了�
 
 开启 Smart Token Retention 时，卖掉被保留的代币就是这次跟单的换回（swap back）。如果卖不掉，这次跟单会显示 **Tokens left in wallet**，并带 **Swap to SOL** 按钮（或换成这条链的币）。
 
-如果你的代理钱包资金不够，Copy Logs 顶部会有一个横幅，告诉你现在有多少、上一次跟单需要多少，以及有多少跟单没开出来。
+如果这个代理钱包资金不够，Copy Logs 顶部会有一个横幅，告诉你它现在有多少、上一次跟单需要多少，以及有多少跟单没开出来。给这个代理补钱：直接充值，或者用 **Move** 从你的另一个代理转入。
 
 ### 展开一行
 
@@ -112,26 +122,30 @@ Copy Logs 记录最近 7 天里有动静的每一次跟单：开了的、平了�
 
 ## 会暂停跟单的保护机制
 
-### 资金保护（Solana）
+### 资金保护
 
 <Frame>
   ![资金保护横幅](/images/app/sol-fund-protection.png)
   <em>资金保护：跟单亏损达到你的上限时暂停跟单</em>
 </Frame>
 
-当你跟单仓位的亏损达到上限时，资金保护会暂停新的跟单。
+当某个代理钱包的跟单仓位亏损达到上限时，资金保护会暂停这个代理上的新跟单。
 
-- Solana 账户默认开启，上限为 **净资产的 20%**。BNB Chain 和 Elysium 没有亏损上限。
-- 按 **Edit** 修改 **Max loss from peak**（距峰值最大亏损）。保存时，这个百分比会按当天的净资产换算成一个固定的 SOL 数量，计数重新开始。
+- **每个代理钱包有自己的上限和自己的计数。** 一个代理触发上限，只停它自己的跟单。比如 **Whale A** 触发上限后，**Main Solana** 照常跟单。
+- 它在 Solana 和 Robinhood Chain 上运行。BNB Chain 和 Elysium 没有亏损上限。
+- 在 Solana 上默认开启，上限为 **净资产的 20%**。在 Robinhood Chain 上默认关闭，要你自己设一个上限。没开的代理会列在 **Off for these agents: their copies have no loss limit**（以下代理未开启：它们的跟单没有亏损上限）下面，每个都带一个开启按钮。
+- Copy LP 页面显示顶部所选代理钱包的资金保护。每张卡片都写明代理的名字、网络和地址。
+- 按 **Edit** 修改 **Max loss from peak**（距峰值最大亏损）。保存时，这个百分比会按这个代理当天的净资产换算成一个固定数量（Solana 上是 SOL，Robinhood Chain 上是 ETH），计数重新开始。
+- 用 **Move** 往这个代理转入或转出资金，不算亏损也不算盈利。上限会重新计算，保持占代理里资金的同样比例。
 - 亏损 **只计算已平仓的跟单仓位**，从设置上限以来的峰值开始算。
-- 达到上限时，横幅显示 **Stopped**：新的开仓、加仓、复投和再平衡都会被拦，但 **退出仍会跟随你的带单钱包**。Copy Logs 显示 **Loss limit reached**。
+- 达到上限时，卡片显示 **Stopped**：这个代理上新的开仓、加仓、复投和再平衡都会被拦，但 **退出仍会跟随你的带单钱包**。Copy Logs 显示 **Loss limit reached**。
 - 按 **Resume** 用同样的上限和全新的计数重新开始。**Turn off** 会移除上限。
 
 ### 钱包没钱时自动暂停
 
-如果因为代理钱包没资金或没 Gas，跟单一直失败，LP Agent 会暂停你那些钱包的跟单，免得失败的尝试越堆越多。如果代理钱包长时间一直没钱，也会同样被暂停。这些钱包会移到 **Paused**，如果你开了通知，还会收到一条推送通知。
+在 Solana 和 Robinhood Chain 上，如果因为某个代理钱包没资金或没 Gas，跟单一直失败，LP Agent 会暂停在这个代理上运行的跟单，免得失败的尝试越堆越多。如果代理钱包长时间一直没钱，也会同样被暂停。你其他代理钱包上的跟单照常运行。被暂停的钱包会移到 **Paused**，如果你开了通知，还会收到一条写明代理钱包和网络的推送通知。
 
-恢复方法：先给代理钱包充值，再把这些钱包的开关重新打开。
+恢复方法：先给这个代理钱包补钱（充值，或用 **Move** 从另一个代理转入），再把这些钱包的开关重新打开。
 
 ## 接收通知
 

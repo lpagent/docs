@@ -5,7 +5,7 @@ description: "PancakeSwap V3 and PancakeSwap Infinity on BNB Chain"
 
 ## In the app
 
-BNB Chain runs on your EVM account. Sign in with an EVM wallet (MetaMask, Rabby and others), or with email and pick **Robinhood**, then choose **BNB Chain** in the **Chain** menu at the top of the app. Your agent wallet has the same 0x address on Robinhood Chain, BNB Chain and Elysium, but each network holds its own coins: BNB sent on BNB Chain only shows up on BNB Chain.
+BNB Chain runs on your **Main EVM** agent wallet, or on any other EVM agent wallet you [add](/features/agent-wallets), whatever you sign in with. Choose **BNB Chain** in the **Chain** menu at the top of the app. An EVM agent wallet has the same 0x address on Robinhood Chain, BNB Chain and Elysium, but each network holds its own coins: BNB sent on BNB Chain only shows up on BNB Chain.
 
 <CardGroup cols={2}>
   <Card title="Fund in BNB, USDT or USDC" icon="coins" href="/features/settings#general">
@@ -36,7 +36,7 @@ Only concentrated-liquidity pools are supported: PancakeSwap Infinity bin pools,
 - A leader's open is copied only when the leader's own wallet sent it. Positions opened through a bot contract or a Safe are not copied.
 - If the leader stakes the position in a PancakeSwap farm, your copy still follows it. Your copy itself is not staked.
 - **Smart Token Retention** works on BNB Chain, except for copies funded in USDT or USDC.
-- You can't copy your own agent wallet.
+- You can't copy any of your own agent wallets.
 - We suggest copying with at least **0.3 BNB** of net worth. This is advice, not a hard limit.
 
 Things that differ from Solana:

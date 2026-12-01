@@ -5,7 +5,7 @@ description: "Uniswap V3 and V4 on Elysium: in the app and through the LP Agent 
 
 ## In the app
 
-Elysium is Kinetiq's network built on HyperEVM, with HYPE as its gas coin. It runs on your EVM account: sign in with an EVM wallet (MetaMask, Rabby and others), or with email and pick **Robinhood**, then choose **Elysium** in the **Chain** menu at the top of the app. Your agent wallet has the same 0x address on Robinhood Chain, BNB Chain and Elysium, but each network holds its own coins: HYPE sent on Elysium only shows up on Elysium.
+Elysium is Kinetiq's network built on HyperEVM, with HYPE as its gas coin. It runs on your **Main EVM** agent wallet, or on any other EVM agent wallet you [add](/features/agent-wallets), whatever you sign in with. Choose **Elysium** in the **Chain** menu at the top of the app. An EVM agent wallet has the same 0x address on Robinhood Chain, BNB Chain and Elysium, but each network holds its own coins: HYPE sent on Elysium only shows up on Elysium.
 
 <CardGroup cols={2}>
   <Card title="Fund in HYPE or USDC" icon="coins" href="/features/settings#general">
@@ -27,7 +27,7 @@ Elysium is Kinetiq's network built on HyperEVM, with HYPE as its gas coin. It ru
 - Copies buy in with your Base Token (HYPE or USDC), and gas is always paid in HYPE. Keep some HYPE in the agent wallet (at least 0.05 HYPE), or a copy is skipped when the leader opens.
 - **Max Pool Fee** is its own limit for your Elysium copies, apart from your Robinhood one.
 - A leader's open is copied only when the leader's own wallet sent it. Positions opened through a Safe are not copied.
-- You can't copy your own agent wallet.
+- You can't copy any of your own agent wallets.
 - We suggest copying with at least **5 HYPE** of net worth. This is advice, not a hard limit.
 
 Things that differ from Solana:
@@ -36,7 +36,7 @@ Things that differ from Solana:
 - Discover has no token audit source on Elysium yet: you see the checks we do have, not a full audit. Pools under $1,000 of liquidity are hidden from Discover.
 - Loss limit, compound, AI manage, Claim SOL and Fund protection are not available on Elysium.
 - [Referral cashback](/referral) is not paid on Elysium fees yet.
-- When you move funds out of an Elysium agent wallet to another network, HYPE is swapped to USDC first.
+- When you [move funds](/features/agent-wallets) from an agent wallet on Elysium to another network, HYPE is swapped to USDC on Elysium first, then bridged by Relay. The quote shows both steps. Between agent wallets on Elysium, HYPE moves as HYPE.
 
 ### What is indexed
 

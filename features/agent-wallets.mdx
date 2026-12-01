@@ -1,0 +1,333 @@
+---
+title: "Agent Wallets"
+description: "Yes, one LP Agent account can have several wallets. Add agent wallets on Solana or EVM, give each its own money, positions and copies, and move funds between them."
+---
+
+**Yes, one LP Agent account can hold several wallets.** You sign in once, and inside that account you can have up to 20 agent wallets, on Solana and on EVM chains, even several on the same chain. Each agent wallet has its own balance, positions, copies and PnL, and you can move funds between them in a few clicks.
+
+## What an agent wallet is
+
+An **agent wallet** is a wallet LP Agent holds for you and signs with, so it can open, copy and close positions without asking you to sign every transaction. It is not the wallet you sign in with. See [Account & Wallet](/account-and-wallet) for how sign-in works.
+
+Every account starts with two agent wallets:
+
+| Agent wallet | Chain | Used for |
+| --- | --- | --- |
+| **Main Solana** | Solana | Meteora DLMM and DAMM v2 pools |
+| **Main EVM** | EVM | One 0x address used on Robinhood Chain, BNB Chain and Elysium |
+
+It does not matter which wallet you sign in with: a Solana sign-in still gets Main EVM, and an EVM sign-in still gets Main Solana. A new email account gets both without picking a network.
+
+An EVM agent wallet is one address on all three EVM chains. Each chain keeps its own balance at that address: ETH on Robinhood Chain, BNB on BNB Chain and HYPE on Elysium are separate coins.
+
+## Why add more agent wallets
+
+Each agent wallet is its own pot of money. What happens in one does not touch the others. Some ways people use that:
+
+- **One agent per leader you copy.** Copy one wallet from **Whale A** and another from **Meme scalps**. If one leader has a bad week, the losses stay in that agent and the other agent's money is untouched.
+- **One agent per strategy.** Keep long-running stable pools in Main Solana and short meme farming in **Meme scalps**.
+- **Keep manual and copy money apart.** Open positions by hand from Main Solana and let copies run from another agent, so you always know which PnL is yours and which is the leader's.
+- **Test a leader small.** Put a little money in a new agent, copy the leader from it, and add more only if it works.
+- **Split by chain use.** For example a **BNB copies** agent on EVM that only copies BNB Chain leaders, next to Main EVM.
+
+## Your agent wallets in the Account panel
+
+Your agent wallets live in the Account panel. Open it with the agent button at the top right of the app, next to the chain menu. The button shows the name of your active agent wallet.
+
+<Frame>
+  ![App header with the chain menu and the agent picker](/images/app/agent-picker-header.png)
+  <em>The header: chain menu, then the active agent wallet. Example data.</em>
+</Frame>
+
+At the top of the panel, **Agent wallets** shows how many agents you have and their **Total** in dollars. Under it is the active agent's card.
+
+<Frame>
+  ![Account panel with an agent wallet card](/images/app/account-panel.png)
+  <em>The Account panel: the active agent wallet with Deposit, Move, Withdraw and Export. Example data.</em>
+</Frame>
+
+The card shows:
+
+- The agent's name, with a **Default** badge on Main Solana and Main EVM. Press it to open the list of all your agents.
+- Its short address with a copy button, and the **...** menu.
+- Its balance in dollars and in the chain's own coin (SOL or ETH), and how many open positions and copies it has.
+- **Deposit**, **Move**, **Withdraw** and **Export** for this agent.
+- The tokens this agent holds. Tap a token to swap it.
+
+## Add an agent wallet
+
+1. Open the Account panel and press the agent's name to open the list.
+2. Press **Add agent wallet** at the bottom of the list.
+3. Pick the **Chain**: **Solana** or **EVM**. An EVM agent works on Robinhood Chain, BNB Chain and Elysium.
+4. Type a **Name** of 1 to 32 characters, for example `Whale A`.
+5. Press **Add agent wallet**.
+
+<Frame>
+  ![The Add an agent wallet dialog](/images/app/agent-wallets-add.png)
+  <em>Add an agent wallet: pick the chain and give it a name. Example data.</em>
+</Frame>
+
+The new agent starts empty, with no positions and no copies. It becomes your active agent right away, so the next step is usually **Deposit** or **Move** to fund it.
+
+One account can have up to 20 active agent wallets. Past that, the app says **You have reached the limit of agent wallets.**
+
+<Frame>
+  ![The agent wallet list in the Account panel](/images/app/agent-wallets-list.png)
+  <em>The agent list: each agent with its chain, address and value, and Add agent wallet at the bottom. Example data.</em>
+</Frame>
+
+## Switch the active agent
+
+Pick an agent from the list in the Account panel. That agent becomes your **active agent**:
+
+- The header button shows its name.
+- **Portfolio** opens on it.
+- When you open a position or start a copy on its chain, LP Agent starts from it.
+
+If the active agent is on another chain than the one you act on (say Main Solana is active and you open a pool on Robinhood Chain), LP Agent uses that chain's default agent, Main EVM.
+
+The open position, add liquidity and swap forms have no agent picker of their own: they use the active agent, so pick the agent in the header first. Adding to a position you already hold always uses the agent that holds it. Starting a copy is different: the copy form has its own **Agent wallet** picker.
+
+## What "Default" means
+
+**Default** marks the first agent of each chain family: Main Solana and Main EVM. LP Agent uses the default agent when nothing else names an agent, for example:
+
+- an action on a chain where your active agent is not, as above;
+- a copy that does not name an agent;
+- an AI app or access token that does not say which agent to use (see [Use agent wallets from AI apps and the API](#use-agent-wallets-from-ai-apps-and-the-api)).
+
+You cannot change which agent is the default, and a default agent can never be archived.
+
+## Rename and View portfolio
+
+Press **...** on the agent's card:
+
+- **View portfolio** opens this agent's own Portfolio: its open positions, history and PnL.
+- **Rename** changes its name. Names are only labels: the address, money and positions stay the same.
+
+<Frame>
+  ![The agent menu with View portfolio and Rename](/images/app/agent-wallets-menu.png)
+  <em>The ... menu of an agent wallet. Example data.</em>
+</Frame>
+
+## Can I delete an agent wallet?
+
+No. An agent wallet is never deleted, because its history and PnL must stay readable. There is no button to delete or archive an agent in the app today.
+
+An agent can be **archived**. Archived agents show under **Archived** at the bottom of the agent list, and:
+
+- keep their address, history and PnL;
+- can only take money out: **Withdraw**, **Export**, **Move** to another agent, and withdrawing from, closing or claiming fees on the positions they still hold;
+- cannot open positions, add liquidity, compound or copy, and cannot receive moved funds;
+- cannot be renamed.
+
+A default agent (Main Solana or Main EVM) is never archived.
+
+## Each agent wallet has its own
+
+| | Per agent wallet |
+| --- | --- |
+| **Balance** | Its own tokens and coins. Deposit sends to this agent only. |
+| **Positions** | A position belongs to the agent that opened it. Adding, withdrawing, claiming, compounding, rebalancing and closing it are all signed by that agent, whichever agent is active. |
+| **Copies** | Each copy runs on one agent and spends only that agent's money. |
+| **PnL** | Counted per agent. **View portfolio** shows one agent's numbers. |
+| **Private key** | Each agent has its own key. **Export** on its card exports that key only. |
+
+### Deposit, Withdraw and Export per agent
+
+The buttons on a card act on that card's agent only:
+
+- **Deposit** funds this agent. Use **Receive** to see its address and QR code. On an EVM agent, check the network you send on: the same address has a separate balance on each EVM chain.
+- **Withdraw** sends from this agent to any outside address, in the same three steps as before. See [Withdraw](/account-and-wallet#withdraw).
+- **Export** (key icon) shows this agent's private key. See [Export your private key](/account-and-wallet#export-your-private-key).
+
+To move money from one of your agents to another, use **Move**, not Withdraw. See [Move funds between agents](#move-funds-between-agents).
+
+### Settings: per agent or per chain
+
+In **Settings**, the **Settings for** picker chooses which agent you are editing.
+
+<Frame>
+  ![Settings with the Settings for agent picker](/images/app/settings-per-agent.png)
+  <em>Settings for one agent wallet. Example data.</em>
+</Frame>
+
+- **Per agent:** slippage, TP/SL defaults, token safety filters, Auto TP/SL, and on EVM chains the gas top-up (Keep ETH, Keep BNB or Keep HYPE). These show **Applies to** that agent **only**.
+- **Shared by every agent on the chain:** everything else, for example **Base Token** and the swap and fee settings. These show **Applies to every agent on** that chain.
+
+A new agent starts with a copy of that chain's settings at the time you add it. From then on its per-agent settings are its own: changing Whale A's slippage does not change Main Solana's.
+
+See [Settings](/features/settings).
+
+### Fund protection and automatic pause per agent
+
+Safety works per agent wallet and chain, so trouble in one agent never stops another:
+
+- **Fund protection** (the loss limit that pauses new copies) is set and triggered per agent. On the Copying page, each agent with it on has its own row, and the others are listed with **Set up**. When it triggers, only the copies on that agent pause.
+- **Automatic pause** when a wallet runs out of gas or money pauses only the copies on that agent. The others keep copying.
+
+See [Copy Management](/features/copy-management).
+
+### Notifications name the agent
+
+Every push about a position, a copy, a pause, Fund protection or a close starts with the agent's name and chain, for example `Whale A (Solana): ...`. Tapping it opens that agent's Portfolio or Copying view. See [Notifications](/features/notifications).
+
+## Copying with several agents
+
+- A copy runs on one agent wallet, picked with **Agent wallet** when you start it. A new copy starts on your active agent of that chain.
+- Several of your agents can copy the same wallet: each agent copies it once, with its own settings. On a copied wallet, use **Copy with another agent** to start a second copy from a different agent.
+- You can move a copy to another agent only when it has no open positions on its current agent. Close them first.
+- The **Copy LP** page (Copied Wallets, Analysis, Copy Logs) shows the active agent's copies. Pick another agent in the header to see its copies.
+
+See [Copy LP](/features/copy-lp) and [Copy Management](/features/copy-management).
+
+## Move funds between agents
+
+**Move** sends money from one of your agent wallets to another, inside your account. Nothing moves until you see the quote and confirm it.
+
+<Frame>
+  ![The Move funds dialog with a quote](/images/app/move-funds.png)
+  <em>Move funds: From, To, the amount and the quote. Example data.</em>
+</Frame>
+
+### How to move
+
+1. On the agent's card in the Account panel, press **Move** (the arrows icon).
+2. **From**: the agent the money leaves. On an EVM agent, also pick the chain it leaves from: Robinhood Chain, BNB Chain or Elysium.
+3. **To**: another of your active agents. An EVM agent can also move to itself on another EVM chain, for example ETH on Robinhood Chain to BNB on BNB Chain at the same address.
+4. Pick the **Currency** and type the **Amount**, or press **Max**.
+5. Across chains, pick **Receive as**: the coin the destination gets.
+6. The quote appears on its own. Check it, then press **Move funds**.
+
+What you can send on each chain:
+
+| Chain | Currencies |
+| --- | --- |
+| Solana | SOL, USDC, USDG |
+| Robinhood Chain | ETH, USDG |
+| BNB Chain | BNB, USDT, USDC |
+| Elysium | HYPE, USDC |
+
+### Same chain: a plain transfer
+
+When both ends are on the same chain (Main Solana to Whale A, for example), the move is a plain on-chain transfer of the same currency. There is no bridge and no bridge fee: you pay only the normal network fee. The quote says **Same chain: a plain transfer, no bridge fee.**
+
+### Across chains: a bridge through Relay
+
+When the two ends are on different chains (Main Solana to Main EVM on Robinhood Chain, for example), LP Agent bridges the funds through [Relay](https://relay.link), a cross-chain bridge. The quote shows:
+
+| Line | What it means |
+| --- | --- |
+| **You receive** | About how much lands, and **at least** how much is guaranteed. |
+| **You send** | What leaves the source agent. |
+| **Swap on** (chain) | Only when the coin has to be swapped first (see below). |
+| **Network** | From which chain to which chain. |
+| **Relay fee** | What Relay charges to bridge this move. |
+| **Time** | About how long it takes to arrive. |
+| **Left on the agent** | The coin the source agent keeps for gas (see below). |
+| **Token account rent** | Only on Solana, when the destination needs a new token account. |
+| **From** / **To** | Both agents' names and full addresses. Check them. |
+
+Across chains LP Agent also takes a small fee of its own, 0.02% of the move with a $1 minimum. If that fee would be more than half the move, the app says **Too small to move across chains. Move a larger amount.**
+
+### Max bridge fee
+
+**Max bridge fee** is the most Relay may charge for the move. **Standard** allows up to 3%, less on large moves. You can allow 5%, 7% or 10% instead. If Relay asks for more than your limit, nothing is sent and the app offers **Allow up to** a higher limit. Moves out of Elysium often need a higher limit, because Relay charges more there.
+
+### Swaps first
+
+Relay does not bridge HYPE out of Elysium. When you move HYPE to another chain, the source agent first swaps it to USDC on Elysium, then bridges the USDC. The quote shows both steps. HYPE still moves between agents on Elysium as HYPE.
+
+### Left on the agent
+
+A move always leaves a little of the chain's own coin on the source agent, so it can still pay gas later:
+
+| Chain | Kept for gas |
+| --- | --- |
+| Solana | 0.01 SOL |
+| Robinhood Chain | 0.001 ETH |
+| BNB Chain | 0.0005 BNB |
+| Elysium | 0.005 HYPE |
+
+**Max** sends everything except that. One exception: SOL moved between two Solana agents with **Max** empties the source, less the 0.000025 SOL network fee.
+
+To move a token (USDC, USDG, USDT), the source agent needs some of the chain's coin for gas. Without it, the app says **Keep some of this chain's own coin (SOL, ETH, HYPE or BNB) in this agent for the network fee.**
+
+### Token account rent
+
+On Solana, a wallet needs a token account for each token it holds. If the destination agent has never held that token, opening its account costs a little SOL. The quote shows it as **Token account rent**, paid by the source agent.
+
+### Quote expiry
+
+A quote holds for a limited time. The dialog counts down with **Quote valid for**. When it runs out, the app gets a new quote on its own: check the new numbers before you confirm. If the price moved between the quote and your click, nothing is sent and you see **The quote changed, so nothing was sent. Check the new numbers and confirm again.**
+
+### After you confirm
+
+- **Same chain:** the money lands in seconds. The app says **Moved** (amount) **to** (agent).
+- **Across chains:** the app says **Bridging about** (amount) **to** (agent). It shows in the destination's balance when Relay delivers it, usually within the time the quote showed.
+
+Each move goes through these states:
+
+| State | What it means |
+| --- | --- |
+| **Quoted** | You have a quote. Nothing has moved. |
+| **Moving** | A same-chain transfer was sent and is landing. |
+| **Bridging** | Funds left the source and Relay is delivering them. |
+| **Moved** | The funds arrived. |
+| **Failed** | The move did not go through. |
+| **Refunded** | Relay could not deliver and sent the funds back. |
+
+Only one move from the same agent runs at a time. Funds can't be moved into an archived agent, but an archived agent can move its funds out.
+
+### If a move fails
+
+- Most refusals say **nothing was sent**. Your money did not move: fix what the message says (amount, gas, bridge fee limit) and try again.
+- **We could not confirm the move. Check both agents' balances before trying again.** The app lost track of the answer. Look at both balances first, so you don't move twice.
+- **The swap went through but the bridge did not go out.** The swapped coins (for example USDC on Elysium) are still in the source agent. Move them again from there.
+- **The bridge could not complete this move.** If funds left the agent and did not come back, open a ticket on our [Discord](https://discord.gg/lpagent) with both agents' names.
+
+### Move or Withdraw?
+
+- **Move**: only between your own agent wallets, inside your account.
+- **Withdraw**: to any outside address, such as an exchange or your own wallet. See [Withdraw](/account-and-wallet#withdraw).
+
+## Use agent wallets from AI apps and the API
+
+AI apps connected through the LP Agent MCP, and access tokens, work per agent wallet:
+
+- When you connect an app or make an access token, you tick the **Agent wallets** it may use. It can read and act only on those.
+- The tools take an `agent` argument: an agent's full address, or its name when only one agent has that name. Without it, a new position or a new copy uses that chain's default agent.
+- The app can move funds between two ticked agents: it gets a quote, shows it to you, and moves only after you confirm.
+- An archived agent can only exit there too.
+- Adding and renaming agents is done in the app only.
+
+See [LP Agent MCP](/lp-agent-mcp).
+
+## FAQ
+
+<AccordionGroup>
+  <Accordion title="Can I have more than one account or wallet in LP Agent?">
+    Yes. One LP Agent account holds many agent wallets, on Solana and on EVM chains, several per chain if you like. Each has its own balance, positions, copies and PnL. Add one with **Add agent wallet** in the Account panel.
+  </Accordion>
+  <Accordion title="Do I need another login, email or browser profile for a second wallet?">
+    No. Stay signed in with the same wallet or email and add an agent wallet. Do not sign in with an agent wallet's exported key: that opens a separate, empty LP Agent account.
+  </Accordion>
+  <Accordion title="Can two of my agents copy the same wallet?">
+    Yes. Each agent can copy a given wallet once, with its own settings and its own money. Use **Copy with another agent** on the copied wallet.
+  </Accordion>
+  <Accordion title="Is moving between agents free?">
+    On the same chain, almost: it is a plain transfer and you pay only the network fee. Across chains you pay Relay's bridge fee and a small LP Agent fee (0.02%, at least $1). The quote shows what you receive before you confirm.
+  </Accordion>
+  <Accordion title="Can I delete an agent wallet?">
+    No. Agent wallets are never deleted, so their history stays. If you no longer need one, move or withdraw its funds and stop using it.
+  </Accordion>
+  <Accordion title="Does a new agent copy my settings?">
+    It starts with a copy of that chain's settings at the moment you add it (slippage, TP/SL defaults, token safety filters, the EVM gas top-up, Fund protection on or off). After that its per-agent settings are its own. It does not copy positions, copies or money: it starts empty.
+  </Accordion>
+  <Accordion title="Do my existing positions and copies move to the new agent?">
+    No. They stay on the agent that holds them. A position can't change agent; a copy can move to another agent once it has no open positions.
+  </Accordion>
+  <Accordion title="Which agent does LP Agent use when I open a position?">
+    Your active agent when it is on that chain, otherwise the chain's default agent. To use another agent, pick it in the header first. A copy is the exception: its form has an **Agent wallet** picker.
+  </Accordion>
+</AccordionGroup>

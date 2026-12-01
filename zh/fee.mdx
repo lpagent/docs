@@ -37,6 +37,8 @@ description: "LP Agent 收哪些费用，什么时候收"
 | 兑换（swap） | 0% |
 | [Claim SOL](/zh/features/claim-sol) | 0% |
 | 充值和提现 | 0% |
+| 在你的代理钱包之间[转移资金](#在你的代理钱包之间转移资金)，同一条链 | 0% |
+| 在你的代理钱包之间转移资金，跨链 | Relay 的跨链手续费，外加 0.02% 的 LP Agent 手续费（最低 1 美元） |
 
 这些费用在每个网络上都一样：Solana、Robinhood Chain、BNB Chain 和 Elysium。
 
@@ -46,12 +48,21 @@ description: "LP Agent 收哪些费用，什么时候收"
 
 **示例（手动）**：你在池子页面 Zap In 了 10 SOL。LP Agent 收取 0.01 SOL。
 
+## 在你的代理钱包之间转移资金
+
+账户面板里的 **Move**（转移）可以把资金从你的一个代理钱包转到另一个。详见[代理钱包](/zh/features/agent-wallets)。
+
+- **同一条链上**（比如从 **Main Solana** 转到另一个 Solana 代理钱包）：直接转账。没有跨链手续费，也没有 LP Agent 手续费，只付网络手续费。
+- **跨链**（比如从 **Main Solana** 转到 Robinhood Chain 上的 **Main EVM**）：资金通过 [Relay](https://relay.link) 跨链。Relay 收取它自己的手续费，在报价里显示为 **Relay fee**（Relay 手续费）。LP Agent 另外收取金额的 0.02%，最低 1 美元。报价里的数字已经算上了这两笔费用。金额太小、LP Agent 手续费会超过一半的转移会被拒绝。
+- **Max bridge fee**（跨链手续费上限）限制 Relay 最多能收多少。**Standard**（标准）最多允许 3%，金额大时更低。如果 Relay 要的更多，就不会转出任何资金，你可以选择允许更高的手续费。
+- 确认报价之前，不会转出任何资金。报价最多 10 分钟内有效，弹窗会显示剩余时间。
+
 ## 这些费用换来什么
 
 - **最快的跟单。** LP Agent 实时监控你跟单的钱包在链上的操作：90% 的跟单在带单钱包操作后 3.5 秒内上链。在 Solana 上通过 Jito bundle 上链，成功率更高。在 BNB Chain 上通过 PancakeSwap MEV Guard 发送，避开抢跑机器人。
 - **多层保护，不让你白白亏钱。** 代币筛选（市值、交易量、持有人数、organic score 和黑名单）会跳过不好的代币；Meme Protection 会跳过安全一侧几乎为空的跟单；带 Hook 的 Uniswap V4 池子除非你允许否则不跟；在 BNB Chain 上，买入、卖出或转账要收税的代币不会被买入；资金保护在跟单亏损达到你设的上限时暂停跟单；止盈止损按你设的点位平仓。详见[安全](/zh/security)。
 - **什么都不用自己搭。** 不需要搭建或付费使用机器人、服务器或 RPC 节点。跟单、[止盈止损](/zh/features/take-profit-stop-loss)、自动再平衡和复投全天候运行，电脑关机也不影响。
-- **密钥有保护。** 内置钱包的密钥由 Turnkey 保存在安全硬件里，自动化使用的密钥无法把资金转到你自己的账户以外的地方。详见[安全](/zh/security)。
+- **密钥有保护。** 代理钱包的密钥由 Turnkey 保存在安全硬件里，自动化使用的密钥无法把资金转到你自己的代理钱包以外的地方。详见[安全](/zh/security)。
 - **池子帮你找好。** 不用自己到处找池子：[Discover](/zh/features/discover) 按手续费、交易量和价格涨跌给池子和代币排序，并做安全检查；[Smart LP](/zh/features/smart-lp) 列出值得跟单的钱包。
 - **0% 兑换手续费。** 一键入池、再平衡和跟单中的代币兑换，LP Agent 都不收手续费。
 - **赚到才付费。** 开始跟单免费，8% 只从收取的 LP 手续费里扣。没赚到手续费的跟单不收任何费用。

@@ -11,6 +11,7 @@ description: "How to size a copy on Robinhood Chain so fee income actually clear
 - Keep **spare ETH in the agent wallet for gas**, on top of the capital you intend to deploy
 - **Never use a Max Increase Amount of 0**: it copies nothing. Leave the field empty for no cap
 - Read Robinhood PnL as indicative rather than settled. See [Known limitations](/integration/robinhood#known-limitations)
+- Give each leader **its own agent wallet**, with its own capital and its own gas
 
 This page is the Robinhood Chain companion to [Copy LP Best Practices](/tutorials/copy-lp-best-practices), which covers Solana. The research and risk-management advice there still applies. What changes here is sizing, because an EVM copy cycle costs more to execute.
 
@@ -60,11 +61,13 @@ The copy settings screen computes this for you. It reads both wallets' holdings 
 - **You are much smaller than the leader**: the field's minimum is 1%, so the suggestion is raised to 1% and says so. Read that as the honest signal that this leader is too large for your wallet to copy meaningfully, since even their ordinary positions arrive scaled to more than your share
 - **You are much larger than the leader**: the suggestion is capped at 10000%, and most of your capital sits idle
 
-The suggestion is sized against the **agent wallet** that executes your copies, not whatever wallet is connected. That is the capital actually at work.
+The suggestion is sized against the **agent wallet you pick for this copy** (the **Agent wallet** picker in the **Label** step), not whatever wallet you signed in with. That is the capital actually at work.
 
 ## 3. Fund Gas Separately From Position Capital
 
 The most common reason a Robinhood copy fails to fire is that the agent wallet has run out of native ETH to pay gas. The follow looks healthy, the leader keeps opening positions, and nothing is copied.
+
+Gas is per agent wallet. A copy pays gas from the agent wallet it runs on, never from your other agents. If you run copies on two EVM agent wallets, each one needs its own ETH.
 
 This catches users who deploy their whole balance. If your Max Increase Amount is the entire agent balance, the first copy consumes it and the next has nothing left to pay for gas.
 
@@ -76,7 +79,7 @@ This catches users who deploy their whole balance. If your Max Increase Amount i
     Every copy cycle spends gas four times, and closes cost gas too, including stop-loss exits you did not plan for.
   </Step>
   <Step title="Check the ETH balance first when copies stop appearing">
-    An empty gas balance looks exactly like a quiet leader from the outside.
+    An empty gas balance looks exactly like a quiet leader from the outside. Check the agent wallet the copy runs on: its name shows under the leader in **Copied Wallets**.
   </Step>
 </Steps>
 
@@ -98,11 +101,40 @@ Take Profit and Stop Loss work the same way as on Solana: whichever comes first,
 
 Set a stop loss. Do not set it so tight that ordinary price movement triggers it, because every stop exit pays the same swap-back and gas that a planned exit pays. A stop that fires repeatedly on a small position can cost more than the loss it avoided.
 
+On Robinhood Chain you can also set [Fund protection](/features/copy-management#fund-protection), a loss limit for each agent wallet. It is off until you set it. When an agent's closed-copy losses reach the limit, new copies on that agent stop, while exits keep following the leader and your other agents keep copying. BNB Chain and Elysium have no loss limit.
+
 ## 6. Read Robinhood PnL Carefully
 
 Robinhood position PnL measures the **liquidity leg only**. The swaps that enter and exit a position are not booked into it, and on small positions their cost is material relative to the LP gain. Open positions do not carry a continuously refreshed value either.
 
 Reconcile against on-chain data before drawing conclusions about a leader, or about your own results. For your own closed copies, Copy Logs does part of this for you: a result checked against the on-chain transactions is marked **True PnL**. The full list is in [Robinhood Chain Integration](/integration/robinhood#known-limitations).
+
+## 7. One Agent Wallet per Leader
+
+Your account can hold several EVM [agent wallets](/features/agent-wallets) next to **Main EVM**. Each one has its own balance, positions and copies. Giving each leader its own agent wallet keeps their costs and results apart.
+
+**Why it helps:**
+
+- **Risk stays in one place.** A copy only spends the agent wallet it runs on. A leader that suddenly deploys big can use up its own agent's ETH, but not the ETH and gas your other leaders need.
+- **One stop does not stop everything.** Fund protection and the automatic pause act per agent wallet. When one agent runs dry or hits its limit, copies on your other agents keep running.
+- **Clean results per leader.** The Copy LP page, **Analysis** and **Copy Logs** show one agent wallet at a time, so each agent's PnL is one leader's result. On Robinhood, where PnL already needs care, this keeps the picture simple.
+- **Sizing fits.** The suggested Copy Percentage compares the leader with the agent wallet that runs the copy, so it fits the money you set aside for that leader.
+
+**How to set it up:**
+
+<Steps>
+  <Step title="Add an agent wallet">
+    Click the agent picker in the header to open the Account panel, open the list of agent wallets and press **Add agent wallet**. Pick an EVM **Chain** and a **Name**, for example **BNB copies** for the leaders you copy on BNB Chain.
+  </Step>
+  <Step title="Fund it, gas included">
+    Deposit on the network you will copy on, or press **Move** in the Account panel and move funds **From** Main EVM **To** the new agent. A move on one network is a plain transfer with no bridge fee; a move between networks is bridged through Relay, and the quote shows Relay's fee. Nothing moves until you confirm the quote. Leave spare ETH (or BNB, or HYPE) in it for gas.
+  </Step>
+  <Step title="Start the copy on it">
+    Open the leader's portfolio and press **Copy LP**. In the last step, **Label**, pick the new agent as the **Agent wallet**, then press **Copy**.
+  </Step>
+</Steps>
+
+The 0.08 ETH floor applies to each agent wallet, because each one pays its own four-transaction cycles. Splitting a small balance across several agents leaves each one below the floor. Add an agent wallet only when you can fund it properly.
 
 ## Common Mistakes to Avoid
 
@@ -112,3 +144,4 @@ Reconcile against on-chain data before drawing conclusions about a leader, or ab
 4. **Deploying the entire agent balance** and leaving nothing for gas
 5. **Copying a high-frequency wallet** and paying four transactions for each of their flips
 6. **Judging a leader on reported PnL alone**, before reconciling the swap legs on chain
+7. **Funding one agent wallet and starting the copy on another**. The copy only spends the agent wallet it runs on, so check the **Agent wallet** picker before you press **Copy**

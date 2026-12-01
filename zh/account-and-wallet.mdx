@@ -1,6 +1,6 @@
 ---
 title: "账户与钱包"
-description: "登录方式、代理钱包、账户面板、反馈记录、充值、提现和私钥导出"
+description: "登录方式、你的代理钱包、账户面板、反馈记录、充值、提现和私钥导出"
 ---
 
 ## 登录
@@ -17,20 +17,21 @@ description: "登录方式、代理钱包、账户面板、反馈记录、充值
 在钱包弹出签名请求之前，会先跑一个快速的浏览器检查。一般会自动通过。
 
 <Note>
-  请始终用你注册时的钱包或邮箱登录。代理钱包不是登录钱包：如果你把它导入 Phantom 或其他钱包，再用它登录，LP Agent 会为它开一个全新的、独立的账户，里面是一个空的代理钱包。你的仓位和资金仍然在原来的账户里。
+  请始终用你注册时的钱包或邮箱登录。代理钱包不是登录钱包：如果你把它导入 Phantom 或其他钱包，再用它登录，LP Agent 会为它开一个全新的、独立的账户，里面是空的代理钱包。你的仓位和资金仍然在原来的账户里。
 </Note>
 
-### Solana 账户或 EVM 账户
+### 一个账户同时支持 Solana 和 EVM
 
-你的账户要么是 Solana 账户，要么是 EVM 账户：
+不管你用哪个钱包登录，你的账户在所有网络上都能用。每个账户都有两个代理钱包：
 
-- 用 **Solana** 钱包登录，玩 Meteora DLMM 和 DAMM v2 池子。
-- 用 **EVM** 钱包（0x 地址）登录，玩 Robinhood Chain 上的 Uniswap V3 和 V4 池子、BNB Chain 上的 PancakeSwap 池子，以及 Elysium 上的 Uniswap V3 和 V4 池子。
-- 新的**邮箱**账户会让你选一次 **Solana** 或 **Robinhood**。想要 EVM 账户就选 **Robinhood**：它同时包含 BNB Chain 和 Elysium。
+- **Main Solana**：用于 Solana 上的 Meteora DLMM 和 DAMM v2 池子。
+- **Main EVM**：用于 Robinhood Chain 上的 Uniswap V3 和 V4 池子、BNB Chain 上的 PancakeSwap 池子，以及 Elysium 上的 Uniswap V3 和 V4 池子。
 
-EVM 账户在三个 EVM 网络上用同一个代理钱包地址。用应用顶部的 **Chain** 菜单切换网络。每个网络的余额各算各的：Robinhood Chain 上的 ETH、BNB Chain 上的 BNB 和 Elysium 上的 HYPE 是不同的币，即使地址一样。
+用 Solana 钱包登录、用 EVM 钱包（0x 地址）登录或者用邮箱登录，这两个代理钱包都有。新的邮箱账户不会让你选网络。
 
-用 EVM 账户也能浏览 Solana 上的池子和钱包，反过来也一样，但只能在你账户所属的网络上开仓或跟单。
+一个 EVM 代理钱包在三个 EVM 网络上是同一个地址。用应用顶部的 **Chain** 菜单切换网络。每个网络的余额各算各的：Robinhood Chain 上的 ETH、BNB Chain 上的 BNB 和 Elysium 上的 HYPE 是不同的币，即使地址一样。
+
+你可以在任何链上添加更多代理钱包。详见[代理钱包](/zh/features/agent-wallets)。
 
 ### 钱包升级前创建的账户
 
@@ -46,33 +47,39 @@ LP Agent 在 2026 年 9 月迁移到了新的钱包基础设施。大多数老�
 
 ## 你的代理钱包
 
-每个账户都有一个**代理钱包**（agent wallet），在应用里显示为 **Embedded Wallet**（内置钱包）。LP Agent 用这个钱包开仓、跟单和平仓，所以你不用每笔交易都签名。
+**代理钱包**（agent wallet）是 LP Agent 用来开仓、跟单和平仓的钱包，所以你不用每笔交易都签名。你的账户一开始有两个：**Main Solana** 和 **Main EVM**，你还可以添加更多，比如每种策略或每个跟单对象各用一个。每个代理钱包都有自己的余额、仓位、跟单和盈亏。
 
-- 它和你的登录钱包是分开的。
+- 它们和你的登录钱包是分开的。
 - 钱由你充进去，你随时可以提现。
-- 你可以导出它的私钥，导入到任何钱包。
-- 自动化功能只能用它做 LP 操作和兑换（swap）。详见[安全](/zh/security)。
+- 你可以导出每个代理钱包的私钥，导入到任何钱包。
+- 自动化功能只能用它们做 LP 操作和兑换（swap）。详见[安全](/zh/security)。
 
-点击顶部栏里你的地址，就能打开账户面板。
+点击顶部栏右上角链菜单旁边的代理按钮，就能打开账户面板。按钮上显示的是你当前活跃代理钱包的名字。
+
+添加、切换、重命名代理钱包，按代理钱包的设置，以及在代理钱包之间转移资金，详见[代理钱包](/zh/features/agent-wallets)。
 
 ## 账户面板
 
 <Frame>
-  ![账户面板](/images/app/rh-account-panel.png)
-  <em>账户面板：你的代理钱包、Deposit、Withdraw、Settings 和你的资产</em>
+  ![账户面板](/images/app/account-panel.png)
+  <em>账户面板：当前活跃的代理钱包，带 Deposit、Move、Withdraw 和 Export。示例数据（Example data）。</em>
 </Frame>
 
 面板上显示：
 
-- **Signed in with**（登录钱包）：你用来登录的钱包，仅在它不是代理钱包时显示。
-- **Embedded Wallet**：你的代理钱包地址，带复制按钮。
-- **Deposit**（充值）、**Withdraw**（提现）和 **Settings**（设置）。
+- **Signed in with**（登录账号）：你用来登录的钱包或邮箱。
 - **Finish setup**（完成设置）：你还没完成的设置步骤。全部完成后就不再显示。详见下方“完成设置”。
 - **Reports**（反馈记录）：你最近的三条反馈及其进度，可以点 **See all**（查看全部）。详见下方“反馈记录”。
-- **Assets**（资产）：你的代币及其价值，以及按美元和该网络自己的币（SOL、ETH、BNB 或 HYPE）计算的总额。低于 $1 的小额余额会折叠在 **Show all** 后面。点一下代币就能兑换它。
-- **Get API Key**、**Docs**、**Language**（语言）、**Disconnect**，以及我们的 Discord 和 X 链接。
+- **Agent wallets**（代理钱包）：你有几个代理钱包，以及它们按美元计的 **Total**（合计）。
+- 当前活跃代理钱包的卡片：
+  - 它的名字，Main Solana 和 Main EVM 上有 **Default**（默认）标记。点名字可以查看你所有的代理钱包、换一个，或者 **Add agent wallet**（添加代理钱包）；
+  - 它的短地址和复制按钮，以及带 **View portfolio**（查看投资组合）和 **Rename**（重命名）的 **...** 菜单；
+  - 它按美元和所在链自己的币计算的余额，以及它的持仓数和跟单数；
+  - 这个代理钱包的 **Deposit**（充值）、**Move**（转移）、**Withdraw**（提现）和 **Export**（导出）；
+  - 它持有的代币。点一下代币就能兑换。
+- **Settings**（设置）、**Get API Key**、**MCP**、**Docs**、**Language**（语言）、**Disconnect**，以及我们的 Discord 和 X 链接。
 
-面板里有需要你查看的内容时，顶部栏的钱包按钮上会出现一个**黄点**：可能是还没完成的设置步骤，也可能是你的反馈有了新进度。LP Agent 不会为这些弹窗打扰你。
+面板里有需要你查看的内容时，顶部栏的代理按钮上会出现一个**黄点**：可能是还没完成的设置步骤，也可能是你的反馈有了新进度。LP Agent 不会为这些弹窗打扰你。
 
 <Note>
   升级前创建、且从未授权过的账户，看到的是 **Grant full access**（授予完整权限），而不是 Deposit 和 Withdraw。授权后就会创建代理钱包。
@@ -124,10 +131,12 @@ LP Agent 在 2026 年 9 月迁移到了新的钱包基础设施。大多数老�
 
 ## 充值
 
-点击顶部栏或账户面板里的 **Deposit**。
+在账户面板里某个代理钱包的卡片上点 **Deposit**。钱只会充到这个代理钱包。
 
 - **From**（你的钱包名）：输入金额或点 **Max**，然后点 **Deposit** 并在钱包里确认。Max 会留下一点点余额用来付网络手续费。
 - **Receive**（收款）：显示二维码和代理钱包地址。可以从任意钱包或交易所转入。只能用页面上显示的网络转账，否则资金可能丢失。
+
+想用一个代理钱包给另一个充钱，请用 **Move**（转移）。详见[代理钱包](/zh/features/agent-wallets)里的“在代理钱包之间转移资金”。
 
 | 网络 | 充值 | 说明 |
 | --- | --- | --- |
@@ -140,9 +149,9 @@ LP Agent 在 2026 年 9 月迁移到了新的钱包基础设施。大多数老�
 
 ## 提现
 
-点击账户面板里的 **Withdraw**（提现）。一共三步：
+在账户面板里某个代理钱包的卡片上点 **Withdraw**（提现，向上箭头）。它只从这个代理钱包转出。一共三步：
 
-1. **Select Token**（选择代币）：代理钱包里的任意代币。
+1. **Select Token**（选择代币）：这个代理钱包里的任意代币。
 2. **Destination and Amount**（目标地址和数量）：粘贴地址，或者使用你的主钱包（登录钱包）。
 3. **Review and confirm**（检查并确认）：仔细核对地址。提现一旦发出就无法撤回。
 
@@ -150,7 +159,7 @@ LP Agent 在 2026 年 9 月迁移到了新的钱包基础设施。大多数老�
 
 ## 导出私钥
 
-进入 **Settings > Account > Export Private Key**，点击 **Export**。
+每个代理钱包都有自己的私钥。在账户面板里这个代理钱包的卡片上点 **Export**（导出，钥匙图标）。**Settings > Account > Export Private Key** 也会用 **Open** 按钮把你带到那里。
 
 1. 你的登录钱包会让你签一次名来批准导出。邮箱账户可能需要输入验证码。
 2. 点击 **Reveal private key**（显示私钥）。私钥显示在我们钱包服务商提供的安全窗口里。LP Agent 永远看不到它。
@@ -160,7 +169,7 @@ LP Agent 在 2026 年 9 月迁移到了新的钱包基础设施。大多数老�
   任何人拿到这个私钥，就能控制这个钱包和里面的所有资产。千万不要分享给别人，也不要粘贴到任何网站。
 </Warning>
 
-你可以把私钥导入 Phantom、Solflare、Backpack、MetaMask、Rabby 或同一网络的任何其他钱包。登录 LP Agent 时请继续用你原来的钱包：用导入的代理钱包登录，会开一个全新的独立账户。
+你可以把私钥导入 Phantom、Solflare、Backpack、MetaMask、Rabby 或同一网络的任何其他钱包。登录 LP Agent 时请继续用你原来的钱包或邮箱：用导入的代理钱包登录，会开一个全新的独立账户。
 
 ## 把 LP Agent 安装成应用
 

@@ -3,11 +3,39 @@ title: "Settings"
 description: "Funding, auto TP/SL, slippage, token filters, notifications, sounds, language and your private key"
 ---
 
-Open **Settings** from the account panel (click your address in the header). It has four tabs: **General**, **Swap**, **Security** and **Account**. Press **Save Changes** when you are done.
-
-On an EVM account, the settings shown are for the network picked in the header's **Chain** menu (Robinhood Chain, BNB Chain or Elysium). Funding, gas and the copy guards are set per network.
+Open **Settings** from the account panel (click your agent wallet's name in the header). It has four tabs: **General**, **Swap**, **Security** and **Account**. Press **Save Changes** when you are done.
 
 The app language is not in Settings. It sits at the bottom of the account panel: see [Language](#language).
+
+## Which agent wallet the settings are for
+
+Your account can hold several [agent wallets](/features/agent-wallets), on Solana and on the EVM chains. Settings opens on the agent wallet picked in the header, and the line under the title says which one, for example **Settings for Solana · Main Solana**.
+
+- **Settings for**: pick another agent wallet here, on any chain. Its settings load before you can change them.
+- For an EVM agent wallet, the network menu under it picks **Robinhood**, **BNB Chain** or **Elysium**. The same EVM address has its own settings on each network: funding, gas and the copy guards are set per network.
+- If you switch with unsaved changes, the app asks before it throws them away.
+
+<Frame>
+  ![Settings with the Settings for agent picker](/images/app/settings-per-agent.png)
+  <em>Settings for one agent wallet, with the Settings for picker on top (Example data)</em>
+</Frame>
+
+Some settings belong to the agent wallet you picked. The rest are shared by every agent wallet on that chain. Each setting says which, under its name: **Applies to Whale A only.** or **Applies to every agent on Solana.**
+
+Set per agent wallet:
+
+- **Slippage**
+- **Auto TP/SL** and its default **Take Profit** and **Stop Loss**
+- The token filters: **Jupiter Organic Score**, **Minimum Market Cap**, **Minimum 24h Volume** and **Minimum Holders**
+- **Keep ETH**, **Keep BNB** or **Keep HYPE**
+
+Shared by every agent wallet on the chain: everything else, for example **Base Token**, the TP/SL **Currency**, **Method**, **Max Pool Fee** and **Blacklist**.
+
+So one agent wallet can copy a careful leader with tight filters and low slippage, while another chases new tokens with looser ones, and neither changes the other.
+
+A new agent wallet starts with a copy of these per-agent settings from its chain's default agent wallet (**Main Solana** or **Main EVM**). From then on, each one keeps its own.
+
+**Fund protection**, the loss limit on copy trading, is not in Settings. It is on the **Copy LP** page, one per agent wallet. See [Managing Your Copies](/features/copy-management).
 
 ## General
 
@@ -38,7 +66,7 @@ The app language is not in Settings. It sits at the bottom of the account panel:
 
 | Setting | What it does |
 | --- | --- |
-| **Slippage** | The most the price may move against you on a swap, in %. Applies to every swap your agent makes: zap ins, copies, closes and swap backs. A warning shows above 7%. |
+| **Slippage** | The most the price may move against you on a swap, in %. Applies to every swap this agent wallet makes: zap ins, copies, closes and swap backs. A warning shows above 7%. |
 | **Method** (Solana) | Which swap route to prefer: **OKX** (default) or **Jupiter Ultra**. |
 
 On BNB Chain, swaps go through OKX for the best price, and transactions are sent through PancakeSwap's MEV Guard to protect them from front-running.
@@ -71,9 +99,10 @@ On BNB Chain there is also a fixed guard you can't turn off: LP Agent never buys
 
 | Setting | What it does |
 | --- | --- |
-| **Export Private Key** | Export your agent wallet's key. See [Account & Wallet](/account-and-wallet#export-your-private-key). |
+| **Export Private Key** | Each agent wallet has its own key, so you export it from that agent's card in the account panel: **Open** takes you there. See [Agent wallets](/features/agent-wallets). |
 | **Discord** | Press **Connect** to link your Discord account, so when you open a ticket on our Discord, support knows it's you and can pull up your positions. **Unlink** removes it. **Link Discord** under **Finish setup** in the account panel brings you here too. |
 | **WeChat ID** | Only shown when the app is in 中文. Only the LP Agent team sees it. |
+| **Access tokens** | Let Claude, ChatGPT or Grok work on your account through LP Agent MCP. Each token or connected app can use only the agent wallets you tick for it. See [LP Agent MCP](/lp-agent-mcp#access-tokens). |
 | **System Notifications** | Push notifications for take profit, stop loss and copy events, with a switch per event. See [Notifications](/features/notifications). |
 
 ## Language
@@ -81,7 +110,7 @@ On BNB Chain there is also a fixed guard you can't turn off: LP Agent never buys
 LP Agent comes in English and Simplified Chinese (中文).
 
 - **The first time you open it**, the app follows your browser's language list: if Chinese comes before English there, it opens in 中文. Otherwise it opens in English.
-- **To switch**, click your address in the header to open the account panel. Near the bottom, next to **Language**, pick **EN** or **中文**. The app changes right away.
+- **To switch**, click your agent wallet's name in the header to open the account panel. Near the bottom, next to **Language**, pick **EN** or **中文**. The app changes right away.
 - Your pick is saved in this browser and wins over the browser language from then on.
 
 <Note>

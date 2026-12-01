@@ -3,7 +3,7 @@ title: "Pools"
 description: "Browse, filter and search liquidity pools on Solana, Robinhood Chain, BNB Chain and Elysium, and create a new one"
 ---
 
-The **Pools** page lists every pool LP Agent tracks on Solana, Robinhood Chain, BNB Chain and Elysium. Switch network with the chain picker in the header. To start from a token instead of a pool, use [Discover](/features/discover).
+The **Pools** page lists every pool LP Agent tracks on Solana, Robinhood Chain, BNB Chain and Elysium. Switch network with the chain picker in the header. Picking an agent wallet of the other chain family in the header (a Solana one, or an EVM one) moves the list to its chain too. To start from a token instead of a pool, use [Discover](/features/discover).
 
 <Frame>
   ![Pools on Solana](/images/app/sol-pools.jpg)
@@ -84,7 +84,7 @@ Your last 5 searches are kept under **Recent Searches**.
 
 ## Create a pool
 
-When a token has no pool you want, you can create one from inside the app, with your [agent wallet](/account-and-wallet#your-agent-wallet), on Solana and Robinhood Chain. Creating a pool is not available on BNB Chain or Elysium yet. You start it from [Discover](/features/discover), not from the Pools page:
+When a token has no pool you want, you can create one from inside the app, with your [agent wallet](/features/agent-wallets), on Solana and Robinhood Chain. It uses the agent wallet picked in the header when that one is on the pool's chain, else that chain's default agent wallet. The dialog has no agent picker of its own: to create from another agent wallet, pick it in the header first. Creating a pool is not available on BNB Chain or Elysium yet. You start it from [Discover](/features/discover), not from the Pools page:
 
 - **Create pool** on a token with no pool.
 - **New pool** above a token's unfolded pools, for another fee or quote token.
@@ -113,7 +113,7 @@ The **Create a pool for** dialog opens. Nothing is sent until you press its butt
 
 ### First deposit (DAMM v2 and Robinhood Chain)
 
-Type the quote side in **First deposit in** (SOL, USDC, ETH or USDG). The token side is whatever that is worth at your starting price. Both sides come from your agent wallet, so it must already hold the token. The note under the box shows the token amount it pairs with and what your agent wallet holds. If it holds too little, the dialog says how much is missing and does not create the pool. On Robinhood Chain you also need ETH for gas.
+Type the quote side in **First deposit in** (SOL, USDC, ETH or USDG). The token side is whatever that is worth at your starting price. Both sides come from that agent wallet, so it must already hold the token. The note under the box shows the token amount it pairs with and what the agent wallet holds. If it holds too little, the dialog says how much is missing and does not create the pool. On Robinhood Chain you also need ETH for gas.
 
 The pool opens at the ratio of the two sides, and your first deposit becomes a full-range position.
 
@@ -124,7 +124,7 @@ The summary shows:
 - **Pool address**: where the new pool will live.
 - **Cost to create**: about how much SOL of network rent (Solana) or ETH of gas (Robinhood Chain) it takes, on top of any deposit.
 - **First deposit**: the two amounts, or **On the pool page, right after** for DLMM.
-- **Signed by**: **Agent wallet**.
+- **Signed by**: the agent wallet that pays, by its name and full address.
 
 If a pool with the same pair and fee already exists, the button reads **Open existing pool** and takes you there instead. The button also tells you what is missing, for example **Enter a starting price** or **No agent wallet on this chain**.
 
@@ -164,11 +164,13 @@ A **Live** badge on Solana pools shows the data is streaming. When you select on
 | **Top LPer** | The wallets that made the most in this pool: total PnL, fees, positions, average age and win rate. |
 | **Activities** | A live feed of adds, removes and claims (Solana). |
 | **Your Positions** / **History** | Your open and closed positions in this pool. |
-| **Your Assets** | Tokens in your wallet, with a swap shortcut on Solana. |
+| **Your Assets** | Tokens in your agent wallet, with a swap shortcut on Solana. |
+
+**Your Positions**, **History** and **Your Assets** show the agent wallet picked in the header, when it is on this pool's chain, else that chain's default agent wallet. Pick another agent wallet in the header to see its positions here.
 
 On **Your Positions** and **History**:
 
-- The source select narrows the rows: **All positions**, **Auto only** (positions badged Auto) or **Manual only** (positions badged Manual). Copied positions show under **All positions**. Your choice is remembered in this browser. On **History** the select appears when you are looking at your own agent wallet.
+- The source select narrows the rows: **All positions**, **Auto only** (positions badged Auto) or **Manual only** (positions badged Manual). Copied positions show under **All positions**. Your choice is remembered in this browser. On **History** the select appears when you are looking at one of your own agent wallets.
 - A position you just opened shows in **Your Positions** as soon as the transaction lands, with what you put in and its range. Value, fees and uPnL fill in a few seconds later, once it has synced. Until then the row has no actions.
 
 The flag icon lets you report a pool.

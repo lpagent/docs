@@ -3,11 +3,39 @@ title: "设置"
 description: "出资币种、自动 TP/SL、滑点、代币筛选、通知、提示音、语言和你的私钥"
 ---
 
-点击顶栏里你的地址打开账户面板，再打开 **Settings**（设置）。它有四个标签页：**General**、**Swap**、**Security** 和 **Account**。改完后按 **Save Changes**。
-
-在 EVM 账户上，这里显示的是你在顶部 **Chain** 菜单里选的那个网络（Robinhood Chain、BNB Chain 或 Elysium）的设置。出资、Gas 和跟单保护都按网络分开设置。
+点击顶栏里你代理钱包的名字打开账户面板，再打开 **Settings**（设置）。它有四个标签页：**General**、**Swap**、**Security** 和 **Account**。改完后按 **Save Changes**。
 
 应用语言不在 Settings 里，而是在账户面板底部：见下面的“语言”部分。
+
+## 这些设置属于哪个代理钱包
+
+你的账户可以有多个[代理钱包（agent wallet）](/zh/features/agent-wallets)，Solana 上和 EVM 链上都可以有。Settings 打开时显示的是顶栏里选中的那个代理钱包，标题下面那一行会写明是哪一个，比如 **Settings for Solana · Main Solana**。
+
+- **Settings for**（设置对象）：在这里换成别的代理钱包，哪条链上的都行。它的设置加载完之后才能改。
+- 如果是 EVM 代理钱包，下面的网络菜单可以选 **Robinhood**、**BNB Chain** 或 **Elysium**。同一个 EVM 地址在每个网络上各有一套设置：出资、Gas 和跟单保护都按网络分开设置。
+- 如果你有没保存的改动就切换，应用会先问你，再丢掉这些改动。
+
+<Frame>
+  ![带 Settings for 代理钱包选择器的 Settings](/images/app/settings-per-agent.png)
+  <em>某一个代理钱包的 Settings，顶部是 Settings for 选择器（示例数据，Example data）</em>
+</Frame>
+
+有些设置只属于你选的那个代理钱包，其余的由这条链上的所有代理钱包共用。每个设置的名字下面都写着是哪种：**Applies to Whale A only.**（只对 Whale A 生效）或 **Applies to every agent on Solana.**（对 Solana 上的所有代理生效）。
+
+每个代理钱包各自设置的：
+
+- **Slippage**
+- **Auto TP/SL** 以及它默认的 **Take Profit** 和 **Stop Loss**
+- 代币筛选：**Jupiter Organic Score**、**Minimum Market Cap**、**Minimum 24h Volume** 和 **Minimum Holders**
+- **Keep ETH**、**Keep BNB** 或 **Keep HYPE**
+
+这条链上所有代理钱包共用的：其余全部，比如 **Base Token**、TP/SL 的 **Currency**、**Method**、**Max Pool Fee** 和 **Blacklist**。
+
+这样，一个代理钱包可以用严格的筛选和低滑点跟一个稳健的 leader，另一个用宽松的设置去追新代币，两边互不影响。
+
+新建的代理钱包一开始会复制它所在链上默认代理钱包（**Main Solana** 或 **Main EVM**）的这些设置。之后每个代理钱包各管各的。
+
+**Fund protection**（跟单的亏损上限）不在 Settings 里，而是在 **Copy LP** 页面上，每个代理钱包一个。见[管理你的跟单](/zh/features/copy-management)。
 
 ## General
 
@@ -38,7 +66,7 @@ description: "出资币种、自动 TP/SL、滑点、代币筛选、通知、提
 
 | 设置项 | 作用 |
 | --- | --- |
-| **Slippage** | 兑换（swap）时价格对你不利的最大变动幅度，单位 %。适用于代理（agent）替你做的每一次兑换：Zap In（单币入池）、跟单、平仓和换回（swap back）。超过 7% 会显示警告。 |
+| **Slippage** | 兑换（swap）时价格对你不利的最大变动幅度，单位 %。适用于这个代理钱包做的每一次兑换：Zap In（单币入池）、跟单、平仓和换回（swap back）。超过 7% 会显示警告。 |
 | **Method**（Solana） | 优先使用哪条兑换路由：**OKX**（默认）或 **Jupiter Ultra**。 |
 
 在 BNB Chain 上，兑换走 OKX 以拿到最好的价格，交易通过 PancakeSwap 的 MEV Guard 发送，避开抢跑。
@@ -71,9 +99,10 @@ description: "出资币种、自动 TP/SL、滑点、代币筛选、通知、提
 
 | 设置项 | 作用 |
 | --- | --- |
-| **Export Private Key** | 导出你代理钱包（agent wallet）的私钥。见[账户与钱包](/zh/account-and-wallet)。 |
+| **Export Private Key** | 每个代理钱包有自己的私钥，所以要在账户面板里那个代理钱包的卡片上导出：按 **Open** 就会带你过去。见[代理钱包](/zh/features/agent-wallets)。 |
 | **Discord** | 按 **Connect** 绑定你的 Discord 账号。这样你在我们的 Discord 上开工单时，客服知道是你，可以直接查到你的仓位。按 **Unlink** 解除绑定。账户面板 **Finish setup** 里的 **Link Discord** 也会带你到这里。 |
 | **WeChat ID** | 只在应用切换成中文时显示。只有 LP Agent 团队能看到。 |
+| **Access tokens**（访问令牌） | 让 Claude、ChatGPT 或 Grok 通过 LP Agent MCP 操作你的账户。每个令牌或已连接的应用只能使用你给它勾选的代理钱包。见 [LP Agent MCP](/zh/lp-agent-mcp#访问令牌)。 |
 | **System Notifications** | 止盈、止损和跟单事件的推送通知，每种事件都有单独的开关。见[通知](/zh/features/notifications)。 |
 
 ## 语言
@@ -81,7 +110,7 @@ description: "出资币种、自动 TP/SL、滑点、代币筛选、通知、提
 LP Agent 有英文和简体中文两种语言。
 
 - **第一次打开时**，应用会看你浏览器的语言列表：如果中文排在英文前面，就用中文打开，否则用英文。
-- **要切换语言**，点击顶栏里你的地址打开账户面板，在靠近底部的 **Language**（中文界面里显示为“语言”）旁边选 **EN** 或 **中文**。切换马上生效。
+- **要切换语言**，点击顶栏里你代理钱包的名字打开账户面板，在靠近底部的 **Language**（中文界面里显示为“语言”）旁边选 **EN** 或 **中文**。切换马上生效。
 - 你的选择会保存在当前浏览器里，之后优先于浏览器语言。
 
 <Note>

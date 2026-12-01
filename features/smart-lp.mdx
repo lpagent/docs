@@ -73,11 +73,15 @@ Press **Filter** to apply. Your filters are saved in this browser. **Clear** res
     Click a row or card to open the wallet's portfolio. Check its open and closed positions, PnL history and fees.
   </Step>
   <Step title="Press Copy LP">
-    The button sits next to the wallet address. It opens the [copy settings](/features/copy-settings).
+    The button sits next to the wallet address. It opens the [copy settings](/features/copy-settings), where you also pick the **Agent wallet** that runs the copy.
   </Step>
 </Steps>
 
-You can only copy wallets on your account's network. If you already copy a wallet, its portfolio shows a pill with your copy size and exit rules instead; click it to edit.
+You copy a Solana wallet from one of your Solana [agent wallets](/features/agent-wallets), and a Robinhood Chain, BNB Chain or Elysium wallet from one of your EVM agent wallets. The wallet you signed in with does not decide this.
+
+If you already copy a wallet, its portfolio shows a pill for each of your copies instead, with the agent wallet that runs it, your copy size and exit rules; click a pill to edit that copy. To copy the same wallet from another of your agent wallets, press the **+** button next to the pills (**Copy with another agent**). It shows when you have an agent wallet on that network that does not copy this wallet yet.
+
+You can't copy your own agent wallets: their portfolios have no Copy LP button.
 
 <Frame>
   ![A leader's portfolio with the Copy LP button](/images/app/sol-portfolio.jpg)

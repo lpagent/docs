@@ -3,7 +3,7 @@ title: "池子"
 description: "浏览、筛选和搜索 Solana、Robinhood Chain、BNB Chain 和 Elysium 上的流动性池，或者自己创建一个新池子"
 ---
 
-**Pools**（池子）页面列出 LP Agent 在 Solana、Robinhood Chain、BNB Chain 和 Elysium 上追踪的所有池子。用顶栏的链选择器切换网络。想先从代币挑起，而不是从池子挑起，就用 [Discover](/zh/features/discover)。
+**Pools**（池子）页面列出 LP Agent 在 Solana、Robinhood Chain、BNB Chain 和 Elysium 上追踪的所有池子。用顶栏的链选择器切换网络。在顶栏里换成另一类链的代理钱包（Solana 的，或者 EVM 的），列表也会切到它的链。想先从代币挑起，而不是从池子挑起，就用 [Discover](/zh/features/discover)。
 
 <Frame>
   ![Solana 上的池子](/images/app/sol-pools.jpg)
@@ -84,7 +84,7 @@ description: "浏览、筛选和搜索 Solana、Robinhood Chain、BNB Chain 和 
 
 ## Create a pool
 
-某个代币没有你想要的池子时，可以直接在 App 里用你的[代理钱包（agent wallet）](/zh/account-and-wallet)创建一个（创建池子），支持 Solana 和 Robinhood Chain。BNB Chain 和 Elysium 上暂时还不能创建池子。入口在 [Discover](/zh/features/discover)，不在 Pools 页面：
+某个代币没有你想要的池子时，可以直接在 App 里用你的[代理钱包（agent wallet）](/zh/features/agent-wallets)创建一个（创建池子），支持 Solana 和 Robinhood Chain。如果顶栏里选中的代理钱包在这个池子的链上，就用它，否则用这条链的默认代理钱包。创建窗口本身没有代理钱包选择器：想用另一个代理钱包创建，先在顶栏里选它。BNB Chain 和 Elysium 上暂时还不能创建池子。入口在 [Discover](/zh/features/discover)，不在 Pools 页面：
 
 - 没有池子的代币上，按 **Create pool**。
 - 展开某个代币的池子列表，上方有 **New pool**，用来再开一个不同手续费或不同报价币的池子。
@@ -113,7 +113,7 @@ description: "浏览、筛选和搜索 Solana、Robinhood Chain、BNB Chain 和 
 
 ### 首笔存入（DAMM v2 和 Robinhood Chain）
 
-在 **First deposit in** 里输入报价币那一边的数量（SOL、USDC、ETH 或 USDG）。代币那一边就是按你的起始价格折算出来的数量。两边都从你的代理钱包里出，所以钱包里必须已经有这个代币。输入框下面会显示配对的代币数量，以及你的代理钱包里各有多少。如果不够，窗口会说明还差多少，并且不会创建池子。在 Robinhood Chain 上，你还需要一点 ETH 付 Gas。
+在 **First deposit in** 里输入报价币那一边的数量（SOL、USDC、ETH 或 USDG）。代币那一边就是按你的起始价格折算出来的数量。两边都从这个代理钱包里出，所以它里面必须已经有这个代币。输入框下面会显示配对的代币数量，以及这个代理钱包里各有多少。如果不够，窗口会说明还差多少，并且不会创建池子。在 Robinhood Chain 上，你还需要一点 ETH 付 Gas。
 
 池子按两边数量的比例开盘，你的首笔存入会成为一个全区间（full-range）仓位。
 
@@ -124,7 +124,7 @@ description: "浏览、筛选和搜索 Solana、Robinhood Chain、BNB Chain 和 
 - **Pool address**：新池子的地址。
 - **Cost to create**：创建大约要花多少，Solana 上是 SOL 的网络租金，Robinhood Chain 上是 ETH 的 Gas，不含存入的资金。
 - **First deposit**：两边的数量；DLMM 显示 **On the pool page, right after**（建好后在池子页面存入）。
-- **Signed by**：**Agent wallet**。
+- **Signed by**：出钱的那个代理钱包，显示它的名字和完整地址。
 
 如果同一个交易对、同样手续费的池子已经存在，按钮会变成 **Open existing pool**，直接带你过去。按钮也会告诉你还缺什么，比如 **Enter a starting price** 或 **No agent wallet on this chain**。
 
@@ -164,11 +164,13 @@ Solana 池子上的 **Live** 标记表示数据正在实时推送。选中你的
 | **Top LPer** | 在这个池子里赚得最多的钱包：总盈亏、手续费、仓位数、平均持仓时间和胜率。 |
 | **Activities** | 添加流动性、移除流动性和领取操作的实时动态（Solana）。 |
 | **Your Positions** / **History** | 你在这个池子里的当前仓位和已平仓的仓位。 |
-| **Your Assets** | 你钱包里的代币，Solana 上带兑换（swap）快捷入口。 |
+| **Your Assets** | 你代理钱包里的代币，Solana 上带兑换（swap）快捷入口。 |
+
+**Your Positions**、**History** 和 **Your Assets** 显示的是顶栏里选中的代理钱包（如果它在这个池子的链上），否则是这条链的默认代理钱包。在顶栏里换一个代理钱包，就能在这里看它的仓位。
 
 在 **Your Positions** 和 **History** 上：
 
-- 来源下拉框可以筛选：**All positions**（全部）、**Auto only**（只看标着 Auto 的仓位）或 **Manual only**（只看标着 Manual 的仓位）。跟单开的仓位只在 **All positions** 下显示。你的选择会记在这个浏览器里。在 **History** 上，只有看的是你自己的代理钱包时才有这个下拉框。
+- 来源下拉框可以筛选：**All positions**（全部）、**Auto only**（只看标着 Auto 的仓位）或 **Manual only**（只看标着 Manual 的仓位）。跟单开的仓位只在 **All positions** 下显示。你的选择会记在这个浏览器里。在 **History** 上，只有看的是你自己的某个代理钱包时才有这个下拉框。
 - 你刚开的仓位，交易一上链就会出现在 **Your Positions** 里，显示你投入了什么和价格区间。价值、手续费和 uPnL 几秒后同步完成才会填上，在那之前这一行没有操作按钮。
 
 旗子图标可以举报池子。

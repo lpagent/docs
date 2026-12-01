@@ -15,20 +15,34 @@ This guide takes you from zero to your first position. It works the same on Sola
     - **A wallet extension** such as Phantom, Solflare, MetaMask or Rabby. You approve one sign-in message: no transaction, no gas.
     - **WalletConnect** on desktop: scan the QR code with your phone's wallet.
     - **On your phone**: pick your wallet from the list (search works), or open LP Agent inside your wallet's built-in browser.
-    - **Continue with email**: you get a 6-digit code by email. New email accounts choose **Solana** or **Robinhood** once.
+    - **Continue with email**: you get a 6-digit code by email.
   </Step>
-  <Step title="Your agent wallet is created">
-    New accounts get an **agent wallet** straight away. It is the wallet your positions and copies run from. See [Account & Wallet](/account-and-wallet) for how it works.
+  <Step title="Your agent wallets are created">
+    Every new account gets two **agent wallets** straight away: **Main Solana** for Solana, and **Main EVM**, one 0x address for Robinhood Chain, BNB Chain and Elysium. They are the wallets your positions and copies run from. You can add more later, even several on the same chain. See [Agent wallets](/features/agent-wallets) and [Account & Wallet](/account-and-wallet).
   </Step>
 </Steps>
 
 <Note>
-  Sign in with a Solana wallet for Meteora pools, or with an EVM wallet for Robinhood Chain, BNB Chain and Elysium. One EVM account covers all three: switch with the **Chain** menu at the top of the app.
+  Any wallet or email works on every network. You don't need a Solana wallet to LP on Meteora, or an EVM wallet to LP on Robinhood Chain, BNB Chain or Elysium. Switch network with the **Chain** menu at the top of the app.
 </Note>
 
 ## 2. Fund your agent wallet
 
-Press **Deposit** in the header.
+The button at the top right of the app, next to the **Chain** menu, names your active agent wallet (for example **Main Solana**). Press it to open the Account panel.
+
+<Steps>
+  <Step title="Pick the agent wallet to fund">
+    The card at the top of the panel is your active agent wallet. To fund another one, press the arrow next to its name and pick it from the list. For an EVM agent wallet, also pick the network in the **Chain** menu: the deposit goes to that network.
+  </Step>
+  <Step title="Press Deposit">
+    Press **Deposit** on the agent wallet's card.
+  </Step>
+</Steps>
+
+<Frame>
+  ![Account panel](/images/app/account-panel.png)
+  <em>The Account panel: your active agent wallet, with Deposit, Move, Withdraw and Export. Example data</em>
+</Frame>
 
 <Frame>
   ![Deposit dialog](/images/app/rh-deposit.png)
@@ -64,7 +78,7 @@ Press **Deposit** in the header.
         Pick your size, take profit and stop loss, which pool types to follow and your protections. See [Copy Settings](/features/copy-settings).
       </Step>
     </Steps>
-    From then on, every new position the wallet opens is copied into your agent wallet. Track it all under **Copy LP**.
+    From then on, every new position the wallet opens is copied into your agent wallet. Pick which agent wallet runs the copy under **Agent wallet** in the copy dialog. Track it all under **Copy LP**.
   </Tab>
   <Tab title="Open a position yourself">
     <Steps>
@@ -72,7 +86,7 @@ Press **Deposit** in the header.
         The app opens on **Discover**. Pick a preset such as **Trending** or **Top Fee/TVL**, turn on **Hide risky**, then press **Open pool** on a token to go to its best pool. Prefer to browse pools directly? Open **Pools** and filter by quote token, protocol and liquidity. See [Discover](/features/discover).
       </Step>
       <Step title="Zap in">
-        On the pool page, type an amount, pick a price range (and on Meteora DLMM a strategy), then press **Create Position** (Solana) or **Zap In** (Robinhood Chain, BNB Chain and Elysium).
+        On the pool page, type an amount, pick a price range (and on Meteora DLMM a strategy), then press **Create Position** (Solana) or **Zap In** (Robinhood Chain, BNB Chain and Elysium). The position opens from your active agent wallet, the one named at the top right. If that one is on another chain, it opens from that chain's default agent wallet.
       </Step>
       <Step title="Protect it">
         Set take profit and stop loss on the position, or turn on **Auto TP/SL** in Settings so every new position gets them.

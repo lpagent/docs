@@ -3,7 +3,16 @@ title: "Managing Your Copies"
 description: "Copied Wallets, Analysis, Copy Logs and the protections that pause copying"
 ---
 
-The **Copy LP** page in the top menu has three tabs: **Copied Wallets**, **Analysis** and **Copy Logs**. On an EVM account, the page shows the network picked in the header's **Chain** menu (Robinhood Chain, BNB Chain or Elysium).
+The **Copy LP** page in the top menu has three tabs: **Copied Wallets**, **Analysis** and **Copy Logs**.
+
+The page shows one [agent wallet](/features/agent-wallets) at a time: the one picked in the header's agent picker. All three tabs cover only the copies that agent runs. To see another agent's copies, pick that agent in the header. For example, with **Whale A** picked you see Whale A's copies, its results and its logs, and nothing from **Main Solana**.
+
+<Frame>
+  ![The Copy LP page for one agent wallet](/images/app/copy-agents-filter.png)
+  <em>The Copy LP page shows the agent wallet picked in the header. Example data.</em>
+</Frame>
+
+For an EVM agent wallet, **Copied Wallets** lists its copies on every EVM network together, each row marked with its network. **Analysis** and **Copy Logs** show the network picked in the header's **Chain** menu (Robinhood Chain, BNB Chain or Elysium).
 
 ## Copied Wallets
 
@@ -16,7 +25,7 @@ Each row is a wallet you follow:
 
 | Column | What it shows |
 | --- | --- |
-| **Wallet** | Your label and the wallet address. Click to open the copy settings. |
+| **Wallet** | Your label and the wallet address, and under them the agent wallet that runs this copy (**Agent: Whale A**) with its address. Click to open the copy settings. |
 | **Copy size** | For example "10% of each position, up to 2 SOL", plus any pool type filters. |
 | **Auto exit** | Your take profit and stop loss, or Off. |
 | **Positions** | How many copies were opened from this wallet. |
@@ -29,7 +38,7 @@ Click **Last activity** or **PnL** to sort by it, and again to flip the order. T
 The row menu has **Edit settings**, **View portfolio**, **Copy address** and **Stop copying**. **Find Smart LP** takes you to the leaderboard.
 
 - **Pause** (switch off): nothing from this wallet is copied, **including closes**. Your open copies stay open with their own take profit and stop loss.
-- **Stop copying**: removes the wallet from your list. Positions you already copied stay open until you close them.
+- **Stop copying**: removes the wallet from your list. Positions you already copied stay open in that agent wallet until you close them.
 
 ## Analysis
 
@@ -38,6 +47,7 @@ The row menu has **Edit settings**, **View portfolio**, **Copy address** and **S
   <em>Total PnL, fees earned and cumulative PnL per copied wallet. Example data.</em>
 </Frame>
 
+- Analysis covers only the agent wallet picked in the header. Each agent's results stay apart, so you can compare **Whale A** against **Main Solana** by switching between them.
 - Pick a range: **7D**, **1M** (default), **3M**, **1Y**, **YTD** or **ALL**.
 - The top cards show **Total PnL**, **Fees earned** and **Copies opened**.
 - The chart shows cumulative PnL for each copied wallet. Hover a name in the legend to highlight its line.
@@ -47,7 +57,7 @@ Your PnL can differ from the wallet you copy: your own TP/SL can close earlier, 
 
 ## Copy Logs
 
-Copy Logs is the record of every copy with activity in the last 7 days: opened, closed, and the ones that did not happen, with the reason.
+Copy Logs is the record of every copy with activity in the last 7 days on the agent wallet picked in the header: opened, closed, and the ones that did not happen, with the reason.
 
 <Frame>
   ![Copy Logs](/images/app/rh-copy-logs.jpg)
@@ -100,7 +110,7 @@ For **Meme protection**, the fix panel also explains that if the leader often pu
 
 With Smart Token Retention on, selling a kept token is the copy's swap back. If that sale fails, the copy shows **Tokens left in wallet** with **Swap to SOL** (or the chain's coin).
 
-If your agent wallet is short on funds, a banner at the top of Copy Logs says how much you have, what the last copy needed, and how many copies did not open.
+If the agent wallet is short on funds, a banner at the top of Copy Logs says how much it has, what the last copy needed, and how many copies did not open. Top up that agent: deposit into it, or **Move** funds from another of your agents.
 
 ### Expand a row
 
@@ -112,26 +122,30 @@ Something looks off? Expand the row and press **Something off? Report this copy*
 
 ## Protections that pause copying
 
-### Fund protection (Solana)
+### Fund protection
 
 <Frame>
   ![Fund protection banner](/images/app/sol-fund-protection.png)
   <em>Fund protection: copying pauses when copy losses hit your limit</em>
 </Frame>
 
-Fund protection pauses new copies when your losses from copied positions reach a limit.
+Fund protection pauses new copies on an agent wallet when that agent's losses from copied positions reach a limit.
 
-- It is on by default for Solana accounts, at **20% of net worth**. BNB Chain and Elysium have no loss limit.
-- Press **Edit** to change the **Max loss from peak**. On save, the percentage becomes a fixed SOL amount from your net worth that day, and the count restarts.
+- **Each agent wallet has its own limit and its own count.** When one agent hits its limit, only its copies stop. For example, if **Whale A** hits its limit, **Main Solana** keeps copying.
+- It runs on Solana and Robinhood Chain. BNB Chain and Elysium have no loss limit.
+- On Solana it is on by default, at **20% of net worth**. On Robinhood Chain it is off until you set a limit. Agents with it off are listed under **Off for these agents: their copies have no loss limit**, each with a button to set it up.
+- The Copy LP page shows Fund protection for the agent wallet picked in the header. Each card names the agent, its network and its address.
+- Press **Edit** to change the **Max loss from peak**. On save, the percentage becomes a fixed amount (SOL on Solana, ETH on Robinhood Chain) from that agent's net worth that day, and the count restarts.
+- Moving funds into or out of the agent with **Move** is not counted as a loss or a gain. The limit is worked out again so it stays the same share of what is in the agent.
 - Losses count **closed copy positions only**, measured from their peak since the limit was set.
-- When the limit is hit, the banner reads **Stopped**: new opens, adds, compounds and rebalances are blocked, while **exits still follow your leaders**. Copy Logs shows **Loss limit reached**.
+- When the limit is hit, the card reads **Stopped**: new opens, adds, compounds and rebalances on that agent are blocked, while **exits still follow your leaders**. Copy Logs shows **Loss limit reached**.
 - Press **Resume** to start again with the same limit and a fresh count. **Turn off** removes the limit.
 
 ### Automatic pause when the wallet runs dry
 
-If copies keep failing because your agent wallet is out of funds or gas, LP Agent pauses copying on your wallets so they don't pile up failed attempts. An agent wallet that stays empty for a long time is paused the same way. The wallets move to **Paused**, and you get a push notification if you turned notifications on.
+On Solana and Robinhood Chain, if copies keep failing because an agent wallet is out of funds or gas, LP Agent pauses the copies that run on that agent, so they don't pile up failed attempts. An agent wallet that stays empty for a long time is paused the same way. Copies on your other agent wallets keep running. The paused wallets move to **Paused**, and you get a push notification that names the agent wallet and its network, if you turned notifications on.
 
-To resume: top up your agent wallet, then switch the wallets back on.
+To resume: top up that agent wallet (deposit, or **Move** funds from another agent), then switch the wallets back on.
 
 ## Get notified
 
