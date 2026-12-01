@@ -56,15 +56,27 @@ Click a column header to sort (click again to flip the order), or use the sort c
 
 ## Filters
 
+The **Active** switch at the top left (**24H**, **7D**, **30D**, **All**) keeps wallets that traded in that window. It starts on **7D**. Press **Filters** for the rest:
+
 | Filter | Default |
 | --- | --- |
-| **Active** (Last 24h, Last 7 days, Last 30 days, Any time) | Last 7 days |
-| **Min Win Rate (%)** | 80 |
-| **Min Positions** | 50 |
-| **Min Avg Age (hrs)** | 0.2 |
-| **More filters**: Min Profit, Min Monthly Profit, Min Expected Value, Min Fees Earned, First Activity Before | Empty |
+| **Search** (a wallet address) | Empty |
+| **Win rate (%)** | 80 |
+| **Positions** | 50 |
+| **Avg position age (hours)** | 0.2 |
+| **All-time profit**, **Monthly profit**, **Expected value per position**, **Fees earned** (in the unit of the **$** toggle) | Empty |
+| **First position on or before** (a date) | Empty |
 
-Press **Filter** to apply. Your filters are saved in this browser. **Clear** resets them.
+Every limit is a minimum; you can type `2.5k` or `1.5m`. **Apply** applies them and **Reset** goes back to the defaults. Your filters are saved in this browser, except a search.
+
+### The filters line
+
+The filters you have on sit on their own line under the toolbar, one chip each: `Win rate ≥ 60%`, `Positions ≥ 20`. The three defaults have a dashed outline until you change them.
+
+- **Click a chip** to change that limit alone, or a date or search. Esc closes without changing anything.
+- **The cross** on a chip removes that filter.
+- **Reset** at the end of the line goes back to the defaults. It shows while a filter you set is on.
+- On Solana, filtering opens once you have deposited to your agent wallet. Until then the chips show what the list is filtered by, but cannot be changed.
 
 ## Copy a wallet
 
