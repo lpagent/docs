@@ -69,7 +69,15 @@ Turn on **Hide risky** to drop tokens scored under 40. Tokens with no audit data
 
 ## Filters
 
-**Filters** narrows any list by token (address or ticker), whether the token has a pool, and ranges for market cap, liquidity, 24h volume, holders and age in hours. Amounts are in USD; you can type `500k`, `1.5m` or `2b`. Active filters show as chips above the table; remove one with its cross.
+**Filters** narrows any list by token (address or ticker), whether the token has a pool, and ranges: market cap, liquidity, volume, volume change, Fee/TVL and Fee/TVL change (each over a window you pick: 5m, 1h, 6h or 24h), holders and age in hours. Amounts are in USD; you can type `500k`, `1.5m` or `2b`. Fee/TVL and the changes are percent: `0.5`, `150`, `-20`. Both ends of a range count: a minimum of $100K keeps a token at exactly $100K.
+
+### The filters line
+
+The filters you have on sit on their own line between the toolbar and the table, one chip per filter, so the toolbar never moves however many there are. A range is one chip: `Liquidity $100K–$10M`, `Vol 24h ≥ $100K`. The **Filters** button shows how many filters are on.
+
+- **Click a chip** to change that filter alone. A range opens a **Min** and a **Max** box, each with its own clear button: clear **Min**, press Enter, and `Vol 24h $100K–$1M` becomes `Vol 24h ≤ $1M`. **Pools** opens its choices and **Token** a search box. Esc closes without changing anything. A value that is not a number, or a min above the max, is not applied.
+- **The cross** on a chip removes the whole filter.
+- **Clear all** at the end of the line removes every filter. The **No Pool** preset stays on.
 
 ## Open a pool
 

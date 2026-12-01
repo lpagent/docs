@@ -43,13 +43,13 @@ description: "浏览、筛选和搜索 Solana、Robinhood Chain、BNB Chain 和 
 
 ## 筛选
 
-按 **Filters**（筛选）打开整张表单。按钮上会显示设了几项筛选（各个范围、搜索和 **Small pools**）。
+按 **Filters**（筛选）打开整张表单。按钮上会显示生效的筛选数量：每个范围算一项，搜索、**Small pools**，以及不是第一个选项的 **Quote Token**、**Type** 或 **Category** 也各算一项。
 
 | 筛选项 | Solana | Robinhood Chain | BNB Chain | Elysium |
 | --- | --- | --- | --- | --- |
 | **Pool or token** | 粘贴池子或代币地址 | 粘贴池子或代币地址 | 粘贴池子或代币地址 | 粘贴池子或代币地址 |
 | **Quote Token** | SOL & USDC, SOL, USDC | WETH & USDG, WETH, USDG | WBNB & USDT & USDC, WBNB, USDT, USDC | WHYPE & USDC, WHYPE, USDC |
-| **Type** / **Protocol** | All, DLMM, DAMM V2 | All, Uniswap V3, Uniswap V4 | All, PancakeSwap V3, PancakeSwap Infinity | All, Uniswap V3, Uniswap V4 |
+| **Type** / **Protocol** | All, DLMM, DAMM V2, DLMM Pro | All, Uniswap V3, Uniswap V4 | All, PancakeSwap V3, PancakeSwap Infinity | All, Uniswap V3, Uniswap V4 |
 | **Category** | - | All, Stocks | - | - |
 | **Small pools** | - | **Show pools under $5k**（默认关闭） | **Show pools under $5k**（默认关闭） | **Show pools under $5k**（默认关闭） |
 | **范围**（最小值和最大值） | 市值、流动性、24h 交易量、1h 交易量、24h 手续费、池龄（小时）、基础手续费（%）、bin step、有机评分 | 市值、流动性、24h 交易量、1h 交易量、24h 手续费、池龄（小时）、基础手续费（%） | 同 Robinhood Chain | 同 Robinhood Chain |
@@ -59,9 +59,18 @@ description: "浏览、筛选和搜索 Solana、Robinhood Chain、BNB Chain 和 
 - 金额单位是 USD，可以直接输入 `500k`、`1.5m` 或 `2b`。
 - **Apply**（应用）会应用筛选条件、保存到当前网络，并关上表单。**Clear all** 全部重置。
 - **Copy link** 复制一个带表单里筛选条件的链接，方便你分享这个视图。
-- 在 Solana 上，新用户一开始就带有最低流动性、交易量和有机评分的门槛，免得列表被粉尘池刷屏。
+- 在 Solana 上，新用户一开始就带有最低流动性、24h 和 1h 交易量（各 $10k）以及有机评分（10）的门槛，免得列表被粉尘池刷屏。选择 **DLMM Pro** 时不带这些初始门槛，因为 DLMM Pro 的池子目前都还很小。
 - 在 Robinhood Chain 和 BNB Chain 上，低于 $5k 的池子默认隐藏，除非你打开 **Small pools**、搜索地址或者自己设最低流动性。在 Elysium 上这个门槛是 $1,000。在这三条链上，显示 TVL 在 $50k 以上、但几乎没有交易量的池子，浏览时也会被排除。
 - Elysium 池子的 TVL 和交易量数据来自 GeckoTerminal。
+
+### 筛选行
+
+生效的筛选单独占一行，位于工具栏和表格之间，每项筛选一个小标签：`Type DLMM Pro`、`Liquidity ≥ $20k`、`Age ≤ 24h`。Solana 的初始门槛是虚线边框：它们不是你设的，但同样会隐藏池子。
+
+- **点标签本身**，只修改这一项筛选。范围会打开 **Min** 和 **Max** 两个输入框，每个框都有自己的清除按钮，可以只去掉一端、保留另一端。**Quote Token**、**Type** 和 **Category** 会打开它们的选项。搜索或 **Small pools** 的标签会打开 **Filters** 表单。按 Esc 关闭，什么都不改。
+- **点标签上的叉号**，去掉这一项筛选。
+- 这一行末尾的 **Clear all** 恢复到初始门槛。只有在你自己设了筛选时才会显示。
+- 在这一行做的修改会保存到当前网络，也会写进页面链接，和 **Apply** 一样。
 
 ## 代币化股票（Robinhood Chain）
 

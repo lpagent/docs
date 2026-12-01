@@ -56,15 +56,27 @@ description: "找到靠 LP 手续费赚钱的钱包，然后跟单"
 
 ## 筛选
 
+左上角的 **Active**（活跃时间）开关（**24H**、**7D**、**30D**、**All**）只保留在这个时间窗口内有交易的钱包，默认是 **7D**。其余筛选按 **Filters**：
+
 | 筛选项 | 默认值 |
 | --- | --- |
-| **Active**（活跃时间：Last 24h、Last 7 days、Last 30 days、Any time） | Last 7 days |
-| **Min Win Rate (%)** | 80 |
-| **Min Positions** | 50 |
-| **Min Avg Age (hrs)** | 0.2 |
-| **More filters**：Min Profit、Min Monthly Profit、Min Expected Value、Min Fees Earned、First Activity Before | 空 |
+| **Search**（钱包地址） | 空 |
+| **Win rate (%)** | 80 |
+| **Positions** | 50 |
+| **Avg position age (hours)** | 0.2 |
+| **All-time profit**、**Monthly profit**、**Expected value per position**、**Fees earned**（单位跟随 **$** 开关） | 空 |
+| **First position on or before**（一个日期） | 空 |
 
-按 **Filter** 应用。筛选条件会保存在这个浏览器里。**Clear** 会把它们重置。
+每项都是下限，可以输入 `2.5k` 或 `1.5m`。**Apply** 应用，**Reset** 恢复默认值。筛选条件会保存在这个浏览器里，搜索除外。
+
+### 筛选行
+
+生效的筛选单独占一行，位于工具栏下方，每项一个小标签：`Win rate ≥ 60%`、`Positions ≥ 20`。三项默认值在你修改之前是虚线边框。
+
+- **点标签本身**，只修改这一项下限，或者日期、搜索。按 Esc 关闭，什么都不改。
+- **点标签上的叉号**，去掉这一项筛选。
+- 这一行末尾的 **Reset** 恢复默认值。只有在你自己设了筛选时才会显示。
+- 在 Solana 上，往代理钱包充值之后才能筛选。在那之前，标签只显示列表按什么筛选，不能修改。
 
 ## 跟单一个钱包
 
