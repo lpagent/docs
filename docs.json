@@ -55,6 +55,17 @@
                 ]
               },
               {
+                "group": "LP Agent MCP",
+                "pages": [
+                  "lp-agent-mcp",
+                  "lp-agent-mcp/claude",
+                  "lp-agent-mcp/chatgpt",
+                  "lp-agent-mcp/grok",
+                  "lp-agent-mcp/grok-bot",
+                  "lp-agent-mcp/cursor"
+                ]
+              },
+              {
                 "group": "App",
                 "pages": [
                   "features/settings",
@@ -111,17 +122,6 @@
                   "llms-txt",
                   "ai-api-guide",
                   "cli"
-                ]
-              },
-              {
-                "group": "LP Agent MCP",
-                "pages": [
-                  "lp-agent-mcp",
-                  "lp-agent-mcp/claude",
-                  "lp-agent-mcp/chatgpt",
-                  "lp-agent-mcp/grok",
-                  "lp-agent-mcp/grok-bot",
-                  "lp-agent-mcp/cursor"
                 ]
               }
             ]
@@ -209,6 +209,17 @@
                 ]
               },
               {
+                "group": "LP Agent MCP",
+                "pages": [
+                  "zh/lp-agent-mcp",
+                  "zh/lp-agent-mcp/claude",
+                  "zh/lp-agent-mcp/chatgpt",
+                  "zh/lp-agent-mcp/grok",
+                  "zh/lp-agent-mcp/grok-bot",
+                  "zh/lp-agent-mcp/cursor"
+                ]
+              },
+              {
                 "group": "应用",
                 "pages": [
                   "zh/features/settings",
@@ -265,17 +276,6 @@
                   "zh/llms-txt",
                   "zh/ai-api-guide",
                   "zh/cli"
-                ]
-              },
-              {
-                "group": "LP Agent MCP",
-                "pages": [
-                  "zh/lp-agent-mcp",
-                  "zh/lp-agent-mcp/claude",
-                  "zh/lp-agent-mcp/chatgpt",
-                  "zh/lp-agent-mcp/grok",
-                  "zh/lp-agent-mcp/grok-bot",
-                  "zh/lp-agent-mcp/cursor"
                 ]
               }
             ]
