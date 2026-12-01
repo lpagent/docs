@@ -11,7 +11,7 @@ description: "LP Agent 帮你在 Solana、Robinhood Chain、BNB Chain 和 Elysiu
 
 LP Agent 是一款专为流动性提供者（LP）打造的 Web 应用。它给值得做 LP 的代币排名，帮你找到值得关注的池子和钱包，一键开仓，自动帮你跟单顶级 LP 的仓位，在你不在线时按止盈和止损帮你平仓。
 
-所有操作都通过**代理钱包**（agent wallet）完成：这是为你的账户创建的一个钱包，LP Agent 可以在严格的限制范围内用它执行操作。钱由你充进去，你随时可以提现，也可以导出它的私钥。
+所有操作都通过**代理钱包**（agent wallet）完成：这是为你的账户创建的钱包，LP Agent 可以在严格的限制范围内用它们执行操作。每个账户一开始就有两个：**Main Solana** 和 **Main EVM**，你还可以再添加更多，同一条链上也可以有好几个。每个代理钱包都有自己的余额、仓位和跟单。钱由你充进去，你随时可以提现，也可以导出每个钱包的私钥。
 
 ## 让 AI 帮你读文档
 
@@ -64,7 +64,7 @@ My question:
   </Card>
 </CardGroup>
 
-你的账户由你登录用的钱包决定：用 Solana 钱包登录就是 Solana 账户，用 EVM 钱包登录就是 EVM 账户，可以在 Robinhood Chain、BNB Chain 和 Elysium 上使用。EVM 账户用应用顶部的 **Chain** 菜单切换网络。
+不管你用什么钱包或邮箱登录，一个账户四个网络都能用。账户自带一个用于 Solana 的 **Main Solana** 代理钱包，和一个 **Main EVM** 代理钱包，它的同一个 0x 地址在 Robinhood Chain、BNB Chain 和 Elysium 上通用。用应用顶部的 **Chain** 菜单切换网络，用它旁边的按钮切换代理钱包。想把不同策略或不同跟单对象分开？[添加更多代理钱包](/zh/features/agent-wallets)，并在它们之间转移资金。
 
 ## 你能做什么
 
@@ -89,6 +89,9 @@ My question:
   </Card>
   <Card title="推荐返现" icon="gift" href="/zh/referral">
     填写合作伙伴（KOL）邀请码，每月拿回你所付平台手续费的一部分。
+  </Card>
+  <Card title="代理钱包" icon="wallet" href="/zh/features/agent-wallets">
+    一个账户运行多个代理钱包，任何链都行，还能在它们之间转移资金。
   </Card>
 </CardGroup>
 

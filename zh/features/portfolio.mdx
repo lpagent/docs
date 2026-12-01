@@ -3,7 +3,16 @@ title: "投资组合"
 description: "净资产、盈亏历史和所有仓位，你自己的钱包或任何钱包都能看"
 ---
 
-**Portfolio**（投资组合）默认显示你的代理钱包（agent wallet）。你也可以查看任何钱包：在搜索框里粘贴地址，或者从 Smart LP 或池子页面打开一个钱包。别人的钱包只能看，不能操作。
+**Portfolio**（投资组合）一次显示一个钱包。默认是顶栏里选中的那个[代理钱包（agent wallet）](/zh/features/agent-wallets)，标题显示它的名字，比如 **Main Solana**。你也可以查看任何钱包：在搜索框里粘贴地址，或者从 Smart LP 或池子页面打开一个钱包。别人的钱包只能看，不能操作。
+
+## 查看你的另一个代理钱包
+
+每个代理钱包都有自己的投资组合：自己的余额、仓位和历史。要看另一个：
+
+- 在顶栏里选：点击代理钱包的名字打开账户面板，再点卡片上代理钱包的名字，打开你所有代理钱包的列表，选一个。如果页面原来显示的是你的某个代理钱包，它会跟着你的选择切换，链也会跟着换。
+- 或者在账户面板里代理钱包卡片上按 **...**，再按 **View portfolio**（查看投资组合）。
+
+EVM 代理钱包会打开合并的 **EVM** 视图（见下文）。
 
 <Frame>
   ![Robinhood Chain 上的 Portfolio](/images/app/rh-portfolio.jpg)
@@ -12,11 +21,12 @@ description: "净资产、盈亏历史和所有仓位，你自己的钱包或任
 
 ## 顶部信息
 
-- 钱包地址、所在网络，以及区块浏览器和资产追踪工具的链接（Solana 上是 Solscan 和 Jupiter；Robinhood Chain 上是 Etherscan 和 DeBank；BNB Chain 上是 BscScan 和 DeBank；Elysium 上是 Elysium Explorer）。
-- 在 0x 钱包上，链选择器第一项是 **EVM**：把 Robinhood Chain、BNB Chain 和 Elysium 合在一起看，单位是 USD，因为三个网络上是同一个地址。选某一个网络就只看它自己。
+- 钱包的名字（你代理钱包的名字，或者你跟单的钱包的备注名），没有名字就显示地址，旁边的按钮可以复制完整地址。然后是所在网络，以及区块浏览器和资产追踪工具的链接（Solana 上是 Solscan 和 Jupiter；Robinhood Chain 上是 Etherscan 和 DeBank；BNB Chain 上是 BscScan 和 DeBank；Elysium 上是 Elysium Explorer）。
+- 在 0x 钱包上，链选择器第一项是 **EVM**：把 Robinhood Chain、BNB Chain 和 Elysium 合在一起看，单位是 USD，因为三个网络上是同一个地址。选某一个网络就只看它自己。如果某个网络没有返回数据，会有一条提示写明是哪个网络，在所有网络都返回之前，总数先隐藏：按 **Retry**（重试）。
 - **Refresh**（刷新）和数据最后更新的时间。
-- 在别人的钱包上：按 **Copy LP** 跟单这个钱包。详见 [Copy LP](/zh/features/copy-lp)。
+- 在别人的钱包上：按 **Copy LP** 跟单这个钱包。详见 [Copy LP](/zh/features/copy-lp)。你自己的代理钱包上没有 **Copy LP** 按钮。
 - 在 Solana 上，如果你能从没用的代币账户里领回 SOL，会显示一个横幅。详见 [Claim SOL](/zh/features/claim-sol)。
+- 在你自己的代理钱包上，如果 **Fund protection** 停掉了它的跟单，会显示一个红色横幅，写明是哪个代理钱包、哪条链和它的地址，并带一个链接到 **Copy LP** 上看详情。
 
 <Note>
   除了你自己的代理钱包，其他钱包的盈亏（PnL）可能和它实际赚到的对不上，因为测算方法有局限。详见[数据方法说明](/zh/data-methodology)。
@@ -73,7 +83,7 @@ description: "净资产、盈亏历史和所有仓位，你自己的钱包或任
 | 筛选 | 作用 |
 | --- | --- |
 | **Type** | 协议：Solana 上是 DLMM 或 DAMM V2；Robinhood Chain 和 Elysium 上是 Uniswap V3 或 Uniswap V4；BNB Chain 上是 PancakeSwap V3 或 PancakeSwap Infinity。 |
-| **Source** | **All positions**、**Auto only** 或 **Manual only**（全部、只看自动、只看手动）。只在你自己的代理钱包上有。 |
+| **Source** | **All positions**、**Auto only** 或 **Manual only**（全部、只看自动、只看手动）。只在你自己的代理钱包上有（任何一个都行）。 |
 | **Pool** | 这个钱包平过仓的某一个池子。可以按交易对搜索，也可以粘贴池子地址。 |
 | **PnL** | 盈亏的最小值和最大值，单位是页面当前显示的币种（USD、SOL、ETH、BNB 或 HYPE）。两端的值都包含在内。 |
 

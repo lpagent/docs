@@ -8,6 +8,8 @@ Open the menu (three dots) on a position in your [Portfolio](/features/portfolio
 - **Solana**: **Current**, **Deposit**, **Withdraw**, **Close**, **Claim Fee** and **Compound**.
 - **Robinhood Chain**, **BNB Chain** and **Elysium**: **Increase**, **Withdraw**, **Claim** and **Close**.
 
+Every action on a position runs from the [agent wallet](/features/agent-wallets) that holds it, whichever agent wallet is picked in the header. Money you add comes out of that agent wallet, and what you take out goes back into it. A position held by an archived agent wallet can still be withdrawn, closed and have its fees claimed, but you can't add money to it.
+
 On BNB Chain, PancakeSwap Infinity positions can be withdrawn, claimed and closed, but adding money to them is **Soon**. PancakeSwap V3 positions have every action.
 
 On Solana, **Current** shows the position at a glance: its **Min price**, **Current** and **Max price**, with how far each bound sits from the current price, its liquidity and unclaimed fees, and **Close** and **Zap out to SOL** buttons. On DLMM it also draws the position's bins, live, against the active bin.

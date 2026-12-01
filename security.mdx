@@ -1,19 +1,19 @@
 ---
 title: "Security"
-description: "How your agent wallet is protected and what automation can and cannot do"
+description: "How your agent wallets are protected and what automation can and cannot do"
 ---
 
 ## Who holds the keys
 
-Your agent wallet's keys are created and stored by [Turnkey](https://www.turnkey.com), a wallet infrastructure provider built on secure hardware. The keys never pass through LP Agent's servers.
+Your agent wallets' keys are created and stored by [Turnkey](https://www.turnkey.com), a wallet infrastructure provider built on secure hardware. The keys never pass through LP Agent's servers. Each agent wallet has its own key, and all of them sit in one key vault that belongs to you.
 
-- **You own the wallet.** The wallet or email you sign in with is the owner of your key vault.
-- **You can take the key with you.** [Export the private key](/account-and-wallet#export-your-private-key) at any time. It is decrypted inside a secure Turnkey frame, so LP Agent never sees it.
-- **You can leave at any time.** Withdraw every token to any address. There are no lockups.
+- **You own the wallets.** The wallet or email you sign in with is the owner of your key vault, and so of every agent wallet in it.
+- **You can take the keys with you.** [Export the private key](/account-and-wallet#export-your-private-key) of any agent wallet at any time. It is decrypted inside a secure Turnkey frame, so LP Agent never sees it.
+- **You can leave at any time.** Withdraw every token from any agent wallet to any address. There are no lockups.
 
 ## What automation can do
 
-Opening, copying and closing positions for you needs a key that can sign without asking you each time. LP Agent uses a **separate, restricted key** for this. It is not an owner of your wallet, and rules enforced by the wallet provider limit what it can sign.
+Opening, copying and closing positions for you needs a key that can sign without asking you each time. LP Agent uses a **separate, restricted key** for this. It is not an owner of your wallets, and rules enforced by the wallet provider limit what it can sign. The same rules cover every agent wallet in your vault.
 
 <CardGroup cols={2}>
   <Card title="Solana" icon="sun">
@@ -21,7 +21,8 @@ Opening, copying and closing positions for you needs a key that can sign without
     - Swaps through approved swap routers
     - A wallet-ownership proof for Meteora's referral program, which moves no funds
     - SOL can only move between your agent wallet's own accounts, plus network tips, the swap router's fee and the LP Agent fee
-    - Direct token transfers out are blocked
+    - [Move funds](#moving-funds-between-your-agent-wallets) only to your other Solana agent wallets, or into Relay's bridge contract
+    - Direct token transfers to anyone else are blocked
     - Token approvals and authority changes are blocked
   </Card>
   <Card title="Robinhood Chain, BNB Chain, Elysium" icon="link">
@@ -30,22 +31,32 @@ Opening, copying and closing positions for you needs a key that can sign without
     - Token approvals only to Uniswap (PancakeSwap on BNB Chain) and the approved swap routers
     - Wrapping and unwrapping the chain's coin (ETH, BNB or HYPE)
     - Paying the LP Agent fee
+    - [Move funds](#moving-funds-between-your-agent-wallets) only to your other EVM agent wallets, or into Relay's bridge contract
     - Each chain's rules are pinned to that chain, with its own contracts
   </Card>
 </CardGroup>
 
 **Withdrawals and key exports always need your own signature** (or an email code for email accounts).
 
+## Moving funds between your agent wallets
+
+When you press **Move** and confirm the quote, LP Agent signs the move for you, with no wallet prompt. The key rules only let a move reach your own agent wallets:
+
+- **On one chain**, it can only be sent to another agent wallet in your key vault.
+- **Across chains**, it can only be paid into Relay's bridge contract. Relay's quote says where the funds arrive, and LP Agent checks that it is your own agent wallet before it signs anything.
+
+A move started by LP Agent support (shown as **Started by LP Agent support**) follows the same rules. To send funds to any other address, use **Withdraw**, which needs your own signature. See [Agent wallets](/features/agent-wallets).
+
 ## Protections on your trades
 
 On top of the key rules, LP Agent adds guards you control:
 
-- **Token filters** in **Settings > Security**: minimum market cap, 24h volume and holder count, a Jupiter organic score floor on Solana, and a token blacklist. Tokens that fail are skipped. See [Settings](/features/settings#security).
+- **Token filters** in **Settings > Security**: minimum market cap, 24h volume and holder count, a Jupiter organic score floor on Solana, and a token blacklist. Tokens that fail are skipped. Each agent wallet has its own filters. See [Settings](/features/settings#security).
 - **Meme Protection** on copies skips positions where the trusted side (for example SOL, USDC, USDT, ETH, WETH, USDG, BNB, WBNB or HYPE) is nearly empty.
 - **Uniswap V4 hooked pools** are not copied unless you allow them.
 - **Max Pool Fee** (Robinhood Chain, BNB Chain, Elysium) skips copies into pools that take a big cut each time the token is bought or sold.
 - On **BNB Chain**, LP Agent never buys a token with a buy, sell or transfer tax, or one flagged as a honeypot. Transactions go through PancakeSwap's MEV Guard.
-- **Fund protection** (Solana) pauses copying when your copy losses hit the limit you set.
+- **Fund protection** (Solana and Robinhood Chain) pauses copying on an agent wallet when its copy losses hit the limit you set. Each agent wallet has its own limit.
 - **Take profit and stop loss** close positions at the thresholds you choose.
 
 See [Copy Settings](/features/copy-settings) and [Managing Your Copies](/features/copy-management).

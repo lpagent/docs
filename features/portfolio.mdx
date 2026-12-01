@@ -3,7 +3,16 @@ title: "Portfolio"
 description: "Net worth, PnL history and every position, for your wallet or any wallet"
 ---
 
-**Portfolio** shows your agent wallet by default. You can also look up any wallet: paste an address in the search box, or open a wallet from Smart LP or a pool page. Other wallets are read-only.
+**Portfolio** shows one wallet at a time. By default it is the [agent wallet](/features/agent-wallets) picked in the header, and the heading shows its name, for example **Main Solana**. You can also look up any wallet: paste an address in the search box, or open a wallet from Smart LP or a pool page. Other people's wallets are read-only.
+
+## See another of your agent wallets
+
+Each agent wallet has its own portfolio: its own balance, positions and history. To see another one:
+
+- Pick it in the header: click the agent wallet's name to open the account panel, click the name on the agent's card to open the list of your agent wallets, and choose one. If the page was showing one of your agent wallets, it follows your pick, to that agent's chain too.
+- Or press **...** on an agent's card in the account panel, then **View portfolio**.
+
+An EVM agent wallet opens on the combined **EVM** view (see below).
 
 <Frame>
   ![Portfolio on Robinhood Chain](/images/app/rh-portfolio.jpg)
@@ -12,14 +21,15 @@ description: "Net worth, PnL history and every position, for your wallet or any 
 
 ## Header
 
-- The wallet address, its network, and links to the block explorer and portfolio trackers (Solscan and Jupiter on Solana; Etherscan and DeBank on Robinhood Chain; BscScan and DeBank on BNB Chain; Elysium Explorer on Elysium).
-- On a 0x wallet, the chain picker shows **EVM** first: Robinhood Chain, BNB Chain and Elysium together, in USD, since it is the same address on each. Pick one network to see it on its own.
+- The wallet's name (your agent wallet's name, or the label of a wallet you copy) or else its address, with a button that copies the full address. Then its network, and links to the block explorer and portfolio trackers (Solscan and Jupiter on Solana; Etherscan and DeBank on Robinhood Chain; BscScan and DeBank on BNB Chain; Elysium Explorer on Elysium).
+- On a 0x wallet, the chain picker shows **EVM** first: Robinhood Chain, BNB Chain and Elysium together, in USD, since it is the same address on each. Pick one network to see it on its own. If one network does not answer, a note names it, and the totals stay hidden until every network answers: press **Retry**.
 - **Refresh** and when the data was last updated.
-- On someone else's wallet: **Copy LP** to copy it. See [Copy LP](/features/copy-lp).
+- On someone else's wallet: **Copy LP** to copy it. See [Copy LP](/features/copy-lp). Your own agent wallets have no **Copy LP** button.
 - On Solana, a banner when you can claim SOL back from unused token accounts. See [Claim SOL](/features/claim-sol).
+- On your own agent wallet, a red banner when **Fund protection** stopped its copies, naming the agent wallet, its chain and its address, with a link to the details on **Copy LP**.
 
 <Note>
-  PnL for wallets other than your own agent wallet may not match what the wallet really earned, because of limits in how it can be measured. See [Data Methodology](/data-methodology).
+  PnL for wallets other than your own agent wallets may not match what the wallet really earned, because of limits in how it can be measured. See [Data Methodology](/data-methodology).
 </Note>
 
 ## Metrics
@@ -73,7 +83,7 @@ Press **Filter** to narrow the list. The number on the button shows how many fil
 | Filter | What it does |
 | --- | --- |
 | **Type** | The protocol: DLMM or DAMM V2 on Solana; Uniswap V3 or Uniswap V4 on Robinhood Chain and Elysium; PancakeSwap V3 or PancakeSwap Infinity on BNB Chain. |
-| **Source** | **All positions**, **Auto only** or **Manual only**. Only on your own agent wallet. |
+| **Source** | **All positions**, **Auto only** or **Manual only**. Only on your own agent wallets. |
 | **Pool** | One pool this wallet has closed positions in. Search by pair, or paste a pool address. |
 | **PnL** | A minimum and a maximum PnL, in the currency the page shows (USD, SOL, ETH, BNB or HYPE). Both ends are included. |
 

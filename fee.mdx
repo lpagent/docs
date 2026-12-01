@@ -37,6 +37,8 @@ What you pay depends on **who presses the button**: you, or LP Agent's automatio
 | Swaps | 0% |
 | [Claim SOL](/features/claim-sol) | 0% |
 | Deposits and withdrawals | 0% |
+| [Move funds](#moving-funds-between-your-agent-wallets) between your agent wallets, same chain | 0% |
+| Move funds between your agent wallets, across chains | Relay's bridge fee, plus a 0.02% LP Agent fee (at least $1) |
 
 These fees are the same on every network: Solana, Robinhood Chain, BNB Chain and Elysium.
 
@@ -46,12 +48,21 @@ The rule follows the action, not how the position was opened. A position you ope
 
 **Example (manual):** you zap in 10 SOL from the pool page. LP Agent takes 0.01 SOL.
 
+## Moving funds between your agent wallets
+
+**Move** in the Account panel sends funds from one of your agent wallets to another. See [Agent wallets](/features/agent-wallets).
+
+- **On the same chain** (for example from **Main Solana** to another Solana agent wallet): a plain transfer. No bridge fee and no LP Agent fee, only the network fee.
+- **Across chains** (for example from **Main Solana** to **Main EVM** on Robinhood Chain): the funds are bridged by [Relay](https://relay.link). Relay charges its own fee, shown as **Relay fee** in the quote. LP Agent also takes 0.02% of the amount, at least $1. The quote's numbers already count both fees. A move so small that LP Agent's fee would take more than half of it is refused.
+- **Max bridge fee** caps what Relay may charge. **Standard** allows up to 3%, less on large moves. If Relay asks for more, nothing is sent, and you can choose to allow a higher fee.
+- Nothing moves until you confirm the quote. A quote is valid for up to 10 minutes, and the dialog shows the time left.
+
 ## What the fee pays for
 
 - **The fastest copies.** LP Agent watches the wallets you copy on chain in real time: 90% of copies land within 3.5 seconds of the leader's move. On Solana they land through Jito bundles, for a better landing rate. On BNB Chain they go through PancakeSwap MEV Guard, away from front-running bots.
 - **Layers of protection, so you don't lose money for nothing.** Token filters (market cap, volume, holders, organic score and a blacklist) skip bad tokens, Meme Protection skips copies with an empty safe side, hooked Uniswap V4 pools are skipped unless you allow them, tokens that charge a buy, sell or transfer tax are not bought on BNB Chain, Fund protection pauses copying when your losses hit your limit, and Take Profit and Stop Loss close positions at your levels. See [Security](/security#protections-on-your-trades).
 - **Nothing to run.** No bot, server or RPC node to set up or pay for. Copies, [Take Profit and Stop Loss](/features/take-profit-stop-loss), auto rebalance and compounding keep running around the clock, even when your computer is off.
-- **Your keys stay protected.** Your agent wallet's keys live with Turnkey on secure hardware, and the key that automation signs with cannot send your funds anywhere but your own accounts. See [Security](/security).
+- **Your keys stay protected.** Your agent wallets' keys live with Turnkey on secure hardware, and the key that automation signs with cannot send your funds anywhere but your own agent wallets. See [Security](/security).
 - **Pools found for you.** No hunting for pools yourself: [Discover](/features/discover) ranks pools and tokens by fees, volume and price moves, with safety checks, and [Smart LP](/features/smart-lp) shows wallets worth copying.
 - **0% swap fee.** Zaps, rebalances and copies swap tokens with no LP Agent fee on the swap.
 - **You pay when you earn.** Opening a copy is free, and the 8% comes only out of LP fees collected. A copy that earns no fees costs nothing.

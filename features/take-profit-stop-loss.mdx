@@ -21,14 +21,14 @@ Tick a box to turn that side on, then press **Save Changes**. Untick it to turn 
   The currency matters. A SOL/USDC position can be up in USD and down in SOL at the same time. Pick the currency you actually count your gains in.
 </Tip>
 
-TP and SL work on positions in your agent wallet. A position sitting in your sign-in wallet can't use them.
+TP and SL work on positions in your agent wallets. A position sitting in your sign-in wallet can't use them.
 
 ## Give every new position TP/SL: Auto TP/SL
 
-Go to **Settings > General > Auto TP/SL**.
+Go to **Settings > General > Auto TP/SL**. Auto TP/SL and its **Take Profit** and **Stop Loss** defaults are set per [agent wallet](/features/agent-wallets): pick the agent wallet in **Settings for** first. The **Currency** is shared by every agent wallet on the chain.
 
 - Off by default. When it is off, you set TP/SL on each position yourself.
-- When it is on, every **new** position gets the defaults below:
+- When it is on, every **new** position this agent wallet opens gets the defaults below:
   - **Currency** (the chain's coin or USD)
   - **Take Profit**: 10% by default
   - **Stop Loss**: 10% by default
@@ -40,7 +40,7 @@ Go to **Settings > General > Auto TP/SL**.
 
 ## What happens when it triggers
 
-1. LP Agent closes the position from your agent wallet and swaps it back (SOL on Solana; the currency you opened with on Robinhood Chain, BNB Chain and Elysium).
+1. LP Agent closes the position from the agent wallet that holds it and swaps it back (SOL on Solana; the currency you opened with on Robinhood Chain, BNB Chain and Elysium).
 2. The position moves to **Historical positions** with its final PnL.
 3. If you turned on notifications, you get a **Take profit hit** or **Stop loss hit** push with the result. See [Notifications](/features/notifications).
 4. The position's **Logs** show each step, such as take profit queued and close success.

@@ -11,7 +11,7 @@ description: "LP Agent helps you find the right token, then open, copy and manag
 
 LP Agent is a web app for liquidity providers. It ranks the tokens worth an LP, finds pools and wallets worth following, opens positions in one click, copies the positions of top LPs for you, and closes them with take profit and stop loss while you are away.
 
-Everything runs from an **agent wallet**: a wallet created for your account that LP Agent can act from, within strict limits. You fund it, you can withdraw from it at any time, and you can export its private key.
+Everything runs from **agent wallets**: wallets created for your account that LP Agent can act from, within strict limits. Every account starts with two, **Main Solana** and **Main EVM**, and you can add more, even several on the same chain. Each one has its own balance, positions and copies. You fund them, you can withdraw at any time, and you can export each one's private key.
 
 ## Ask AI about LP Agent
 
@@ -64,7 +64,7 @@ Every page also has a **Copy page** menu next to its title. It sends just that p
   </Card>
 </CardGroup>
 
-The wallet you sign in with sets your account: a Solana wallet gives you a Solana account, an EVM wallet gives you an EVM account that works on Robinhood Chain, BNB Chain and Elysium. On an EVM account, switch network with the **Chain** menu at the top of the app.
+One account works on all four networks, whatever wallet or email you sign in with. It comes with a **Main Solana** agent wallet for Solana and a **Main EVM** agent wallet, whose one 0x address works on Robinhood Chain, BNB Chain and Elysium. Switch network with the **Chain** menu at the top of the app, and switch agent wallet with the button next to it. Want to keep strategies or leaders apart? [Add more agent wallets](/features/agent-wallets) and move funds between them.
 
 ## What you can do
 
@@ -89,6 +89,9 @@ The wallet you sign in with sets your account: a Solana wallet gives you a Solan
   </Card>
   <Card title="Referral cashback" icon="gift" href="/referral">
     Add a partner code and get part of the fees you pay back every month.
+  </Card>
+  <Card title="Agent wallets" icon="wallet" href="/features/agent-wallets">
+    Run several agent wallets from one account, on any chain, and move funds between them.
   </Card>
 </CardGroup>
 

@@ -1,0 +1,333 @@
+---
+title: "代理钱包"
+description: "可以，一个 LP Agent 账户能有多个钱包。在 Solana 或 EVM 上添加代理钱包，每个都有自己的资金、仓位和跟单，还能在它们之间转移资金。"
+---
+
+**可以，一个 LP Agent 账户能同时拥有多个钱包。** 你只需登录一次，就能在这个账户里拥有最多 20 个代理钱包，Solana 和 EVM 链都行，同一条链上也可以有好几个。每个代理钱包都有自己的余额、仓位、跟单和盈亏（PnL），几下点击就能在它们之间转移资金。
+
+## 什么是代理钱包
+
+**代理钱包**（agent wallet）是 LP Agent 替你保管并签名的钱包，所以它开仓、跟单和平仓时不用你每笔交易都签名。它不是你用来登录的钱包。登录方式见[账户与钱包](/zh/account-and-wallet)。
+
+每个账户一开始就有两个代理钱包：
+
+| 代理钱包 | 链 | 用途 |
+| --- | --- | --- |
+| **Main Solana** | Solana | Meteora DLMM 和 DAMM v2 池子 |
+| **Main EVM** | EVM | 一个 0x 地址，用于 Robinhood Chain、BNB Chain 和 Elysium |
+
+用哪个钱包登录都没关系：用 Solana 钱包登录也会有 Main EVM，用 EVM 钱包登录也会有 Main Solana。新的邮箱账户两个都有，不用选网络。
+
+一个 EVM 代理钱包在三条 EVM 链上是同一个地址。每条链在这个地址上的余额各算各的：Robinhood Chain 上的 ETH、BNB Chain 上的 BNB 和 Elysium 上的 HYPE 是不同的币。
+
+## 为什么要添加更多代理钱包
+
+每个代理钱包都是一份独立的钱。一个钱包里发生的事不会影响其他钱包。常见用法：
+
+- **每个跟单对象一个代理钱包。** 用 **Whale A** 跟一个钱包，用 **Meme scalps** 跟另一个。某个带单人这周亏了，亏损只留在那个代理钱包里，另一个代理钱包的钱不受影响。
+- **每种策略一个代理钱包。** 长期稳定的池子放在 Main Solana，短线 meme 挖矿放在 **Meme scalps**。
+- **手动的钱和跟单的钱分开。** 用 Main Solana 手动开仓，让跟单在另一个代理钱包里跑，这样你一眼就知道哪些盈亏是自己的，哪些是带单人的。
+- **小额试跟。** 往新的代理钱包里放一点钱，用它跟某个带单人，效果好再加钱。
+- **按链的用途拆分。** 比如在 EVM 上开一个 **BNB copies** 代理钱包，专门跟 BNB Chain 上的带单人，和 Main EVM 分开。
+
+## 账户面板里的代理钱包
+
+你的代理钱包都在账户面板里。点应用右上角链菜单旁边的代理按钮就能打开。按钮上显示的是你当前活跃代理钱包的名字。
+
+<Frame>
+  ![顶部栏的链菜单和代理选择按钮](/images/app/agent-picker-header.png)
+  <em>顶部栏：链菜单，然后是当前活跃的代理钱包。示例数据（Example data）。</em>
+</Frame>
+
+面板顶部的 **Agent wallets**（代理钱包）显示你有几个代理钱包，以及它们按美元计的 **Total**（合计）。下面是当前活跃代理钱包的卡片。
+
+<Frame>
+  ![带代理钱包卡片的账户面板](/images/app/account-panel.png)
+  <em>账户面板：当前活跃的代理钱包，带 Deposit、Move、Withdraw 和 Export。示例数据（Example data）。</em>
+</Frame>
+
+卡片上显示：
+
+- 代理钱包的名字，Main Solana 和 Main EVM 上有 **Default**（默认）标记。点名字可以打开你所有代理钱包的列表。
+- 它的短地址和复制按钮，以及 **...** 菜单。
+- 它按美元和链自己的币（SOL 或 ETH）计算的余额，以及它有几个持仓、几个跟单。
+- 这个代理钱包的 **Deposit**（充值）、**Move**（转移）、**Withdraw**（提现）和 **Export**（导出）。
+- 这个代理钱包持有的代币。点一下代币就能兑换。
+
+## 添加代理钱包
+
+1. 打开账户面板，点代理钱包的名字打开列表。
+2. 点列表底部的 **Add agent wallet**（添加代理钱包）。
+3. 选择 **Chain**（链）：**Solana** 或 **EVM**。EVM 代理钱包可以用在 Robinhood Chain、BNB Chain 和 Elysium 上。
+4. 输入 1 到 32 个字符的 **Name**（名称），比如 `Whale A`。
+5. 点 **Add agent wallet**。
+
+<Frame>
+  ![添加代理钱包对话框](/images/app/agent-wallets-add.png)
+  <em>添加代理钱包：选链，再起个名字。示例数据（Example data）。</em>
+</Frame>
+
+新的代理钱包是空的，没有仓位也没有跟单。它会马上变成你的活跃代理钱包，所以下一步通常是用 **Deposit** 或 **Move** 给它充钱。
+
+一个账户最多可以有 20 个活跃的代理钱包。超过之后，应用会提示 **You have reached the limit of agent wallets.**（已达到代理钱包数量上限）
+
+<Frame>
+  ![账户面板里的代理钱包列表](/images/app/agent-wallets-list.png)
+  <em>代理钱包列表：每个代理钱包的链、地址和价值，底部是 Add agent wallet。示例数据（Example data）。</em>
+</Frame>
+
+## 切换活跃代理钱包
+
+在账户面板的列表里选一个代理钱包。它就成了你的**活跃代理钱包**：
+
+- 顶部栏按钮显示它的名字。
+- **Portfolio**（投资组合）打开时显示它。
+- 你在它所在的链上开仓或开始跟单时，LP Agent 默认从它出发。
+
+如果活跃代理钱包和你要操作的链不是同一类（比如活跃的是 Main Solana，而你在 Robinhood Chain 上打开一个池子），LP Agent 会用那条链的默认代理钱包 Main EVM。
+
+开仓、加流动性和兑换表单没有自己的代理钱包选择框：它们使用活跃代理钱包，所以请先在顶部栏选好代理钱包。给已有仓位加仓时，总是使用持有该仓位的代理钱包。开始跟单则不同：跟单表单有自己的 **Agent wallet**（代理钱包）选择框。
+
+## “Default”是什么意思
+
+**Default**（默认）标在每类链的第一个代理钱包上：Main Solana 和 Main EVM。在没有指定代理钱包的时候，LP Agent 就用默认代理钱包，比如：
+
+- 在活跃代理钱包不在的链上操作，见上文；
+- 跟单没有指定代理钱包；
+- AI 应用或访问令牌没有说用哪个代理钱包（见下方“在 AI 应用和 API 里使用代理钱包”）。
+
+默认代理钱包不能更换，也永远不能被归档。
+
+## 重命名和查看投资组合
+
+点代理钱包卡片上的 **...**：
+
+- **View portfolio**（查看投资组合）打开这个代理钱包自己的 Portfolio：它的持仓、历史和盈亏。
+- **Rename**（重命名）修改它的名字。名字只是个标签：地址、资金和仓位都不变。
+
+<Frame>
+  ![代理钱包菜单：View portfolio 和 Rename](/images/app/agent-wallets-menu.png)
+  <em>代理钱包的 ... 菜单。示例数据（Example data）。</em>
+</Frame>
+
+## 可以删除代理钱包吗？
+
+不可以。代理钱包永远不会被删除，因为它的历史和盈亏要一直能查到。应用里目前也没有删除或归档代理钱包的按钮。
+
+代理钱包可能会被**归档**。归档的代理钱包显示在代理钱包列表底部的 **Archived**（已归档）下，并且：
+
+- 保留它的地址、历史和盈亏；
+- 只能往外拿钱：**Withdraw**、**Export**、**Move** 到别的代理钱包，以及对它还持有的仓位做提取、平仓或领取手续费；
+- 不能开仓、加流动性、复投或跟单，也不能接收转入的资金；
+- 不能重命名。
+
+默认代理钱包（Main Solana 或 Main EVM）永远不会被归档。
+
+## 每个代理钱包各自独立的内容
+
+| | 每个代理钱包 |
+| --- | --- |
+| **余额** | 它自己的代币和币。Deposit 只充到这个代理钱包。 |
+| **仓位** | 仓位属于开它的代理钱包。不管当前活跃的是哪个，加仓、提取、领取、复投、再平衡和平仓都由这个代理钱包签名。 |
+| **跟单** | 每个跟单只在一个代理钱包上运行，只花这个代理钱包的钱。 |
+| **盈亏** | 按代理钱包分别计算。**View portfolio** 显示单个代理钱包的数据。 |
+| **私钥** | 每个代理钱包都有自己的私钥。卡片上的 **Export** 只导出这一把私钥。 |
+
+### 每个代理钱包的充值、提现和导出
+
+卡片上的按钮只作用于这张卡片的代理钱包：
+
+- **Deposit** 给这个代理钱包充值。用 **Receive**（收款）查看它的地址和二维码。EVM 代理钱包要注意转账用的网络：同一个地址在每条 EVM 链上的余额是分开的。
+- **Withdraw** 从这个代理钱包转到任意外部地址，步骤和以前一样是三步。见[账户与钱包](/zh/account-and-wallet)里的“提现”。
+- **Export**（钥匙图标）显示这个代理钱包的私钥。见[账户与钱包](/zh/account-and-wallet)里的“导出私钥”。
+
+想把钱从你的一个代理钱包转到另一个，用 **Move**，不要用 Withdraw。见下方“在代理钱包之间转移资金”。
+
+### 设置：按代理钱包还是按链
+
+在 **Settings**（设置）里，**Settings for**（设置对象）选择框决定你在改哪个代理钱包。
+
+<Frame>
+  ![带 Settings for 代理选择框的设置](/images/app/settings-per-agent.png)
+  <em>单个代理钱包的设置。示例数据（Example data）。</em>
+</Frame>
+
+- **按代理钱包：** 滑点、TP/SL 默认值、代币安全过滤、Auto TP/SL，以及 EVM 链上的 gas 补充（Keep ETH、Keep BNB 或 Keep HYPE）。这些显示 **Applies to** 某个代理钱包 **only**（仅适用于该代理）。
+- **同一条链上所有代理钱包共用：** 其他所有设置，比如 **Base Token** 以及兑换和手续费相关设置。这些显示 **Applies to every agent on** 某条链（适用于该链上所有代理）。
+
+新的代理钱包会复制你添加它那一刻这条链的设置。之后它按代理钱包的设置就是它自己的了：改 Whale A 的滑点不会改到 Main Solana 的。
+
+详见[设置](/zh/features/settings)。
+
+### 按代理钱包的资金保护和自动暂停
+
+安全机制按代理钱包和链分别生效，一个代理钱包出问题不会让别的停下来：
+
+- **Fund protection**（资金保护，暂停新跟单的亏损上限）按代理钱包设置和触发。在 Copying 页面，每个开启了它的代理钱包各占一行，其他的列在 **Set up** 下面。触发时，只有这个代理钱包上的跟单会暂停。
+- 钱包 Gas 或资金用完时的**自动暂停**只暂停这个代理钱包上的跟单。其他的照常跟单。
+
+详见[跟单管理](/zh/features/copy-management)。
+
+### 通知会写明代理钱包
+
+每条关于仓位、跟单、暂停、资金保护或平仓的推送，开头都是代理钱包的名字和链，比如 `Whale A (Solana): ...`。点开会进入这个代理钱包的 Portfolio 或 Copying 页面。详见[通知](/zh/features/notifications)。
+
+## 用多个代理钱包跟单
+
+- 每个跟单在一个代理钱包上运行，开始跟单时用 **Agent wallet** 选择。新的跟单默认用你在这条链上的活跃代理钱包。
+- 你的多个代理钱包可以跟同一个钱包：每个代理钱包对同一个钱包只能跟一次，各有各的设置。在已跟单的钱包上，用 **Copy with another agent**（用另一个代理跟单）从另一个代理钱包再开一个跟单。
+- 只有当跟单在当前代理钱包上没有持仓时，才能把它换到另一个代理钱包。先把持仓平掉。
+- **Copy LP** 页面（Copied Wallets、Analysis、Copy Logs）显示活跃代理钱包的跟单。想看其他代理钱包的跟单，请在顶部栏切换。
+
+详见[跟单 LP](/zh/features/copy-lp) 和[跟单管理](/zh/features/copy-management)。
+
+## 在代理钱包之间转移资金
+
+**Move**（转移）把钱从你的一个代理钱包转到另一个，都在你的账户里。在你看到报价并确认之前，什么都不会转出。
+
+<Frame>
+  ![带报价的 Move funds 对话框](/images/app/move-funds.png)
+  <em>Move funds：From、To、金额和报价。示例数据（Example data）。</em>
+</Frame>
+
+### 怎么转
+
+1. 在账户面板里代理钱包的卡片上，点 **Move**（箭头图标）。
+2. **From**（从）：钱从哪个代理钱包出去。如果是 EVM 代理钱包，还要选钱从哪条链出去：Robinhood Chain、BNB Chain 或 Elysium。
+3. **To**（到）：你的另一个活跃代理钱包。EVM 代理钱包也可以转给自己在另一条 EVM 链上的地址，比如把 Robinhood Chain 上的 ETH 转成同一地址在 BNB Chain 上的 BNB。
+4. 选 **Currency**（币种），输入 **Amount**（数量），或者点 **Max**（最大）。
+5. 跨链时，选 **Receive as**（到账币种）：目标代理钱包收到的币。
+6. 报价会自动出来。核对之后点 **Move funds**（转移资金）。
+
+每条链上可以转的币：
+
+| 链 | 币种 |
+| --- | --- |
+| Solana | SOL、USDC、USDG |
+| Robinhood Chain | ETH、USDG |
+| BNB Chain | BNB、USDT、USDC |
+| Elysium | HYPE、USDC |
+
+### 同一条链：直接转账
+
+两端在同一条链上时（比如 Main Solana 转到 Whale A），就是一笔普通的链上转账，转的是同一种币。不走跨链桥，也没有跨链手续费：只付正常的网络手续费。报价上会写 **Same chain: a plain transfer, no bridge fee.**（同链：直接转账，无跨链手续费）
+
+### 跨链：通过 Relay 跨链桥
+
+两端在不同的链上时（比如 Main Solana 转到 Robinhood Chain 上的 Main EVM），LP Agent 会通过跨链桥 [Relay](https://relay.link) 把资金转过去。报价上显示：
+
+| 项目 | 含义 |
+| --- | --- |
+| **You receive**（你将收到） | 大约能到账多少，以及保证 **at least**（至少）到账多少。 |
+| **You send**（你将发送） | 从来源代理钱包转出多少。 |
+| **Swap on**（某条链上兑换） | 只在币需要先兑换时出现（见下文）。 |
+| **Network**（网络） | 从哪条链到哪条链。 |
+| **Relay fee**（Relay 手续费） | Relay 为这次跨链收取的费用。 |
+| **Time**（时间） | 大约多久到账。 |
+| **Left on the agent**（代理剩余） | 来源代理钱包留着付 Gas 的币（见下文）。 |
+| **Token account rent**（代币账户租金） | 只在 Solana 上、目标需要新的代币账户时出现。 |
+| **From** / **To** | 两个代理钱包的名字和完整地址。请核对。 |
+
+跨链时 LP Agent 自己也收一小笔费用：转移金额的 0.02%，最低 $1。如果这笔费用会超过转移金额的一半，应用会提示 **Too small to move across chains. Move a larger amount.**（金额太小，无法跨链。请转更多。）
+
+### 跨链手续费上限
+
+**Max bridge fee**（跨链手续费上限）是 Relay 这次最多能收多少。**Standard**（标准）最多 3%，金额大时更低。你也可以改成允许 5%、7% 或 10%。如果 Relay 要的超过你的上限，什么都不会转出，应用会提供 **Allow up to**（最多允许）一个更高的上限。从 Elysium 转出时经常需要更高的上限，因为 Relay 在那里收得更多。
+
+### 先兑换
+
+Relay 不支持把 HYPE 从 Elysium 跨链转出。你把 HYPE 转到别的链时，来源代理钱包会先在 Elysium 上把它换成 USDC，再把 USDC 跨链。报价会同时显示这两步。在 Elysium 上的代理钱包之间转 HYPE，转的仍然是 HYPE。
+
+### 代理剩余
+
+每次转移都会在来源代理钱包里留一点这条链自己的币，以便之后还能付 Gas：
+
+| 链 | 留作 Gas |
+| --- | --- |
+| Solana | 0.01 SOL |
+| Robinhood Chain | 0.001 ETH |
+| BNB Chain | 0.0005 BNB |
+| Elysium | 0.005 HYPE |
+
+**Max** 会转出除此之外的全部。有一个例外：在两个 Solana 代理钱包之间用 **Max** 转 SOL，会把来源钱包清空，只扣 0.000025 SOL 的网络手续费。
+
+要转代币（USDC、USDG、USDT），来源代理钱包里得有一些这条链的币付 Gas。没有的话，应用会提示 **Keep some of this chain's own coin (SOL, ETH, HYPE or BNB) in this agent for the network fee.**（请在该代理中保留一些本链原生币用于支付网络手续费）
+
+### 代币账户租金
+
+在 Solana 上，钱包持有每种代币都需要一个代币账户。如果目标代理钱包从没持有过这种代币，开这个账户要花一点 SOL。报价里显示为 **Token account rent**，由来源代理钱包支付。
+
+### 报价有效期
+
+报价只在一段时间内有效。对话框会用 **Quote valid for**（报价有效期）倒计时。到期后应用会自动重新报价：确认前请核对新的数字。如果从报价到你点确认之间价格变了，什么都不会转出，你会看到 **The quote changed, so nothing was sent. Check the new numbers and confirm again.**（报价有变，未发送任何资金。请核对新的数额后再次确认。）
+
+### 确认之后
+
+- **同一条链：** 几秒钟就到账。应用显示 **Moved**（金额）**to**（代理钱包）。
+- **跨链：** 应用显示 **Bridging about**（金额）**to**（代理钱包）。Relay 送达后，钱会出现在目标代理钱包的余额里，一般在报价显示的时间内。
+
+每次转移会经过这些状态：
+
+| 状态 | 含义 |
+| --- | --- |
+| **Quoted**（已报价） | 你拿到了报价。什么都还没转。 |
+| **Moving**（转移中） | 同链转账已发出，正在到账。 |
+| **Bridging**（跨链中） | 资金已离开来源钱包，Relay 正在送达。 |
+| **Moved**（已转移） | 资金已到账。 |
+| **Failed**（失败） | 这次转移没有成功。 |
+| **Refunded**（已退款） | Relay 无法送达，把资金退了回来。 |
+
+同一个代理钱包一次只能进行一笔转移。资金不能转入已归档的代理钱包，但已归档的代理钱包可以把钱转出去。
+
+### 转移失败怎么办
+
+- 大多数拒绝都会写 **nothing was sent**（未发送任何资金）。你的钱没动：按提示改一下（金额、Gas、跨链手续费上限），再试一次。
+- **We could not confirm the move. Check both agents' balances before trying again.**（无法确认这次转移。请先检查两个代理的余额再重试。）应用没拿到结果。先看两边的余额，免得转两次。
+- **The swap went through but the bridge did not go out.**（兑换成功了，但跨链没有发出。）兑换后的币（比如 Elysium 上的 USDC）还在来源代理钱包里。从那里再转一次。
+- **The bridge could not complete this move.**（跨链桥无法完成这次转移。）如果钱离开了代理钱包又没有退回来，请在我们的 [Discord](https://discord.gg/lpagent) 开工单，写上两个代理钱包的名字。
+
+### 用 Move 还是 Withdraw？
+
+- **Move**：只能在你自己的代理钱包之间转，都在你的账户里。
+- **Withdraw**：转到任意外部地址，比如交易所或你自己的钱包。见[账户与钱包](/zh/account-and-wallet)里的“提现”。
+
+## 在 AI 应用和 API 里使用代理钱包
+
+通过 LP Agent MCP 连接的 AI 应用以及访问令牌，都按代理钱包工作：
+
+- 连接应用或创建访问令牌时，你勾选它能用的 **Agent wallets**（代理钱包）。它只能读取和操作这些代理钱包。
+- 工具接受一个 `agent` 参数：代理钱包的完整地址，或者在只有一个代理钱包叫这个名字时用它的名字。不传的话，新开仓或新跟单会用那条链的默认代理钱包。
+- 应用可以在两个勾选了的代理钱包之间转移资金：先拿报价给你看，你确认后才转。
+- 在那里，已归档的代理钱包同样只能退出。
+- 添加和重命名代理钱包只能在应用里做。
+
+详见 [LP Agent MCP](/zh/lp-agent-mcp)。
+
+## 常见问题
+
+<AccordionGroup>
+  <Accordion title="LP Agent 里能有多个账户或多个钱包吗？">
+    可以。一个 LP Agent 账户可以有很多个代理钱包，Solana 和 EVM 链都可以，同一条链上也能有好几个。每个都有自己的余额、仓位、跟单和盈亏。在账户面板里用 **Add agent wallet** 添加。
+  </Accordion>
+  <Accordion title="第二个钱包需要另外的登录、邮箱或浏览器配置吗？">
+    不需要。继续用同一个钱包或邮箱登录，添加一个代理钱包就行。不要用导出的代理钱包私钥登录：那样会开一个独立的、空的 LP Agent 账户。
+  </Accordion>
+  <Accordion title="我的两个代理钱包可以跟同一个钱包吗？">
+    可以。每个代理钱包对同一个钱包可以跟一次，各有各的设置和资金。在已跟单的钱包上用 **Copy with another agent**。
+  </Accordion>
+  <Accordion title="在代理钱包之间转钱免费吗？">
+    同一条链上基本免费：就是普通转账，只付网络手续费。跨链时要付 Relay 的跨链手续费和一小笔 LP Agent 手续费（0.02%，最低 $1）。确认前报价会显示你能收到多少。
+  </Accordion>
+  <Accordion title="可以删除代理钱包吗？">
+    不可以。代理钱包永远不会被删除，这样它的历史会一直保留。不需要的话，把里面的钱转走或提现，然后不再使用它。
+  </Accordion>
+  <Accordion title="新的代理钱包会复制我的设置吗？">
+    它会复制你添加那一刻这条链的设置（滑点、TP/SL 默认值、代币安全过滤、EVM gas 补充、资金保护的开关）。之后它按代理钱包的设置就是它自己的。它不会复制仓位、跟单或资金：一开始是空的。
+  </Accordion>
+  <Accordion title="我现有的仓位和跟单会转到新的代理钱包吗？">
+    不会。它们留在持有它们的代理钱包上。仓位不能换代理钱包；跟单在没有持仓后可以换到另一个代理钱包。
+  </Accordion>
+  <Accordion title="我开仓时 LP Agent 用哪个代理钱包？">
+    如果活跃代理钱包在这条链上，就用它，否则用这条链的默认代理钱包。想用其他代理钱包，请先在顶部栏选好。跟单是例外：跟单表单有 **Agent wallet** 选择框。
+  </Accordion>
+</AccordionGroup>

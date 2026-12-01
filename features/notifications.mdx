@@ -45,7 +45,25 @@ Every event is on by default once System Notifications is on. Switch off the one
 | | **Copy failed** | A copy could not go through, for example out of gas, slippage or low balance. |
 | | **Copy skipped** | Your filters turned a copy down, like the token quality floor or a blocked pool. |
 
-You also get a push if LP Agent pauses your copies because your agent wallet is out of funds.
+You also get a push if LP Agent pauses your copies because an agent wallet is out of funds.
+
+## Which agent wallet a push is about
+
+Your account can hold several [agent wallets](/features/agent-wallets), so every position and copy push says which one it is about, with its chain, at the start of the text. For example: **Whale A (Solana): ...**. An agent wallet with no name is shown by its full address.
+
+Tap the push to open that agent wallet: a close, take profit or stop loss push opens the position on that agent's portfolio, and a copy push opens that agent's Copy Logs.
+
+## Move funds
+
+When you [move funds](/features/agent-wallets) between your agent wallets, you get one push when the move ends:
+
+| Push | When |
+| --- | --- |
+| **Funds arrived in ...** | The funds landed in the destination agent wallet. It says how much, on which chain and at which address. |
+| **Move failed** | The move did not go through. It says where the funds are now. |
+| **Move refunded** | Relay, the bridge, sent the funds back to the source agent wallet. |
+
+A push opens the agent wallet the funds are in. These pushes have no switch of their own: they come to every device where notifications are on.
 
 ## iPhone and iPad
 

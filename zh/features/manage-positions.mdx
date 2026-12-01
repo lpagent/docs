@@ -8,6 +8,8 @@ description: "加仓、减仓、Zap Out、领取手续费和复投"
 - **Solana**：**Current**、**Deposit**、**Withdraw**、**Close**、**Claim Fee** 和 **Compound**。
 - **Robinhood Chain**、**BNB Chain** 和 **Elysium**：**Increase**、**Withdraw**、**Claim** 和 **Close**。
 
+对一个仓位的每个操作，都由持有这个仓位的[代理钱包（agent wallet）](/zh/features/agent-wallets)来执行，不管顶栏里选中的是哪个代理钱包。加仓的钱从这个代理钱包里出，取出来的钱也回到它里面。已归档（archived）的代理钱包持有的仓位，仍然可以减仓、平仓和领取手续费，但不能再往里加钱。
+
 在 BNB Chain 上，PancakeSwap Infinity 仓位可以减仓、领取和平仓，但给它加仓还是 **Soon**（即将支持）。PancakeSwap V3 仓位所有操作都支持。
 
 在 Solana 上，**Current** 一眼看清这个仓位：**Min price**、**Current** 和 **Max price**，每一端离当前价格有多远，流动性和未领取的手续费，还有 **Close** 和 **Zap out to SOL** 两个按钮。在 DLMM 上，它还会实时画出仓位的各个 bin 和当前活跃 bin 的位置。

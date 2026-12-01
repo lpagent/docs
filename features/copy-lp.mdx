@@ -5,7 +5,7 @@ description: "Copy the positions of top liquidity providers, scaled to your wall
 
 ## What is Copy LP?
 
-Copy LP follows a wallet you choose (the **leader**) and repeats its LP moves in your agent wallet, scaled to your size. When the leader opens a position, you open the same pool and range. When it adds, removes, claims or closes, your copy does the same.
+Copy LP follows a wallet you choose (the **leader**) and repeats its LP moves in one of your [agent wallets](/features/agent-wallets), scaled to your size. When the leader opens a position, you open the same pool and range. When it adds, removes, claims or closes, your copy does the same.
 
 It is the fastest LP copy trading: 90% of copies land within 3.5 seconds of the leader's move, and it runs on LP Agent's servers around the clock, with no bot or RPC node of your own.
 
@@ -18,7 +18,7 @@ It works on all four networks:
 | BNB Chain | PancakeSwap V3. PancakeSwap Infinity is not copied yet (**Soon**). |
 | Elysium | Uniswap V3 and V4 (hooked V4 pools only if you allow them) |
 
-Pick the network in the app header's **Chain** menu. One EVM account copies on Robinhood Chain, BNB Chain and Elysium from the same agent wallet address.
+Pick the network in the app header's **Chain** menu. An EVM agent wallet has the same address on Robinhood Chain, BNB Chain and Elysium, with its own balance on each network. The wallet you signed in with does not limit you: you copy Solana leaders from a Solana agent wallet and EVM leaders from an EVM agent wallet.
 
 <div className="my-6">
   <iframe
@@ -35,8 +35,8 @@ Pick the network in the app header's **Chain** menu. One EVM account copies on R
 ## How to start copying
 
 <Steps>
-  <Step title="Fund your agent wallet">
-    Copies run from your [agent wallet](/account-and-wallet#your-agent-wallet). There is no separate copy wallet. Deposit SOL (Solana), ETH (Robinhood Chain), BNB (BNB Chain) or HYPE (Elysium). Keep some spare for fees and gas.
+  <Step title="Fund the agent wallet that will run the copy">
+    Each copy runs on one of your [agent wallets](/features/agent-wallets) and spends only that agent's balance. Every account starts with **Main Solana** and **Main EVM**, and you can add more. Deposit SOL (Solana), ETH (Robinhood Chain), BNB (BNB Chain) or HYPE (Elysium) into it, or **Move** funds in from another of your agents. Keep some spare for fees and gas.
   </Step>
   <Step title="Find a wallet on Smart LP">
     Look for a good win rate, fees that make up a real share of profit, and an average hold time that is not too short. See [Smart LP](/features/smart-lp).
@@ -45,12 +45,29 @@ Pick the network in the app header's **Chain** menu. One EVM account copies on R
     The copy dialog opens with a suggested size.
   </Step>
   <Step title="Set your rules and press Copy">
-    Five short steps: **Sizing**, **Exit rules**, **What to copy**, **Protection** and **Label**. See [Copy Settings](/features/copy-settings).
+    Five short steps: **Sizing**, **Exit rules**, **What to copy**, **Protection** and **Label**. In **Label** you also pick the **Agent wallet** that runs the copy. See [Copy Settings](/features/copy-settings).
   </Step>
   <Step title="Track it under Copy LP">
-    The **Copy LP** page lists your copied wallets, your results and a log of every copy. See [Managing Your Copies](/features/copy-management).
+    The **Copy LP** page lists your copied wallets, your results and a log of every copy, for the agent wallet picked in the header. See [Managing Your Copies](/features/copy-management).
   </Step>
 </Steps>
+
+## Which agent wallet runs a copy
+
+A copy runs on one agent wallet. That agent opens the copied positions, holds them, closes them and pays for them. In the copy dialog, the **Agent wallet** picker (in the **Label** step) says: "The wallet that opens and manages this copy's positions."
+
+<Frame>
+  ![Picking the agent wallet for a copy](/images/app/copy-pick-agent.png)
+  <em>The Agent wallet picker in the copy dialog. Example data.</em>
+</Frame>
+
+- **A new copy** starts on the agent wallet picked in the header, when it is on the leader's network. Otherwise it starts on that network's default agent (**Main Solana** or **Main EVM**). Change it in the picker before you press **Copy**.
+- **Several agents can copy the same leader.** Each copy has its own settings, size and results. One agent copies a given leader only once: picking an agent that already copies it shows "That agent already copies this wallet. Edit that copy instead."
+- **Moving a copy to another agent**: open the copy, pick another agent wallet and press **Update Copy**. This only works when the copy has no open positions on its current agent ("This copy has open positions on its current agent. Close them before changing the agent."). Positions never move between agents.
+- **A copy whose agent was archived** shows "This agent is archived. Pick an active agent to move the copy to it."
+- **Your own agent wallets can't be copied.** Their portfolios have no Copy LP button.
+
+[Fund protection](/features/copy-management#fund-protection) and the [automatic pause](/features/copy-management#automatic-pause-when-the-wallet-runs-dry) work per agent wallet: when one agent hits its loss limit or runs dry, copies on your other agents keep running.
 
 ## What gets copied
 
@@ -100,9 +117,11 @@ If the Max cuts the open itself, your copy holds a smaller share of the leader's
 
 Each add still stays under your Max, and never goes above your current Copy Percentage. This holds for 30 days after the open; after that, adds go back to your Copy Percentage.
 
-## What you need in your wallet
+## What you need in your agent wallet
 
-| Network | Keep in your agent wallet |
+Each agent wallet pays for its own copies, so each one needs its own balance and its own gas. A copy on **Whale A** never spends from **Main Solana**, even when Main Solana holds plenty. To fund an agent, deposit into it or **Move** funds from another of your agents (see [Agent wallets](/features/agent-wallets)).
+
+| Network | Keep in the agent wallet that runs the copy |
 | --- | --- |
 | Solana | The copy amount, plus position rent (returned when the position closes), plus about 0.03 SOL for fees. We suggest at least **5 SOL** of net worth to copy. |
 | Robinhood Chain | ETH for gas on every copy. Each copy keeps back at least 0.001 ETH to pay for its own exit. WETH does not pay gas. We suggest at least **0.08 ETH** of net worth. |
@@ -111,15 +130,15 @@ Each add still stays under your Max, and never goes above your current Copy Perc
 
 The suggested net worth is advice only; nothing is blocked.
 
-You choose what funds your copies in **Settings > General > Base Token**:
+You choose what funds your copies in **Settings > General > Base Token**. It is shared by every agent wallet on that network:
 
 - Robinhood Chain: **ETH** or **USDG**.
 - BNB Chain: **BNB** (default), **USDT** or **USDC**.
 - Elysium: **HYPE** (default) or **USDC**.
 
-Gas is always paid in the chain's own coin (ETH, BNB or HYPE). When you fund with a stable coin, turn on **Keep ETH**, **Keep BNB** or **Keep HYPE** so LP Agent tops up your gas for you. A copy closes back into the currency it was opened with. On Solana, closes swap back to SOL.
+Gas is always paid in the chain's own coin (ETH, BNB or HYPE). When you fund with a stable coin, turn on **Keep ETH**, **Keep BNB** or **Keep HYPE** so LP Agent tops up your gas for you. That setting is per agent wallet: pick the agent under **Settings for** at the top of Settings. A copy closes back into the currency it was opened with. On Solana, closes swap back to SOL.
 
-On BNB Chain and Elysium there is no loss limit ([Fund protection](/features/copy-management#fund-protection-solana) is Solana only), so size small and use a stop loss.
+On BNB Chain and Elysium there is no loss limit ([Fund protection](/features/copy-management#fund-protection) runs on Solana and Robinhood Chain only), so size small and use a stop loss.
 
 <Warning>
   Copy LP carries real risk. A leader's past results don't guarantee yours: your copy lands a moment after theirs, at a slightly different price, and pays its own swap and network costs. Size small first and use a stop loss.
@@ -129,7 +148,13 @@ On BNB Chain and Elysium there is no loss limit ([Fund protection](/features/cop
 
 <AccordionGroup>
   <Accordion title="Can I copy more than one wallet?">
-    Yes. Each copied wallet has its own settings. Make sure your agent wallet can fund all of them.
+    Yes. Each copied wallet has its own settings. Make sure the agent wallet each copy runs on can fund it. Many people give each leader its own agent wallet: see [One agent wallet per leader](/tutorials/copy-lp-best-practices#7-one-agent-wallet-per-leader).
+  </Accordion>
+  <Accordion title="Can two of my agent wallets copy the same wallet?">
+    Yes. Each agent wallet can hold one copy of a leader, with its own settings. On the leader's portfolio, press **+** (**Copy with another agent**) next to your existing copy.
+  </Accordion>
+  <Accordion title="Can I move a copy to another agent wallet?">
+    Yes, once the copy has no open positions on its current agent. Open the copy, pick another **Agent wallet** in the **Label** step and press **Update Copy**. To move the money as well, use **Move** in the Account panel.
   </Accordion>
   <Accordion title="What happens when I pause a wallet?">
     Nothing from that wallet is copied while it is paused, **including closes**. Your open copies stay open and keep their own take profit and stop loss. Close them yourself if you want out.

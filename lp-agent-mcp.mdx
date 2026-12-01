@@ -8,10 +8,13 @@ description: "Manage your own LP positions by chatting with Claude, ChatGPT, Gro
 
 LP Agent MCP lets an AI app work your LP Agent account for you. Ask it "how are my positions doing?", "close the ones out of range" or "copy this wallet with 20%", and it reads your account and acts on it.
 
-- It works on **your own account only**: your agent wallet, your positions, your copies.
-- Actions run from your **agent wallet**, with the same rules as the app.
+- It works on **your own account only**: your agent wallets, your positions, your copies.
+- It works only on the [agent wallets](/features/agent-wallets) you give it, with the same rules as the app. One LP Agent account can hold many agent wallets, on Solana and EVM chains, and you pick which ones each AI app may use.
+- Actions run from the agent wallet that holds the money: a position is managed from the agent wallet that holds it, and a copy runs on the agent wallet you start it on.
 - It also answers questions about LP Agent from these docs.
 - Its answers link into the [app](https://app.lpagent.io), so the position, pool or copy it talks about opens in one click.
+
+**Chains.** LP positions: Solana (Meteora DLMM, DAMM v2 and DLMM Pro) and Robinhood Chain (Uniswap v3 and v4). Copy trading: Solana, Robinhood Chain and BNB Chain (PancakeSwap). Moving funds between your agent wallets: Solana, Robinhood Chain, Elysium and BNB Chain.
 
 It is an [MCP](https://modelcontextprotocol.io) server at:
 
@@ -25,8 +28,8 @@ https://mcp.lpagent.io/mcp
 
 ## What you need
 
-- An LP Agent account with an agent wallet.
-- At least **1 SOL in your agent wallet** to look up pools or put new money in (open a position, add to one, rebalance, start a copy). It counts the wallet's free balance and the value of its open positions; your login wallet does not count. Below that, everything else still works: your positions, PnL, copies and Copy Logs, withdrawing and closing, claiming, TP/SL, and pausing or stopping copies.
+- An LP Agent account with at least one agent wallet. Every account starts with two: **Main Solana** and **Main EVM**.
+- At least **1 SOL** across the agent wallets the AI app may use, to look up pools or put new money in (open a position, add to one, rebalance, start a copy). It adds up the free balance and the value of the open positions of every active agent wallet you gave the app; an EVM wallet counts at its value in SOL. Archived agent wallets and your login wallet do not count. Below that, everything else still works: your positions, PnL, copies and Copy Logs, withdrawing and closing, claiming, TP/SL, and pausing or stopping copies.
 - Claude, ChatGPT, Grok, Grok Bot or Cursor, which sign in; or an access token for Claude Code, Codex and other apps.
 
 ## Connect your AI app
@@ -120,7 +123,14 @@ https://mcp.lpagent.io/mcp
 
 ### When an app asks to connect
 
-LP Agent shows which app is asking and where it sends you back. Cursor and Grok Bot sign in the same way, so LP Agent names them together: **Cursor / Grok Bot**. Choose **Read & trade** or **Read only** and how long it lasts (7, 30, 60 or 90 days, or until you disconnect it), then press **Allow**.
+LP Agent shows which app is asking and where it sends you back. Cursor and Grok Bot sign in the same way, so LP Agent names them together: **Cursor / Grok Bot**. Then:
+
+1. Under **Agent wallets**, tick the agent wallets the app may use. Every active agent wallet is ticked to start: untick the ones it should not touch. You need at least one.
+2. Choose **Read & trade** or **Read only**.
+3. Choose how long it lasts: 7, 30, 60 or 90 days, or until you disconnect it.
+4. Press **Allow**.
+
+The app works only from the agent wallets you ticked, with the same rules as the app, and can't send funds anywhere else.
 
 <Warning>
   Allow it only if you started the connection in that app just now. If someone sends you a link to this page, press **Cancel**: allowing it would give their app your account.
@@ -128,28 +138,51 @@ LP Agent shows which app is asking and where it sends you back. Cursor and Grok 
 
 ## Access tokens
 
-For Claude Code, Codex and other apps that take a token. In the app, open **Settings > Account > Access tokens** and press **New token**.
+For Claude Code, Codex and other apps that take a token. In the app, open **Settings > Account > Access tokens** and press **Manage** (or press **MCP** in the Account panel). Pick **Claude Code**, **Codex** or **Other app**, then fill in the form under **Make a token for it**:
 
 | Field | What to pick |
 | - | - |
 | **Name** | Something that tells you where it is used, like "Claude Code on my laptop". |
-| **Access** | **Read & trade** lets the AI open, add, withdraw, rebalance, claim and compound, change TP/SL and run your copies. **Read only** lets it see your balances, positions, PnL and copy settings, and nothing moves. |
+| **Access** | **Read & trade** lets the AI open, add, withdraw, rebalance, claim and compound, change TP/SL, run your copies and move funds between the ticked agent wallets. **Read only** lets it see your balances, positions, PnL and copy settings, and nothing moves. |
 | **Expires** | 7, 30, 60 or 90 days, or never. A token that never expires works until you revoke it, so pick a date unless only you use the machine. |
+| **Agent wallets** | The agent wallets this token may use. Every active agent wallet is ticked to start; untick the ones it should not touch. Tick at least one. |
 
-Press **Create token** and copy it. It starts with `lpat_` and is **shown only once**. If you lose it, revoke it and make a new one. The token dialog shows the setup for Claude Code, Codex and other apps with your token already filled in.
+Press **Make token**. The setup for your app shows up with the token already in it: copy it. The token starts with `lpat_` and is **shown only once**. If you lose it, revoke it and make a new one.
+
+<Frame>
+  ![The new access token form with the agent wallets to tick](/images/app/access-token-agents.png)
+  <em>Making a token: tick the agent wallets it may use. Example data.</em>
+</Frame>
 
 <Warning>
-  Treat a token like a password. Anyone who has a Read & trade token can trade from your agent wallet until you revoke it. Never paste it into a chat, a screenshot or a shared file.
+  Treat a token like a password. Anyone who has a Read & trade token can trade from the agent wallets it may use, and move funds between them, until you revoke it. Never paste it into a chat, a screenshot or a shared file.
 </Warning>
 
 You can have up to 10 active tokens and connected apps. Make one token per app or machine, so you can revoke one without touching the others.
 
+### Which agent wallets a token can use
+
+- A token or connected app uses **only the agent wallets ticked for it**. Each one is listed on the token in **Access tokens** with its name, chain and full address.
+- **An agent wallet you add later is not added by itself.** To give it to a token or app, press **Edit agents** on it, tick the new agent wallet and press **Save**. The change works on the app's next request.
+- **Tokens and apps from before agent wallets** keep working on your main agent wallet of the chain you sign in with, and nothing else. They show **Main agent only**. Press **Edit agents** to give them more.
+- **An archived agent wallet** stays on the token, marked **Archived**. The AI can still take money out of it (withdraw, close, claim, rebalance, pause or stop its copies), never put money in.
+- A token whose agent wallets are all gone shows **No agents. It can't read or trade anything.** Press **Edit agents** to pick new ones.
+
 ## What it can do
+
+### Pick the agent wallet
+
+- Ask "which agent wallets do you have?" and it lists the agent wallets this app may use: name, chain, full address, which one is the default of its chain and which ones are archived.
+- Name an agent wallet in plain words, like "on Whale A" or "from Main EVM". It takes the name, or the full address when two agent wallets share a name.
+- **When you don't name one:** reading covers every active agent wallet the app may use (up to 8 at a time; name an agent wallet for the rest). A new position opens from the default agent wallet of the pool's chain. A new copy starts on the default agent wallet of the leader's chain; an existing copy keeps its agent wallet. Changes to your default settings go to the default agent wallet.
+- Anything on a position (add, withdraw, close, claim, compound, rebalance, TP/SL) runs on the agent wallet that holds that position. You never have to say which.
+- Before an action, the AI tells you which agent wallet it will use, by name and full address.
+- **Archived agent wallets can only exit**: withdraw, close, claim fees and rebalance. They can't open, add, compound, copy or change settings.
 
 ### Read your account
 
-- Your account, agent wallet and default settings
-- Wallet balances
+- Your account, your agent wallets and each one's default settings
+- Wallet balances, per agent wallet
 - Open and closed positions, with PnL, fees and range
 - Portfolio PnL for all time, 7 days, 1, 3 months and this year
 - One position in detail and its full transaction history
@@ -157,6 +190,7 @@ You can have up to 10 active tokens and connected apps. Make one token per app o
 - A preview of what a withdrawal would pay out
 - Your copies, their settings and the Copy Logs
 - A share card for any of your positions: a link that opens LP Agent's PnL card in the app, as an image or a video, with your invite link, ready to save or post to X
+- Your portfolio as a card right in the chat, in apps that can show it (others get the same as text): total value, PnL, unclaimed fees, and each open position with its pair, chain, value, PnL, fees and whether it is in range. With several agent wallets, each position shows its agent wallet.
 - Pools and tokens: the Discover lists with their sorts and filters, including tokens by how much their price moved in the last 5 minutes, 1, 6 or 24 hours, and one pool's detail
 
 ### Review a position
@@ -167,14 +201,32 @@ It can also go through your worst closed positions together and find what they h
 
 ### Act on your account (Read & trade)
 
-- **Open a position** in a pool, with a range as bins, prices or a percent around the price, and Spot, Curve or Bid-Ask
+- **Open a position** in a pool from the agent wallet you choose, with a range as bins, prices or a percent around the price, and Spot, Curve or Bid-Ask. Uniswap v4 pools with a hook open in the app only.
+- **Meteora DLMM Pro** (beta): open with a price range and Spot, Curve, Bid-Ask, Wave or your own shape; add; rebalance by hand (it closes the old position and opens a new one at a new address, with TP/SL carried over). Auto rebalance is not available for DLMM Pro yet.
 - **Add** to a position, **withdraw** part of it or **close** it
 - **Rebalance** a Meteora DLMM position into a new range, including the sell or buy ladder of quick rebalance
 - **Claim** or **compound** fees
-- **Set TP/SL**, auto compound and auto rebalance on a position, and your account defaults
-- **Start, change, pause or stop copying** a wallet you choose
+- **Set TP/SL**, auto compound and auto rebalance on a position, and each agent wallet's defaults (TP/SL, slippage, auto TP/SL). Swap method and position currency are shared by every agent wallet on that chain.
+- **Start, change, pause or stop copying** a wallet you choose, on the agent wallet you choose. Several agent wallets can each copy the same leader, each with its own settings. A copy can move to another agent wallet once it has no open copied positions.
+- **Move funds between your agent wallets** (see below)
 
-Every action lands on chain the moment it runs, from your agent wallet. There is no undo. Most AI apps ask you to approve each action before it runs; read what it is about to do (pool, amount, range, copy size) before you say yes. In Claude, use **Manual** mode for this: on **Auto**, Claude turns down anything that moves money.
+Every action lands on chain the moment it runs, from the agent wallet it names. There is no undo. Most AI apps ask you to approve each action before it runs; read what it is about to do (pool, amount, range, copy size) before you say yes. In Claude, use **Manual** mode for this: on **Auto**, Claude turns down anything that moves money.
+
+### Move funds between your agent wallets
+
+Ask "Move 2 SOL from Main Solana to Whale A" and it works in two steps:
+
+1. **Quote.** The AI gets a quote and shows it to you in full: what the other agent wallet receives (about, and at least), the bridge fee when it crosses chains, LP Agent's fee when there is one, how long it takes, any account rent, what stays behind for network fees, and the name and full address of the agent wallet it goes to. Nothing moves yet.
+2. **Confirm.** Only when you say yes to that exact quote does it move the funds. One quote moves money once. A quote lasts a short time: if it ran out or the price moved, the AI gets a new quote and asks you again.
+
+- **Same chain**: a plain transfer, with no bridge fee.
+- **Across chains** (Solana, Robinhood Chain, Elysium, BNB Chain): a bridge through Relay, with Relay's fee. By default the bridge fee may take up to 3% (less on large moves). The AI allows a higher fee, up to 10%, only after you accept it. Out of Elysium, Relay charges about 4.7%.
+- **What can move**: SOL, USDC or USDG from Solana; ETH or USDG from Robinhood Chain; HYPE or USDC from Elysium (HYPE is swapped into USDC first, and the quote shows the swap); BNB, USDT or USDC from BNB Chain.
+- An EVM agent wallet has the same address on Robinhood Chain, Elysium and BNB Chain, so it can also move funds to itself from one of those chains to another.
+- Both agent wallets must be ones the app may use. Funds can move out of an archived agent wallet, never into one.
+- Moving needs **Read & trade**. You get a notification when the funds land, if the move fails, or if it is refunded.
+
+Moves only go between your own agent wallets. To send funds to any other address, use **Withdraw** in the app.
 
 ### Answer questions about LP Agent
 
@@ -183,13 +235,63 @@ It searches these docs to answer how-to questions, at any balance.
 ### What it does not do
 
 - Look at other wallets. There is no leaderboard, no wallet search and no tool that reads someone else's positions.
-- Move funds out of your agent wallet. Withdraw to another address in the app.
-- Use your login wallet. Everything runs from the agent wallet.
+- Send funds to an address outside your account. Moves only go between your own agent wallets; withdraw to another address in the app.
+- Use an agent wallet you did not give it, or your login wallet.
+- Add, rename or archive agent wallets. Do that in the app.
+- Open or manage LP positions on BNB Chain or Elysium. It can run BNB Chain copies and move funds on both chains; the positions themselves are in the app.
 - Plain swaps, limit orders, creating pools, Claim SOL, referrals or exporting your private key. Use the app for those.
+
+<Accordion title="All tools, by name">
+  For apps that show tool names (Claude Code, Codex, Cursor). Read only tokens get only the tools that read.
+
+  | Tool | What it does |
+  | - | - |
+  | `get_account` | Your account and the agent wallets this app may use |
+  | `get_wallet_balances` | Token balances of each agent wallet |
+  | `get_portfolio_overview` | PnL for all time, 7 days, 1 and 3 months and this year |
+  | `show_portfolio` | Your open positions as a card in the chat |
+  | `list_open_positions` | Open positions with PnL, fees and range |
+  | `list_closed_positions` | Closed positions |
+  | `get_position` | One position in detail |
+  | `get_position_history` | A position's transactions |
+  | `review_position` | Why a position made or lost money |
+  | `share_position` | A link to the PnL share card of a position |
+  | `discover_pools` | Discover's pool list, with sorts and filters |
+  | `discover_tokens` | Discover's token list, with price moves |
+  | `get_pool` | One pool's detail |
+  | `estimate_withdraw` | What a withdraw or close would pay out |
+  | `open_position` | Open a new position |
+  | `add_to_position` | Add to an open position |
+  | `withdraw_position` | Withdraw part of a position, or close it |
+  | `claim_fees` | Claim a position's fees |
+  | `compound_fees` | Add a position's fees back into it |
+  | `rebalance_position` | Move a position into a new range |
+  | `get_rebalance_status` | Progress of a rebalance that runs in the background |
+  | `get_position_settings` | A position's TP/SL and automation |
+  | `update_position_settings` | Set a position's TP/SL and automation |
+  | `update_account_settings` | Change an agent wallet's default settings |
+  | `list_copies` | The wallets you copy, and on which agent wallet |
+  | `get_copy` | Your copy settings for one leader |
+  | `start_copy` | Start copying a wallet |
+  | `update_copy` | Change, pause or resume a copy, or move it to another agent wallet |
+  | `stop_copy` | Stop copying a wallet |
+  | `get_copy_logs` | What copy trading did and why |
+  | `quote_move` | Price a move between two of your agent wallets (moves nothing) |
+  | `move_funds` | Make the move you confirmed |
+  | `search_docs` | Search these docs |
+  | `read_doc` | Read one docs page |
+</Accordion>
 
 ## Things to ask
 
 - "How are my positions doing? Close the ones out of range."
+- "Which of my agent wallets made the most this week?"
+- "Show my portfolio."
+- "Move 2 SOL from Main Solana to Whale A."
+- "Move 0.1 ETH from Main EVM to Main Solana. Show me the fees first."
+- "Start copying this wallet on Whale A at 20%, at most 0.5 SOL a position."
+- "Start copying this BNB Chain wallet on my BNB copies agent at 50%."
+- "Open this pool with 0.5 SOL from Meme scalps."
 - "Find tokens up more than 40% in the last hour that have a pool I can LP."
 - "Open a Bid-Ask position in this pool with 0.5 SOL, down to 40% below the price."
 - "Why did my last position lose money?"
@@ -200,7 +302,7 @@ It searches these docs to answer how-to questions, at any balance.
 
 ## Limits
 
-Limits are per account, across all of its tokens:
+Limits are per account, across all of its tokens and connected apps, whatever agent wallets they use:
 
 | What | Per minute | Per day (UTC) |
 | - | - | - |
@@ -225,7 +327,18 @@ For security and support, LP Agent keeps a log of the requests and tool calls ma
 | The token is not valid, expired or revoked | Make a new token in Settings and update your AI app. |
 | The sign-in page says it expired or was used | It lasts 10 minutes and works once. Start connecting again from the app. |
 | An app was disconnected | Connect it again from the app. Connecting again replaces the old connection. |
-| It can't look up pools, open, add, rebalance or start a copy | Your agent wallet holds less than 1 SOL. Deposit to it in the app; those open within a minute or two. |
+| It can't look up pools, open, add, rebalance or start a copy | The agent wallets this app may use hold less than 1 SOL together (free balance plus open positions). Deposit to one of them in the app, or give the app another agent wallet with **Edit agents**; those open within a minute or two. |
+| "This access token cannot use that agent" or "This access token may not use ..." | The token or app was not given that agent wallet. In **Settings > Account > Access tokens**, press **Edit agents** on it, tick the agent wallet and press **Save**. |
+| "... is archived: it can only exit" | Archived agent wallets can withdraw, close, claim and rebalance, but take no new money. Use an active agent wallet. |
+| It asks which agent wallet to use | Two agent wallets fit, or the app was not given the default agent wallet of that chain. Say the agent wallet's name, or its full address when two share a name. |
+| "... is not one of the agent wallets this access token may use" | Check the name with "which agent wallets do you have?". The agent wallet may have a different name, or the app was not given it. |
+| "The bridge fee on this move is over your limit" | Relay charges more than the limit (3% by default). Nothing moved. If you accept the fee the AI tells you, say so and it quotes again with a higher limit. |
+| "Too small to move across chains" | The bridge fee would eat the move. Move a larger amount. |
+| "The source agent doesn't hold enough" or "needs some of its chain's coin left for gas" | Move less. Each agent wallet keeps a little of its chain's own coin (SOL, ETH, HYPE or BNB) for network fees. |
+| "Funds can't be moved into an archived agent" | Pick an active agent wallet to move to. |
+| "This quote has expired" or "The price moved since the quote" | Nothing moved. The AI gets a new quote; check the new numbers before you say yes. |
+| "Another move from this agent is still being sent" | Nothing was sent. Wait until the first move lands, then ask again. |
+| "LP Agent could not confirm the move" | It may have gone out. Check both agent wallets in the app before you ask for a new move. |
 | "This access token is read only" | Make a Read & trade token if you want the AI to act. |
 | "Limit reached" | Wait the time it says. Ask for a few pools, not every pool. |
 | An action was refused | The same rules as the app apply. Read the reason the AI gives, or try it in the app. |

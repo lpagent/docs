@@ -15,20 +15,34 @@ description: "登录、给代理钱包充值，然后开出或跟单你的第一
     - **钱包插件**，比如 Phantom、Solflare、MetaMask 或 Rabby。你只需批准一条登录签名消息：不发交易，不花 Gas。
     - **WalletConnect**（电脑端）：用手机钱包扫二维码。
     - **手机上**：从列表里选你的钱包（支持搜索），或者在钱包自带的浏览器里打开 LP Agent。
-    - **Continue with email**（使用邮箱继续）：你会通过邮件收到一个 6 位验证码。新的邮箱账户需要选一次 **Solana** 或 **Robinhood**。
+    - **Continue with email**（使用邮箱继续）：你会通过邮件收到一个 6 位验证码。
   </Step>
   <Step title="系统为你创建代理钱包">
-    新账户会马上拿到一个**代理钱包**（agent wallet）。你的仓位和跟单都从这个钱包运行。具体原理见[账户与钱包](/zh/account-and-wallet)。
+    每个新账户都会马上拿到两个**代理钱包**（agent wallet）：用于 Solana 的 **Main Solana**，以及 **Main EVM**，它的同一个 0x 地址用于 Robinhood Chain、BNB Chain 和 Elysium。你的仓位和跟单都从这些钱包运行。之后你还可以添加更多，同一条链上也可以有好几个。详见[代理钱包](/zh/features/agent-wallets)和[账户与钱包](/zh/account-and-wallet)。
   </Step>
 </Steps>
 
 <Note>
-  玩 Meteora 池子就用 Solana 钱包登录，玩 Robinhood Chain、BNB Chain 和 Elysium 就用 EVM 钱包登录。一个 EVM 账户三个网络通用：用应用顶部的 **Chain** 菜单切换。
+  任何钱包或邮箱登录后，所有网络都能用。玩 Meteora 不需要 Solana 钱包，玩 Robinhood Chain、BNB Chain 或 Elysium 也不需要 EVM 钱包。用应用顶部的 **Chain** 菜单切换网络。
 </Note>
 
 ## 2. 给代理钱包充值
 
-点击顶部栏的 **Deposit**（充值）。
+应用右上角、**Chain** 菜单旁边的按钮显示你当前使用的代理钱包名称（比如 **Main Solana**）。点它打开账户面板。
+
+<Steps>
+  <Step title="选择要充值的代理钱包">
+    面板最上面的卡片就是当前代理钱包。想给另一个充值，点它名字旁边的箭头，从列表里选。如果是 EVM 代理钱包，还要在 **Chain** 菜单里选好网络：充值会进到这个网络上。
+  </Step>
+  <Step title="点击 Deposit">
+    在这个代理钱包的卡片上点击 **Deposit**（充值）。
+  </Step>
+</Steps>
+
+<Frame>
+  ![账户面板](/images/app/account-panel.png)
+  <em>账户面板：当前代理钱包，带 Deposit、Move、Withdraw 和 Export 按钮。示例数据</em>
+</Frame>
 
 <Frame>
   ![Deposit 充值弹窗](/images/app/rh-deposit.png)
@@ -64,7 +78,7 @@ description: "登录、给代理钱包充值，然后开出或跟单你的第一
         选好跟单规模、止盈和止损、要跟哪些池子类型以及你的保护设置。详见[跟单设置](/zh/features/copy-settings)。
       </Step>
     </Steps>
-    此后，这个钱包每开一个新仓位，都会跟单到你的代理钱包里。所有跟单都可以在 **Copy LP** 里查看。
+    此后，这个钱包每开一个新仓位，都会跟单到你的代理钱包里。在跟单弹窗的 **Agent wallet**（代理钱包）里选由哪个代理钱包来跟。所有跟单都可以在 **Copy LP** 里查看。
   </Tab>
   <Tab title="自己开仓">
     <Steps>
@@ -72,7 +86,7 @@ description: "登录、给代理钱包充值，然后开出或跟单你的第一
         应用一打开就是 **Discover**。选一个预设，比如 **Trending** 或 **Top Fee/TVL**，打开 **Hide risky**，然后在代币上点 **Open pool**，进入它最好的池子。想直接浏览池子？打开 **Pools**，按报价代币、协议和流动性筛选。详见 [Discover](/zh/features/discover)。
       </Step>
       <Step title="Zap In">
-        在池子页面输入金额，选一个价格区间（Meteora DLMM 还要选策略），然后点击 **Create Position**（Solana）或 **Zap In**（Robinhood Chain、BNB Chain 和 Elysium）。
+        在池子页面输入金额，选一个价格区间（Meteora DLMM 还要选策略），然后点击 **Create Position**（Solana）或 **Zap In**（Robinhood Chain、BNB Chain 和 Elysium）。仓位从你当前使用的代理钱包开出，也就是右上角显示名字的那个。如果它在另一条链上，就从这条链的默认代理钱包开出。
       </Step>
       <Step title="设置保护">
         给仓位设置止盈和止损，或者在 Settings 里打开 **Auto TP/SL**，让每个新仓位都自动带上。

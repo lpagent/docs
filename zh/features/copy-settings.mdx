@@ -5,9 +5,11 @@ description: "跟单弹窗里的每个选项，一步一步讲清楚"
 
 在钱包的投资组合页按 **Copy LP**，或者在 **Copy LP > Copied Wallets** 下点击一个钱包，就会打开跟单弹窗。它有五个步骤。左侧栏用一行字概括每一步，你可以直接跳到想改的那一步。
 
+每笔跟单都在你的某一个[代理钱包](/zh/features/agent-wallets)上执行。你在最后一步 **Label** 里选它。弹窗里的建议规模和余额都是这个代理的。
+
 - **Copying on / off**（右上角）：关掉后仍然关注这个钱包，但什么都不跟。它会移到你列表里的 **Paused**。
 - **Copy**（新跟单）或 **Update Copy**（已有跟单）会一次保存所有步骤。底部会显示你有几处未保存的修改。
-- 步骤下方的框显示我们建议的跟单净资产：Solana 上 **5 SOL**，Robinhood Chain 上 **0.08 ETH**，BNB Chain 上 **0.3 BNB**，Elysium 上 **5 HYPE**。这只是建议，不会拦住任何操作。
+- 步骤下方的框显示我们建议的跟单净资产：Solana 上 **5 SOL**，Robinhood Chain 上 **0.08 ETH**，BNB Chain 上 **0.3 BNB**，Elysium 上 **5 HYPE**。它指的是执行这笔跟单的代理钱包。这只是建议，不会拦住任何操作。
 
 ## 第 1 步：Sizing（仓位规模）
 
@@ -20,9 +22,9 @@ description: "跟单弹窗里的每个选项，一步一步讲清楚"
 | --- | --- |
 | **Copy Method** | **Limit Per Position**：每个带单仓位按你的比例缩放。 |
 | **Copy Percentage** | 1% 到 10000% 之间的整数。超过 100% 时你的仓位会比带单钱包的更大。 |
-| **Suggested** + **Apply** | 你的净资产除以带单钱包的净资产。按这个比例跟单，每个仓位在你钱包里的占比就和在它钱包里的占比一样。 |
+| **Suggested** + **Apply** | 你为这笔跟单选的代理钱包的净资产，除以带单钱包的净资产。按这个比例跟单，每个仓位在你钱包里的占比就和在它钱包里的占比一样。 |
 | **Max Increase Amount per Tx** | 每次跟单开仓和每次跟单加仓的可选上限，单位是你的 TP/SL 币种。留空表示不设上限。 |
-| **Funding currency**（Robinhood Chain、BNB Chain、Elysium） | 显示新跟单用什么币买入（ETH 或 USDG；BNB、USDT 或 USDC；HYPE 或 USDC），以及你用这条链的币付 Gas 的余额。在 Settings 里修改。在 BNB Chain 和 Elysium 上还会显示你的代理钱包地址，方便你在这个网络上转入资金。 |
+| **Funding currency**（Robinhood Chain、BNB Chain、Elysium） | 显示新跟单用什么币买入（ETH 或 USDG；BNB、USDT 或 USDC；HYPE 或 USDC），以及你用这条链的币付 Gas 的余额。在 Settings 里修改。在 BNB Chain 和 Elysium 上还会显示所选代理钱包的地址，方便你在这个网络上转入资金。 |
 
 Copy Percentage 和 Max 至少填一个，也可以两个都填。只填 Max 时，每次跟单都和带单钱包的金额一样，但不超过 Max。如果开仓就被 Max 截短，带单钱包之后往这个仓位加仓时，会按开仓实际拿到的那个更小的比例跟。见[仓位规模怎么算](/zh/features/copy-lp)。
 
@@ -121,15 +123,36 @@ TP/SL 会在每个跟单仓位开仓时保存到这个仓位上。之后就算�
 
 ## 第 5 步：Label（标签）
 
-这个钱包在你的列表和 Copy Logs 里显示的名字。
+<Frame>
+  ![Label 步骤里的 Agent wallet 选择器](/images/app/copy-pick-agent.png)
+  <em>选择执行这笔跟单的代理钱包，再给跟单起个名字。示例数据（Example data）。</em>
+</Frame>
 
-## 同样作用于跟单的账户级设置
+| 选项 | 作用 |
+| --- | --- |
+| **Agent wallet**（代理钱包） | 负责开仓并管理这笔跟单仓位的钱包。列表里是你在带单钱包所在网络上的活跃代理钱包，每个都带名字和完整地址。已经在跟这个带单钱包的代理不会出现在列表里。 |
+| **Label** | 这个钱包在你的列表和 Copy Logs 里显示的名字。 |
 
-这些在[设置](/zh/features/settings)里，不在跟单弹窗里：
+- 如果顶部选中的代理钱包就在带单钱包所在的网络上，新跟单默认用它；否则用这个网络的默认代理（**Main Solana** 或 **Main EVM**）。
+- 这笔跟单只花这个代理的余额。保存之前先给它充好钱：直接充值，或者用 **Move** 从另一个代理转入。
+- 想把已有的跟单移到另一个代理，在这里选它再按 **Update Copy**。只有当这笔跟单在当前代理上没有未平仓的仓位时才行。
+- 如果跟单所在的代理已被归档，选择器会提示：选一个活跃代理，把跟单移过去。
+- 在 BNB Chain 和 Elysium 上，选择器只列出能在这个网络上跟单的代理钱包。
 
-- **Settings > Security**：最低市值、最低 24h 交易量、最低持有人数、Jupiter organic score（Solana）以及你的代币 **Blacklist**（黑名单）。任何一项不通过的代币都会被跳过。
-- **Settings > Swap > Slippage**：用于代理（agent）替你做的每一次兑换，包括跟单和换回（swap back）。
-- **Settings > General > Base Token** 和 **Keep ETH** / **Keep BNB** / **Keep HYPE**（Robinhood Chain、BNB Chain、Elysium）：用什么币为跟单出资，以及用稳定币出资时自动补足 Gas。
+## 同样作用于跟单的设置
+
+这些在[设置](/zh/features/settings)里，不在跟单弹窗里。有些按代理钱包分别设置，其余的由同一网络上的所有代理共用。在 Settings 顶部的 **Settings for**（设置对象）里选代理。
+
+按代理钱包分别设置（跟单用它所在代理的设置）：
+
+- **Settings > Security** 里的代币筛选：最低市值、最低 24h 交易量、最低持有人数和 Jupiter organic score（Solana）。任何一项不通过的代币都会被跳过。
+- **Settings > Swap > Slippage**：用于这个代理做的每一次兑换，包括跟单和换回（swap back）。
+- **Keep ETH** / **Keep BNB** / **Keep HYPE**（Robinhood Chain、BNB Chain、Elysium）：用稳定币出资时，自动给这个代理补足 Gas。
+
+同一网络上的所有代理钱包共用：
+
+- 你的代币 **Blacklist**（黑名单，在 **Settings > Security** 里）。黑名单里的代币会被跳过。
+- **Settings > General > Base Token**（Robinhood Chain、BNB Chain、Elysium）：用什么币为跟单出资。
 - **Settings > Security > Max Pool Fee**（Robinhood Chain、BNB Chain、Elysium）：每次买入或卖出代币时，池子收取的费用达到或超过这个比例就跳过。默认 15%。每个网络各有自己的上限。
 
 <Note>

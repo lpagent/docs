@@ -3,7 +3,15 @@ title: "Create a Position"
 description: "Zap into a pool from a single token, pick your range and strategy"
 ---
 
-Open a pool from the [Pools](/features/pools) page or from [Discover](/features/discover). The panel on the right is where you add liquidity. Positions are opened from your [agent wallet](/account-and-wallet#your-agent-wallet), so there is no wallet popup.
+Open a pool from the [Pools](/features/pools) page or from [Discover](/features/discover). The panel on the right is where you add liquidity. Positions are opened from your [agent wallet](/features/agent-wallets), so there is no wallet popup.
+
+## Which agent wallet pays
+
+The position opens from the agent wallet picked in the header, and the panel shows that wallet's balance. The money comes out of that agent wallet, and the new position belongs to it.
+
+- If the agent wallet picked in the header is on another chain than the pool, the pool's chain uses its default agent wallet (**Main Solana** or **Main EVM**).
+- The panel has no agent picker of its own. To open from another agent wallet, pick it in the header first.
+- Adding to a position you already hold always uses the agent wallet that holds it, so money never moves from one agent wallet into another's position.
 
 No pool for your token yet? You can [create one](/features/pools#create-a-pool).
 
@@ -103,7 +111,7 @@ No pool for your token yet? You can [create one](/features/pools#create-a-pool).
 
     ### 3. Confirm
 
-    The confirm card shows your **Swap slippage** (the gear opens Settings), **You deposit**, **Price range**, **Current price** and **Signed by: Your agent wallet**. Press **Zap In**.
+    The confirm card shows your **Swap slippage** (the gear opens Settings), **You deposit**, **Price range**, **Current price** and **Signed by: Your agent wallet**, the agent wallet picked in the header. Press **Zap In**.
 
     When it lands, a chime plays and the position shows in **Your Positions** right away with its token ID, what you put in and its range. Value, fees and uPnL fill in once it has synced.
   </Tab>

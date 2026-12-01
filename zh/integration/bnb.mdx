@@ -5,7 +5,7 @@ description: "BNB Chain 上的 PancakeSwap V3 和 PancakeSwap Infinity"
 
 ## 在 App 里
 
-BNB Chain 跑在你的 EVM 账户上。用 EVM 钱包（MetaMask、Rabby 等）登录，或者用邮箱登录并选 **Robinhood**，然后在应用顶部的 **Chain** 菜单里选 **BNB Chain**。你的代理钱包在 Robinhood Chain、BNB Chain 和 Elysium 上是同一个 0x 地址，但每个网络的币各算各的：在 BNB Chain 上转进来的 BNB 只会出现在 BNB Chain 上。
+不管你用什么登录，BNB Chain 都跑在你的 **Main EVM** 代理钱包上，或者你[添加](/zh/features/agent-wallets)的任何其他 EVM 代理钱包上。在应用顶部的 **Chain** 菜单里选 **BNB Chain**。一个 EVM 代理钱包在 Robinhood Chain、BNB Chain 和 Elysium 上是同一个 0x 地址，但每个网络的币各算各的：在 BNB Chain 上转进来的 BNB 只会出现在 BNB Chain 上。
 
 <CardGroup cols={2}>
   <Card title="用 BNB、USDT 或 USDC 出资" icon="coins" href="/zh/features/settings#general">
@@ -36,7 +36,7 @@ BNB Chain 跑在你的 EVM 账户上。用 EVM 钱包（MetaMask、Rabby 等）�
 - 只有带单钱包自己发出的开仓才会被跟单。通过机器人合约或 Safe 开的仓位不会被跟单。
 - 如果带单钱包把仓位质押到 PancakeSwap farm，你的跟单仍然会跟着它。你的跟单仓位本身不会被质押。
 - **Smart Token Retention** 在 BNB Chain 上可用，但用 USDT 或 USDC 出资的跟单除外。
-- 你不能跟单你自己的代理钱包。
+- 你不能跟单你自己的任何一个代理钱包。
 - 我们建议净资产至少 **0.3 BNB** 再跟单。这是建议，不是硬性限制。
 
 和 Solana 不一样的地方：

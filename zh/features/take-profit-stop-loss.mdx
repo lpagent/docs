@@ -21,14 +21,14 @@ description: "仓位涨到或跌到你选的百分比时，自动平仓"
   币种很重要。一个 SOL/USDC 仓位可能同时按 USD 算在赚、按 SOL 算在亏。选你真正用来算收益的那个币种。
 </Tip>
 
-TP 和 SL 适用于你代理钱包（agent wallet）里的仓位。放在登录钱包里的仓位无法使用。
+TP 和 SL 适用于你所有代理钱包（agent wallet）里的仓位。放在登录钱包里的仓位无法使用。
 
 ## 让每个新仓位都带 TP/SL：Auto TP/SL
 
-打开 **Settings > General > Auto TP/SL**。
+打开 **Settings > General > Auto TP/SL**。Auto TP/SL 以及它默认的 **Take Profit** 和 **Stop Loss** 是每个[代理钱包](/zh/features/agent-wallets)各自设置的：先在 **Settings for** 里选好代理钱包。**Currency** 由这条链上所有代理钱包共用。
 
 - 默认关闭。关闭时，你要自己给每个仓位设置 TP/SL。
-- 打开后，每个**新**仓位都会用下面的默认值：
+- 打开后，这个代理钱包开的每个**新**仓位都会用下面的默认值：
   - **Currency**（这条链的币或 USD）
   - **Take Profit**：默认 10%
   - **Stop Loss**：默认 10%
@@ -40,7 +40,7 @@ TP 和 SL 适用于你代理钱包（agent wallet）里的仓位。放在登录�
 
 ## 触发后会发生什么
 
-1. LP Agent 从你的代理钱包平仓，并兑换回来（Solana 上换回 SOL；Robinhood Chain、BNB Chain 和 Elysium 上换回开仓时用的币种）。
+1. LP Agent 从持有这个仓位的代理钱包平仓，并兑换回来（Solana 上换回 SOL；Robinhood Chain、BNB Chain 和 Elysium 上换回开仓时用的币种）。
 2. 仓位移到 **Historical positions**（历史仓位），带上最终盈亏。
 3. 如果你开了通知，会收到一条 **Take profit hit** 或 **Stop loss hit** 推送通知，附上结果。详见[通知](/zh/features/notifications)。
 4. 仓位的 **Logs** 会显示每一步，比如 take profit queued 和 close success。

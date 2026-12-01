@@ -11,6 +11,7 @@ description: "How to pick, size and protect your copies on Solana"
 - Keep the token filters on: **Minimum Market Cap**, **Minimum 24h Volume**, **Minimum Holders** and **Jupiter Organic Score** (50 or higher)
 - Leave **Meme Protection** on and set a **stop loss**
 - Start small, then scale once you trust the wallet
+- Give each leader you copy **its own agent wallet**, so one bad leader can't drain the money meant for the others
 
 This page covers Solana. For Robinhood Chain, read [Copy LP on Robinhood Chain](/tutorials/copy-robinhood-best-practices). The same ideas apply on BNB Chain and Elysium.
 
@@ -64,7 +65,7 @@ Leave **Meme Protection** on in the copy dialog: it skips copies where the SOL, 
 ## 5. Protect Your Capital
 
 - **Stop loss**: set one in **Exit rules**. Around 15% is a common starting point. Too tight and normal price moves close you out, and every close pays swap and network costs.
-- **Fund protection**: on the Copy LP page, set a loss limit for all your copies. It pauses new copies when your closed-copy losses hit the limit, while exits keep following your leaders. See [Managing Your Copies](/features/copy-management#fund-protection-solana).
+- **Fund protection**: on the Copy LP page, set a loss limit for each agent wallet. It pauses new copies on that agent when its closed-copy losses hit the limit, while exits keep following your leaders. Your other agent wallets keep copying. See [Managing Your Copies](/features/copy-management#fund-protection).
 - **Smart Token Retention**: for leaders who pull and re-add the same token within a minute, this can save a sell and a buy, and it lets those re-adds pass Meme Protection. It also means holding the token for a short time, so only use it where the stats in the dialog show frequent re-adds. When a fast wallet re-adds often, the **High-frequency** warning in **Sizing** says so and offers **Turn on Smart Token Retention**.
 
 ## 6. Start Small and Scale Gradually
@@ -72,6 +73,37 @@ Leave **Meme Protection** on in the copy dialog: it skips copies where the SOL, 
 1. **Test**: start with a small copy percentage or a low max per transaction.
 2. **Learn**: copy for 1 to 2 weeks. Check **Analysis** and **Copy Logs** to see what was copied, skipped and why.
 3. **Scale**: raise the size on the wallets that work for you, and pause the ones that don't.
+
+## 7. One Agent Wallet per Leader
+
+One LP Agent account can hold several [agent wallets](/features/agent-wallets). Each one is a separate wallet with its own balance, positions and copies. Giving each leader its own agent wallet is the simplest way to keep your copies apart.
+
+**Why it helps:**
+
+- **Risk stays in one place.** A copy only spends the balance of the agent wallet it runs on. If a leader has a bad week, it can only lose what you put in its agent. It can't use up the SOL your other leaders need.
+- **Protection stops one leader, not all.** [Fund protection](/features/copy-management#fund-protection) and the automatic pause act per agent wallet. When **Whale A** hits its loss limit, only Whale A's copies stop; the leader on **Main Solana** keeps being copied.
+- **Clean results per leader.** The Copy LP page, **Analysis** and **Copy Logs** show one agent wallet at a time. With one leader per agent, Whale A's PnL is exactly that leader's result, with no other copies mixed in.
+- **Easy to size.** The suggested Copy Percentage compares the leader with the agent wallet that runs the copy, so the suggestion fits the money you set aside for that leader.
+
+**How to set it up:**
+
+<Steps>
+  <Step title="Add an agent wallet">
+    Click the agent picker in the header to open the Account panel, open the list of agent wallets and press **Add agent wallet**. Pick **Solana** as the **Chain** and a **Name** that says what it is for, for example **Whale A**.
+  </Step>
+  <Step title="Fund it">
+    Deposit SOL into **Whale A**, or press **Move** in the Account panel and move SOL **From** Main Solana **To** Whale A. A move between two Solana agent wallets is a plain transfer, with no bridge fee. Nothing moves until you confirm the quote.
+  </Step>
+  <Step title="Start the copy on it">
+    Open the leader's portfolio and press **Copy LP**. In the last step, **Label**, pick **Whale A** as the **Agent wallet**, then press **Copy**. If Whale A is already picked in the header, the copy starts on it.
+  </Step>
+</Steps>
+
+Keep the 5 SOL advice in mind: it applies to each agent wallet, since each one pays its own swaps, fees and rent. Splitting 5 SOL across five agents gives you five wallets that are each too small. Add a new agent wallet only when you can fund it properly.
+
+<Tip>
+  Already copying a leader from Main Solana? Once that copy has no open positions, open it, pick another **Agent wallet** in **Label** and press **Update Copy** to move it.
+</Tip>
 
 ## Common Mistakes to Avoid
 
@@ -81,3 +113,4 @@ Leave **Meme Protection** on in the copy dialog: it skips copies where the SOL, 
 4. **Copying a high-frequency wallet** and paying the round trip on every flip
 5. **Turning off the token filters** to get more copies
 6. **Not checking Copy Logs** when copies stop appearing. It is usually low balance or slippage, and the fix is one click away
+7. **Looking at the wrong agent wallet**. The Copy LP page shows the agent picked in the header. If a copy seems missing, pick the agent it runs on
