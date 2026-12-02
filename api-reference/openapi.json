@@ -30,7 +30,7 @@
     "/lp-positions/open": {
       "get": {
         "summary": "Get open LP positions for an owner",
-        "description": "Retrieves current liquidity pool positions that are open for a specific wallet owner. Covers every protocol served on the requested chain (`meteora,meteora_damm_v2` on `SOL`, `uniswap_v3,uniswap_v4` on `ROBINHOOD`); pass `platform` to narrow it. `/lp-positions/opening`, the original path, returns the same response and keeps working.",
+        "description": "Retrieves current liquidity pool positions that are open for a specific wallet owner. Covers every protocol served on the requested chain (`meteora,meteora_damm_v2` on `SOL`, `uniswap_v3,uniswap_v4` on `ROBINHOOD` and `ELYSIUM`, `pancakeswap_v3,pancakeswap_infinity_cl` on `BNB`); pass `platform` to narrow it. `/lp-positions/opening`, the original path, returns the same response and keeps working.",
         "tags": [
           "Positions"
         ],
@@ -43,11 +43,12 @@
               "enum": [
                 "SOL",
                 "ROBINHOOD",
-                "ELYSIUM"
+                "ELYSIUM",
+                "BNB"
               ],
               "default": "SOL"
             },
-            "description": "Blockchain network to query. `SOL` returns Meteora (DLMM / DAMM v2) data; `ROBINHOOD` returns Uniswap V3 and V4 data on Robinhood Chain (EVM, chain id 4663). `ELYSIUM` serves Uniswap V3 and V4 on Elysium (EVM, chain id 99901) the same way as `ROBINHOOD`. Always pass it for Elysium data. Unrecognised values fall back to `SOL`."
+            "description": "Blockchain network to query. `SOL` returns Meteora (DLMM / DAMM v2) data; `ROBINHOOD` returns Uniswap V3 and V4 data on Robinhood Chain (EVM, chain id 4663). `ELYSIUM` serves Uniswap V3 and V4 on Elysium (EVM, chain id 99901) the same way as `ROBINHOOD`. Always pass it for Elysium data. `BNB` serves PancakeSwap V3 and Infinity CL on BNB Chain (EVM, chain id 56) the same way. Always pass it for BNB Chain data. Unrecognised values fall back to `SOL`."
           },
           {
             "in": "query",
@@ -65,7 +66,7 @@
             "schema": {
               "type": "string"
             },
-            "description": "Comma-separated protocols to filter by. Omit it to get every protocol served on the chain. Valid values are `meteora` and `meteora_damm_v2` on `SOL`, `uniswap_v3` and `uniswap_v4` on `ROBINHOOD`. A protocol that is not served on the requested chain simply matches nothing.",
+            "description": "Comma-separated protocols to filter by. Omit it to get every protocol served on the chain. Valid values are `meteora` and `meteora_damm_v2` on `SOL`, `uniswap_v3` and `uniswap_v4` on `ROBINHOOD` and `ELYSIUM`, `pancakeswap_v3` and `pancakeswap_infinity_cl` on `BNB`. A protocol that is not served on the requested chain simply matches nothing.",
             "example": "uniswap_v4"
           }
         ],
@@ -479,11 +480,12 @@
               "enum": [
                 "SOL",
                 "ROBINHOOD",
-                "ELYSIUM"
+                "ELYSIUM",
+                "BNB"
               ],
               "default": "SOL"
             },
-            "description": "Blockchain network to query. `SOL` returns Meteora (DLMM / DAMM v2) data; `ROBINHOOD` returns Uniswap V3 and V4 data on Robinhood Chain (EVM, chain id 4663). `ELYSIUM` serves Uniswap V3 and V4 on Elysium (EVM, chain id 99901) the same way as `ROBINHOOD`. Always pass it for Elysium data. Unrecognised values fall back to `SOL`."
+            "description": "Blockchain network to query. `SOL` returns Meteora (DLMM / DAMM v2) data; `ROBINHOOD` returns Uniswap V3 and V4 data on Robinhood Chain (EVM, chain id 4663). `ELYSIUM` serves Uniswap V3 and V4 on Elysium (EVM, chain id 99901) the same way as `ROBINHOOD`. Always pass it for Elysium data. `BNB` serves PancakeSwap V3 and Infinity CL on BNB Chain (EVM, chain id 56) the same way. Always pass it for BNB Chain data. Unrecognised values fall back to `SOL`."
           },
           {
             "in": "query",
@@ -501,7 +503,7 @@
             "schema": {
               "type": "string"
             },
-            "description": "Comma-separated protocols to filter by. Omit it to get every protocol served on the chain. Valid values are `meteora` and `meteora_damm_v2` on `SOL`, `uniswap_v3` and `uniswap_v4` on `ROBINHOOD`.",
+            "description": "Comma-separated protocols to filter by. Omit it to get every protocol served on the chain. Valid values are `meteora` and `meteora_damm_v2` on `SOL`, `uniswap_v3` and `uniswap_v4` on `ROBINHOOD` and `ELYSIUM`, `pancakeswap_v3` and `pancakeswap_infinity_cl` on `BNB`.",
             "example": "uniswap_v4"
           },
           {
@@ -998,11 +1000,12 @@
               "enum": [
                 "SOL",
                 "ROBINHOOD",
-                "ELYSIUM"
+                "ELYSIUM",
+                "BNB"
               ],
               "default": "SOL"
             },
-            "description": "Blockchain network to query. `SOL` returns Meteora (DLMM / DAMM v2) data; `ROBINHOOD` returns Uniswap V3 and V4 data on Robinhood Chain (EVM, chain id 4663). `ELYSIUM` serves Uniswap V3 and V4 on Elysium (EVM, chain id 99901) the same way as `ROBINHOOD`. Always pass it for Elysium data. Unrecognised values fall back to `SOL`."
+            "description": "Blockchain network to query. `SOL` returns Meteora (DLMM / DAMM v2) data; `ROBINHOOD` returns Uniswap V3 and V4 data on Robinhood Chain (EVM, chain id 4663). `ELYSIUM` serves Uniswap V3 and V4 on Elysium (EVM, chain id 99901) the same way as `ROBINHOOD`. Always pass it for Elysium data. `BNB` serves PancakeSwap V3 and Infinity CL on BNB Chain (EVM, chain id 56) the same way. Always pass it for BNB Chain data. Unrecognised values fall back to `SOL`."
           },
           {
             "in": "query",
@@ -1011,7 +1014,7 @@
             "schema": {
               "type": "string"
             },
-            "description": "Wallet address of the position owner. On `ROBINHOOD`, a `0x` address in any letter case works.",
+            "description": "Wallet address of the position owner. On `ROBINHOOD`, `ELYSIUM` and `BNB`, a `0x` address in any letter case works.",
             "example": "9WzDXwBbmkg8ZTbNMqUxvQRAyrZzDsGYdLVL9zYtAWWM"
           },
           {
@@ -1020,7 +1023,7 @@
             "schema": {
               "type": "string"
             },
-            "description": "Comma-separated protocols to filter by. Omit it to get every protocol served on the chain (`meteora,meteora_damm_v2` on `SOL`, `uniswap_v3,uniswap_v4` on `ROBINHOOD`).",
+            "description": "Comma-separated protocols to filter by. Omit it to get every protocol served on the chain (`meteora,meteora_damm_v2` on `SOL`, `uniswap_v3,uniswap_v4` on `ROBINHOOD` and `ELYSIUM`, `pancakeswap_v3,pancakeswap_infinity_cl` on `BNB`).",
             "example": "uniswap_v4"
           },
           {
@@ -1605,7 +1608,7 @@
             "schema": {
               "type": "string"
             },
-            "description": "Position ID. On `SOL`, the position's base58 address. On `ROBINHOOD`, the position-manager address and NFT token ID joined by a hyphen (`0x<manager>-<tokenId>`). Required in practice: without it the response is empty.",
+            "description": "Position ID. On `SOL`, the position's base58 address. On `ROBINHOOD`, `ELYSIUM` and `BNB`, the position-manager address and NFT token ID joined by a hyphen (`0x<manager>-<tokenId>`). Send `chain=BNB` with a BNB Chain position. Required in practice: without it the response is empty.",
             "example": "Ep22EwKegXis3bTC6P8JLgsHaT5J2beM2TncKe2Hmv24"
           },
           {
@@ -1616,11 +1619,12 @@
               "enum": [
                 "SOL",
                 "ROBINHOOD",
-                "ELYSIUM"
+                "ELYSIUM",
+                "BNB"
               ],
               "default": "SOL"
             },
-            "description": "Blockchain network to query. `SOL` returns Meteora (DLMM / DAMM v2) data; `ROBINHOOD` returns Uniswap V3 and V4 data on Robinhood Chain (EVM, chain id 4663). `ELYSIUM` serves Uniswap V3 and V4 on Elysium (EVM, chain id 99901) the same way as `ROBINHOOD`. Always pass it for Elysium data. Unrecognised values fall back to `SOL`."
+            "description": "Blockchain network to query. `SOL` returns Meteora (DLMM / DAMM v2) data; `ROBINHOOD` returns Uniswap V3 and V4 data on Robinhood Chain (EVM, chain id 4663). `ELYSIUM` serves Uniswap V3 and V4 on Elysium (EVM, chain id 99901) the same way as `ROBINHOOD`. Always pass it for Elysium data. `BNB` serves PancakeSwap V3 and Infinity CL on BNB Chain (EVM, chain id 56) the same way. Always pass it for BNB Chain data. Unrecognised values fall back to `SOL`."
           },
           {
             "in": "query",
@@ -1628,7 +1632,7 @@
             "schema": {
               "type": "string"
             },
-            "description": "Wallet address of the position owner. Optional, and not a filter: when it matches the position's owner, the response also includes the swap transactions made around the position (zap-in / zap-out legs). On `ROBINHOOD` the match ignores address case.",
+            "description": "Wallet address of the position owner. Optional, and not a filter: when it matches the position's owner, the response also includes the swap transactions made around the position (zap-in / zap-out legs). On EVM chains the match ignores address case.",
             "example": "9WzDXwBbmkg8ZTbNMqUxvQRAyrZzDsGYdLVL9zYtAWWM"
           }
         ],
@@ -1804,10 +1808,11 @@
               "enum": [
                 "SOL",
                 "ROBINHOOD",
-                "ELYSIUM"
+                "ELYSIUM",
+                "BNB"
               ]
             },
-            "description": "Blockchain network to query: `SOL` (Meteora DLMM / DAMM v2) or `ROBINHOOD` (Uniswap V3 and V4 on Robinhood Chain, chain id 4663). `ELYSIUM` serves Uniswap V3 and V4 on Elysium (EVM, chain id 99901) the same way as `ROBINHOOD`. Always pass it for Elysium data. Usually safe to omit: a Robinhood position ID is self-identifying, so the chain is inferred from `position` (`ROBINHOOD` for `0x<manager>-<tokenId>` or `robinhood:`-prefixed IDs, `SOL` otherwise). If you do send it, an unrecognised value falls back to `SOL`."
+            "description": "Blockchain network to query: `SOL` (Meteora DLMM / DAMM v2) or `ROBINHOOD` (Uniswap V3 and V4 on Robinhood Chain, chain id 4663). `ELYSIUM` serves Uniswap V3 and V4 on Elysium (EVM, chain id 99901) the same way as `ROBINHOOD`. Always pass it for Elysium data. `BNB` serves PancakeSwap V3 and Infinity CL on BNB Chain (EVM, chain id 56) the same way. Always pass it for BNB Chain data. Usually safe to omit: a Robinhood position ID is self-identifying, so the chain is inferred from `position` (`ROBINHOOD` for `0x<manager>-<tokenId>` or `robinhood:`-prefixed IDs, `SOL` otherwise). If you do send it, an unrecognised value falls back to `SOL`."
           },
           {
             "in": "query",
@@ -1816,7 +1821,7 @@
             "schema": {
               "type": "string"
             },
-            "description": "The position ID to retrieve. On Solana, the position's base58 address. On Robinhood Chain, the position-manager address and NFT token ID joined by a hyphen (`0x<manager>-<tokenId>`); the `robinhood:0x<manager>-<tokenId>` form is also accepted.",
+            "description": "The position ID to retrieve. On Solana, the position's base58 address. On Robinhood Chain, Elysium and BNB Chain, the position-manager address and NFT token ID joined by a hyphen (`0x<manager>-<tokenId>`); the `robinhood:0x<manager>-<tokenId>` form is also accepted. Send `chain=BNB` with a BNB Chain position.",
             "example": "5tTjw7V7b5QV7xL6jj5RUfV45QWMugYzENSTLZYvp1TP"
           }
         ],
@@ -2409,11 +2414,12 @@
               "enum": [
                 "SOL",
                 "ROBINHOOD",
-                "ELYSIUM"
+                "ELYSIUM",
+                "BNB"
               ],
               "default": "SOL"
             },
-            "description": "Blockchain network to read balances from: `SOL` for Solana, `ROBINHOOD` for Robinhood Chain (EVM, chain id 4663). `ELYSIUM` serves Uniswap V3 and V4 on Elysium (EVM, chain id 99901) the same way as `ROBINHOOD`. Always pass it for Elysium data. Unrecognised values fall back to `SOL`."
+            "description": "Blockchain network to read balances from: `SOL` for Solana, `ROBINHOOD` for Robinhood Chain (EVM, chain id 4663). `ELYSIUM` serves Uniswap V3 and V4 on Elysium (EVM, chain id 99901) the same way as `ROBINHOOD`. Always pass it for Elysium data. `BNB` serves PancakeSwap V3 and Infinity CL on BNB Chain (EVM, chain id 56) the same way. Always pass it for BNB Chain data. Unrecognised values fall back to `SOL`."
           },
           {
             "in": "query",
@@ -2422,7 +2428,7 @@
               "type": "string"
             },
             "required": true,
-            "description": "The wallet address to get balances for: a base58 address on `SOL`, a `0x` address on `ROBINHOOD`",
+            "description": "The wallet address to get balances for: a base58 address on `SOL`, a `0x` address on `ROBINHOOD`, `ELYSIUM` and `BNB`",
             "example": "Ff8v35AC52qYrKUDvmzAapyd8UBYZFHCxzE5Puo1cuVU"
           },
           {
@@ -2523,11 +2529,13 @@
               "type": "string",
               "enum": [
                 "SOL",
-                "ROBINHOOD"
+                "ROBINHOOD",
+                "ELYSIUM",
+                "BNB"
               ],
               "default": "SOL"
             },
-            "description": "Blockchain network to query. `SOL` returns Meteora (DLMM / DAMM v2) pools; `ROBINHOOD` returns Uniswap V3 and V4 pools on Robinhood Chain (EVM, chain id 4663). Unrecognised values match no pools."
+            "description": "Blockchain network to query. `SOL` returns Meteora (DLMM / DAMM v2) pools; `ROBINHOOD` returns Uniswap V3 and V4 pools on Robinhood Chain (EVM, chain id 4663). `ELYSIUM` returns Uniswap V3 and V4 pools on Elysium (EVM, chain id 99901). `BNB` returns PancakeSwap V3 and Infinity CL pools on BNB Chain (EVM, chain id 56). Unrecognised values match no pools."
           },
           {
             "in": "query",
@@ -2755,7 +2763,7 @@
             "schema": {
               "type": "string"
             },
-            "description": "Comma-separated protocols to filter by. Omit it (or send `all`) to keep every protocol on the chain. On `SOL`, `meteora` for DLMM and `meteora_damm_v2` for DAMM V2. On `ROBINHOOD`, `uniswap_v3` or `uniswap_v4`.",
+            "description": "Comma-separated protocols to filter by. Omit it (or send `all`) to keep every protocol on the chain. On `SOL`, `meteora` for DLMM and `meteora_damm_v2` for DAMM V2. On `ROBINHOOD` and `ELYSIUM`, `uniswap_v3` or `uniswap_v4`. On `BNB`, `pancakeswap_v3` or `pancakeswap_infinity_cl`.",
             "example": "uniswap_v3,uniswap_v4"
           },
           {
@@ -3329,7 +3337,7 @@
             "schema": {
               "type": "string"
             },
-            "description": "The pool ID. On Solana, the Meteora pool address. On Robinhood Chain, the Uniswap V3 pool address or the Uniswap V4 pool ID (32-byte `0x` hash), in any letter case.",
+            "description": "The pool ID. On Solana, the Meteora pool address. On Robinhood Chain and Elysium, the Uniswap V3 pool address or the Uniswap V4 pool ID (32-byte `0x` hash). On BNB Chain, the PancakeSwap V3 pool address or the Infinity CL pool ID (32-byte `0x` hash). Any letter case.",
             "example": "7d51qGEeAKiPakkxLoHda9egShXQLJcjFYpHEcX4d3EM"
           },
           {
@@ -3340,11 +3348,12 @@
               "enum": [
                 "SOL",
                 "ROBINHOOD",
-                "ELYSIUM"
+                "ELYSIUM",
+                "BNB"
               ],
               "default": "SOL"
             },
-            "description": "Blockchain network the pool lives on. `SOL` returns Meteora (DLMM / DAMM v2) positions; `ROBINHOOD` returns Uniswap V3 and V4 positions on Robinhood Chain (EVM, chain id 4663). `ELYSIUM` serves Uniswap V3 and V4 on Elysium (EVM, chain id 99901) the same way as `ROBINHOOD`. Always pass it for Elysium data. Unrecognised values fall back to `SOL`, so a Robinhood pool sent without `chain` is looked up on Solana and not found."
+            "description": "Blockchain network the pool lives on. `SOL` returns Meteora (DLMM / DAMM v2) positions; `ROBINHOOD` returns Uniswap V3 and V4 positions on Robinhood Chain (EVM, chain id 4663). `ELYSIUM` serves Uniswap V3 and V4 on Elysium (EVM, chain id 99901) the same way as `ROBINHOOD`. Always pass it for Elysium data. `BNB` serves PancakeSwap V3 and Infinity CL on BNB Chain (EVM, chain id 56) the same way. Always pass it for BNB Chain data. Unrecognised values fall back to `SOL`, so a Robinhood pool sent without `chain` is looked up on Solana and not found."
           },
           {
             "in": "query",
@@ -3411,7 +3420,7 @@
             "schema": {
               "type": "string"
             },
-            "description": "Comma-separated protocols to filter by, on `SOL` only: `meteora` or `meteora_damm_v2`. On `ROBINHOOD` it is ignored, since the pool's own protocol (`uniswap_v3` or `uniswap_v4`) is always used.",
+            "description": "Comma-separated protocols to filter by, on `SOL` only: `meteora` or `meteora_damm_v2`. On EVM chains it is ignored, since the pool's own protocol is always used.",
             "example": "meteora,meteora_damm_v2"
           },
           {
@@ -3570,7 +3579,7 @@
             "schema": {
               "type": "string"
             },
-            "description": "Pool ID. On Solana, the Meteora pool address. On Robinhood Chain, the Uniswap V3 pool address or the Uniswap V4 pool ID (32-byte `0x` hash), in any letter case.",
+            "description": "Pool ID. On Solana, the Meteora pool address. On Robinhood Chain and Elysium, the Uniswap V3 pool address or the Uniswap V4 pool ID (32-byte `0x` hash). On BNB Chain, the PancakeSwap V3 pool address or the Infinity CL pool ID (32-byte `0x` hash). Any letter case.",
             "example": "7d51qGEeAKiPakkxLoHda9egShXQLJcjFYpHEcX4d3EM"
           },
           {
@@ -3581,10 +3590,11 @@
               "enum": [
                 "SOL",
                 "ROBINHOOD",
-                "ELYSIUM"
+                "ELYSIUM",
+                "BNB"
               ]
             },
-            "description": "Blockchain network the pool lives on. `SOL` counts Meteora (DLMM / DAMM v2) positions; `ROBINHOOD` counts Uniswap V3 and V4 positions on Robinhood Chain (EVM, chain id 4663). `ELYSIUM` serves Uniswap V3 and V4 on Elysium (EVM, chain id 99901) the same way as `ROBINHOOD`. Always pass it for Elysium data. When omitted, it is inferred from `poolId`: a `0x` ID is `ROBINHOOD`, anything else is `SOL`. An unrecognised value falls back to `SOL`."
+            "description": "Blockchain network the pool lives on. `SOL` counts Meteora (DLMM / DAMM v2) positions; `ROBINHOOD` counts Uniswap V3 and V4 positions on Robinhood Chain (EVM, chain id 4663). `ELYSIUM` serves Uniswap V3 and V4 on Elysium (EVM, chain id 99901) the same way as `ROBINHOOD`. Always pass it for Elysium data. `BNB` serves PancakeSwap V3 and Infinity CL on BNB Chain (EVM, chain id 56) the same way. Always pass it for BNB Chain data. When omitted, it is inferred from `poolId`: a `0x` ID is `ROBINHOOD`, anything else is `SOL`. An unrecognised value falls back to `SOL`."
           },
           {
             "in": "query",
@@ -3592,7 +3602,7 @@
             "schema": {
               "type": "string"
             },
-            "description": "Comma-separated protocols to count. Omit it to count every protocol in the pool. Valid values are `meteora` and `meteora_damm_v2` on `SOL`, `uniswap_v3` and `uniswap_v4` on `ROBINHOOD`. A protocol that is not served on the requested chain simply counts nothing.",
+            "description": "Comma-separated protocols to count. Omit it to count every protocol in the pool. Valid values are `meteora` and `meteora_damm_v2` on `SOL`, `uniswap_v3` and `uniswap_v4` on `ROBINHOOD` and `ELYSIUM`, `pancakeswap_v3` and `pancakeswap_infinity_cl` on `BNB`. A protocol that is not served on the requested chain simply counts nothing.",
             "example": "meteora,meteora_damm_v2"
           }
         ],
@@ -3675,7 +3685,7 @@
             "schema": {
               "type": "string"
             },
-            "description": "Pool ID. On Solana, the Meteora pool address. On Robinhood Chain, the Uniswap V3 pool address or the Uniswap V4 pool ID (32-byte `0x` hash), in any letter case.",
+            "description": "Pool ID. On Solana, the Meteora pool address. On Robinhood Chain and Elysium, the Uniswap V3 pool address or the Uniswap V4 pool ID (32-byte `0x` hash). On BNB Chain, the PancakeSwap V3 pool address or the Infinity CL pool ID (32-byte `0x` hash). Any letter case.",
             "example": "7d51qGEeAKiPakkxLoHda9egShXQLJcjFYpHEcX4d3EM"
           },
           {
@@ -3686,10 +3696,11 @@
               "enum": [
                 "SOL",
                 "ROBINHOOD",
-                "ELYSIUM"
+                "ELYSIUM",
+                "BNB"
               ]
             },
-            "description": "Blockchain network the pool lives on. `SOL` returns Meteora (DLMM / DAMM v2) LPers; `ROBINHOOD` returns Uniswap V3 and V4 LPers on Robinhood Chain (EVM, chain id 4663). `ELYSIUM` serves Uniswap V3 and V4 on Elysium (EVM, chain id 99901) the same way as `ROBINHOOD`. Always pass it for Elysium data. When omitted, it is inferred from `poolId`: a `0x` ID is `ROBINHOOD`, anything else is `SOL`. An unrecognised value falls back to `SOL`."
+            "description": "Blockchain network the pool lives on. `SOL` returns Meteora (DLMM / DAMM v2) LPers; `ROBINHOOD` returns Uniswap V3 and V4 LPers on Robinhood Chain (EVM, chain id 4663). `ELYSIUM` serves Uniswap V3 and V4 on Elysium (EVM, chain id 99901) the same way as `ROBINHOOD`. Always pass it for Elysium data. `BNB` serves PancakeSwap V3 and Infinity CL on BNB Chain (EVM, chain id 56) the same way. Always pass it for BNB Chain data. When omitted, it is inferred from `poolId`: a `0x` ID is `ROBINHOOD`, anything else is `SOL`. An unrecognised value falls back to `SOL`."
           },
           {
             "in": "query",
@@ -3697,7 +3708,7 @@
             "schema": {
               "type": "string"
             },
-            "description": "Comma-separated protocols to filter by. Omit it to get every protocol served on the chain. Valid values are `meteora` and `meteora_damm_v2` on `SOL`, `uniswap_v3` and `uniswap_v4` on `ROBINHOOD`. A protocol that is not served on the requested chain simply matches nothing.",
+            "description": "Comma-separated protocols to filter by. Omit it to get every protocol served on the chain. Valid values are `meteora` and `meteora_damm_v2` on `SOL`, `uniswap_v3` and `uniswap_v4` on `ROBINHOOD` and `ELYSIUM`, `pancakeswap_v3` and `pancakeswap_infinity_cl` on `BNB`. A protocol that is not served on the requested chain simply matches nothing.",
             "example": "meteora,meteora_damm_v2"
           },
           {
@@ -3960,11 +3971,12 @@
               "enum": [
                 "SOL",
                 "ROBINHOOD",
-                "ELYSIUM"
+                "ELYSIUM",
+                "BNB"
               ],
               "default": "SOL"
             },
-            "description": "Blockchain network to query. `SOL` returns Meteora (DLMM / DAMM v2) data; `ROBINHOOD` returns Uniswap V3 and V4 data on Robinhood Chain (EVM, chain id 4663). `ELYSIUM` serves Uniswap V3 and V4 on Elysium (EVM, chain id 99901) the same way as `ROBINHOOD`. Always pass it for Elysium data. Unrecognised values fall back to `SOL`."
+            "description": "Blockchain network to query. `SOL` returns Meteora (DLMM / DAMM v2) data; `ROBINHOOD` returns Uniswap V3 and V4 data on Robinhood Chain (EVM, chain id 4663). `ELYSIUM` serves Uniswap V3 and V4 on Elysium (EVM, chain id 99901) the same way as `ROBINHOOD`. Always pass it for Elysium data. `BNB` serves PancakeSwap V3 and Infinity CL on BNB Chain (EVM, chain id 56) the same way. Always pass it for BNB Chain data. Unrecognised values fall back to `SOL`."
           },
           {
             "in": "path",
@@ -3973,7 +3985,7 @@
             "schema": {
               "type": "string"
             },
-            "description": "Wallet address of the position owner. On `ROBINHOOD`, a `0x` address in any letter case works.",
+            "description": "Wallet address of the position owner. On `ROBINHOOD`, `ELYSIUM` and `BNB`, a `0x` address in any letter case works.",
             "example": "7q4VBmi56ws3LHNHstESrHHCK8CD3jfA2JVBhe29yvUM"
           },
           {
@@ -4008,7 +4020,7 @@
             "schema": {
               "type": "string"
             },
-            "description": "Comma-separated protocols to filter by. Omit it to aggregate every protocol served on the chain. Valid values are `meteora` and `meteora_damm_v2` on `SOL`, `uniswap_v3` and `uniswap_v4` on `ROBINHOOD`.",
+            "description": "Comma-separated protocols to filter by. Omit it to aggregate every protocol served on the chain. Valid values are `meteora` and `meteora_damm_v2` on `SOL`, `uniswap_v3` and `uniswap_v4` on `ROBINHOOD` and `ELYSIUM`, `pancakeswap_v3` and `pancakeswap_infinity_cl` on `BNB`.",
             "example": "meteora,meteora_damm_v2"
           },
           {
