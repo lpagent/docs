@@ -2679,6 +2679,22 @@
           },
           {
             "in": "query",
+            "name": "min_swap_fee",
+            "schema": {
+              "type": "number"
+            },
+            "description": "Minimum swap fee in percent: the pool's fee plus the token's tax where known (a Solana token's transfer fee, a BNB Chain token's buy or sell tax). On Robinhood Chain, a Uniswap V4 pool whose hook sets the fee counts the highest fee its swaps were charged in the last 24 hours."
+          },
+          {
+            "in": "query",
+            "name": "max_swap_fee",
+            "schema": {
+              "type": "number"
+            },
+            "description": "Maximum swap fee in percent, read the same way as `min_swap_fee`. Pools whose fee is not known are kept. Example: `20` leaves out pools that take more than 20% of every swap."
+          },
+          {
+            "in": "query",
             "name": "min_age_hr",
             "schema": {
               "type": "number"
