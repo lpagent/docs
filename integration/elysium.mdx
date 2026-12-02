@@ -80,7 +80,7 @@ curl -H "x-api-key: $LPAGENT_API_KEY" \
 | `GET` | `/pools/{poolId}/positions` | Yes |
 | `GET` | `/pools/{poolId}/onchain-stats` | Yes |
 | `GET` | `/pools/{poolId}/top-lpers` | Yes |
-| `GET` | `/pools/discover` | Not yet |
+| `GET` | `/pools/discover` | Yes |
 | `POST` | Transaction endpoints (`add-tx`, `decrease-tx`, `claim-fee-tx` and their landing calls) | Solana only |
 
 Responses follow the Robinhood Chain conventions, for example a position ID is the position-manager address and token ID joined by a hyphen. See [Robinhood Chain Integration](/integration/robinhood#response-differences-to-expect) for the details.

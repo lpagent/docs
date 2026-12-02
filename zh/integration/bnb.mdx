@@ -48,14 +48,41 @@ description: "BNB Chain 上的 PancakeSwap V3 和 PancakeSwap Infinity"
 
 ## 给开发者
 
-<Note>
-  BNB Chain 暂时还不在 [Open API](/zh/api-reference/introduction) 里。无法识别的 `chain` 值会回退到 `SOL`，所以 `chain=BNB` 会返回 Solana 的数据，而不是报错。在本页写明支持 BNB Chain 之前，请不要传这个值。
-</Note>
+[Open API](/zh/api-reference/introduction) 通过和 Solana、Robinhood Chain、Elysium 相同的 endpoint 提供 BNB Chain 数据：在请求里加上 `chain=BNB`。BNB Chain 在 API 里是只读的。
 
 | | |
 | --- | --- |
 | 网络 | BNB Chain |
 | Chain ID | `56` |
-| 协议 | PancakeSwap V3、PancakeSwap Infinity（CL） |
+| 协议 | PancakeSwap V3（`pancakeswap_v3`）、PancakeSwap Infinity CL（`pancakeswap_infinity_cl`） |
 | 原生币 | BNB（18 位小数） |
 | 区块浏览器 | [BscScan](https://bscscan.com) |
+| API 取值 | `chain=BNB` |
+
+```bash
+curl -H "x-api-key: $LPAGENT_API_KEY" \
+  "https://api.lpagent.io/open-api/v1/lp-positions/open?owner=0xYourWallet&chain=BNB"
+```
+
+<Warning>
+  读取 BNB Chain 数据时一定要传 `chain=BNB`。不传的话，API 会读 Solana（如果池子或仓位 ID 是 `0x` 开头则读 Robinhood Chain）；无法识别的 `chain` 值也会回退到 `SOL`，而不是返回错误。
+</Warning>
+
+### Endpoint 支持情况
+
+| Method | Endpoint | BNB Chain |
+| --- | --- | --- |
+| `GET` | `/lp-positions/open` | 支持 |
+| `GET` | `/lp-positions/historical` | 支持 |
+| `GET` | `/lp-positions/overview` | 支持 |
+| `GET` | `/lp-positions/logs` | 支持 |
+| `GET` | `/lp-positions/position` | 支持 |
+| `GET` | `/lp-positions/revenue/{owner}` | 支持 |
+| `GET` | `/token/balance` | 支持 |
+| `GET` | `/pools/discover` | 支持 |
+| `GET` | `/pools/{poolId}/positions` | 支持 |
+| `GET` | `/pools/{poolId}/onchain-stats` | 支持 |
+| `GET` | `/pools/{poolId}/top-lpers` | 支持 |
+| `POST` | 交易类 endpoint（`add-tx`、`decrease-tx`、`claim-fee-tx` 及它们的上链调用） | 仅 Solana |
+
+响应沿用 Robinhood Chain 的约定。仓位 ID 是 position-manager 地址和 token ID 用连字符连起来（`0x<manager>-<tokenId>`）。池子 ID 是 PancakeSwap V3 的池子地址，或 Infinity CL 的池子 ID（32 字节的 `0x` 哈希）。详见 [Robinhood Chain 集成](/zh/integration/robinhood#响应上要注意的差异)。

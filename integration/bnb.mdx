@@ -48,14 +48,41 @@ Things that differ from Solana:
 
 ## For developers
 
-<Note>
-  BNB Chain is not in the [Open API](/api-reference/introduction) yet. An unknown `chain` value falls back to `SOL`, so `chain=BNB` returns Solana data, not an error. Don't send it until this page says BNB Chain is supported.
-</Note>
+The [Open API](/api-reference/introduction) serves BNB Chain through the same endpoints as Solana, Robinhood Chain and Elysium: add `chain=BNB` to the request. BNB Chain is read-only in the API.
 
 | | |
 | --- | --- |
 | Network | BNB Chain |
 | Chain ID | `56` |
-| Protocols | PancakeSwap V3, PancakeSwap Infinity (CL) |
+| Protocols | PancakeSwap V3 (`pancakeswap_v3`), PancakeSwap Infinity CL (`pancakeswap_infinity_cl`) |
 | Native currency | BNB (18 decimals) |
 | Explorer | [BscScan](https://bscscan.com) |
+| API value | `chain=BNB` |
+
+```bash
+curl -H "x-api-key: $LPAGENT_API_KEY" \
+  "https://api.lpagent.io/open-api/v1/lp-positions/open?owner=0xYourWallet&chain=BNB"
+```
+
+<Warning>
+  Always send `chain=BNB` for BNB Chain data. Without it the API reads Solana (or Robinhood Chain for a `0x` pool or position ID), and an unknown `chain` value also falls back to `SOL` instead of returning an error.
+</Warning>
+
+### Endpoint support
+
+| Method | Endpoint | BNB Chain |
+| --- | --- | --- |
+| `GET` | `/lp-positions/open` | Yes |
+| `GET` | `/lp-positions/historical` | Yes |
+| `GET` | `/lp-positions/overview` | Yes |
+| `GET` | `/lp-positions/logs` | Yes |
+| `GET` | `/lp-positions/position` | Yes |
+| `GET` | `/lp-positions/revenue/{owner}` | Yes |
+| `GET` | `/token/balance` | Yes |
+| `GET` | `/pools/discover` | Yes |
+| `GET` | `/pools/{poolId}/positions` | Yes |
+| `GET` | `/pools/{poolId}/onchain-stats` | Yes |
+| `GET` | `/pools/{poolId}/top-lpers` | Yes |
+| `POST` | Transaction endpoints (`add-tx`, `decrease-tx`, `claim-fee-tx` and their landing calls) | Solana only |
+
+Responses follow the Robinhood Chain conventions. A position ID is the position-manager address and token ID joined by a hyphen (`0x<manager>-<tokenId>`). A pool ID is the PancakeSwap V3 pool address, or the Infinity CL pool ID (a 32-byte `0x` hash). See [Robinhood Chain Integration](/integration/robinhood#response-differences-to-expect) for the details.

@@ -80,7 +80,7 @@ curl -H "x-api-key: $LPAGENT_API_KEY" \
 | `GET` | `/pools/{poolId}/positions` | 支持 |
 | `GET` | `/pools/{poolId}/onchain-stats` | 支持 |
 | `GET` | `/pools/{poolId}/top-lpers` | 支持 |
-| `GET` | `/pools/discover` | 暂不支持 |
+| `GET` | `/pools/discover` | 支持 |
 | `POST` | 交易类 endpoint（`add-tx`、`decrease-tx`、`claim-fee-tx` 及它们的上链调用） | 仅 Solana |
 
 响应沿用 Robinhood Chain 的约定，比如仓位 ID 是 position-manager 地址和 token ID 用连字符连起来。详见 [Robinhood Chain 集成](/zh/integration/robinhood#响应上要注意的差异)。
