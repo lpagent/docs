@@ -27,7 +27,7 @@ description: "出资币种、自动 TP/SL、滑点、代币筛选、通知、提
 - **Slippage**
 - **Auto TP/SL** 以及它默认的 **Take Profit** 和 **Stop Loss**
 - 代币筛选：**Jupiter Organic Score**、**Minimum Market Cap**、**Minimum 24h Volume** 和 **Minimum Holders**
-- **Keep ETH**、**Keep BNB** 或 **Keep HYPE**
+- **Keep SOL**、**Keep ETH**、**Keep BNB** 或 **Keep HYPE**
 
 这条链上所有代理钱包共用的：其余全部，比如 **Base Token**、TP/SL 的 **Currency**、**Method**、**Max Pool Fee** 和 **Blacklist**。
 
@@ -46,8 +46,9 @@ description: "出资币种、自动 TP/SL、滑点、代币筛选、通知、提
 
 | 设置项 | 作用 |
 | --- | --- |
-| **Base Token**（Robinhood Chain、BNB Chain、Elysium） | 为新仓位（包括跟单）出资：Robinhood Chain 上用 **ETH** 或 **USDG**，BNB Chain 上用 **BNB**（默认）、**USDT** 或 **USDC**，Elysium 上用 **HYPE**（默认）或 **USDC**。已有仓位不变。 |
-| **Wallet balances**（Robinhood Chain、BNB Chain、Elysium） | 你的本金（用来开仓的钱）和你的 Gas（ETH、BNB 或 HYPE）。 |
+| **Base Token** | 新仓位用什么币出资。Solana：**SOL**（默认）或 **USDC**；选 USDC 时只有跟单用 USDC 出资，你自己开的仓位仍然用 SOL。Robinhood Chain：**ETH** 或 **USDG**。BNB Chain：**BNB**（默认）、**USDT** 或 **USDC**。Elysium：**HYPE**（默认）或 **USDC**。已有仓位继续用开仓时的币。 |
+| **Wallet balances** | 你的本金（用来开仓的钱）和你的 Gas（SOL、ETH、BNB 或 HYPE）。 |
+| **Keep SOL**（Solana，Base Token 为 USDC 时） | 让 SOL 保持充足，用来付网络手续费和仓位租金。SOL 低于 **Refill below**（默认 0.1 SOL）时，会兑换足够的 USDC，把 SOL 补回到 **Refill up to**（默认 0.2 SOL）。一次开仓需要更多租金时，会补到够用为止。 |
 | **Keep ETH**（Robinhood Chain，Base Token 为 USDG 时） | 让 ETH 保持充足用来付 Gas。ETH 低于 **Refill below**（默认 0.002 ETH）时，会兑换足够的 USDG，把 ETH 补回到 **Refill up to**（默认 0.008 ETH）。 |
 | **Keep BNB**（BNB Chain，Base Token 为 USDT 或 USDC 时） | 让 BNB 保持充足用来付 Gas。BNB 低于 **Refill below**（默认 0.005 BNB）时，会兑换足够的稳定币，把 BNB 补回到 **Refill up to**（默认 0.015 BNB）。 |
 | **Keep HYPE**（Elysium，Base Token 为 USDC 时） | 让 HYPE 保持充足用来付 Gas。HYPE 低于 **Refill below**（默认 0.08 HYPE）时，会兑换足够的 USDC，把 HYPE 补回到 **Refill up to**（默认 0.15 HYPE）。 |

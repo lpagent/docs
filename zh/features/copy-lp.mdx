@@ -132,11 +132,14 @@ Copy LP 会跟随你选的一个钱包（**带单钱包**），在你的某个[�
 
 在 **Settings > General > Base Token** 里选择用什么币为跟单出资。这个设置由同一网络上的所有代理钱包共用：
 
+- Solana：**SOL**（默认）或 **USDC**。
 - Robinhood Chain：**ETH** 或 **USDG**。
 - BNB Chain：**BNB**（默认）、**USDT** 或 **USDC**。
 - Elysium：**HYPE**（默认）或 **USDC**。
 
-Gas 始终用这条链自己的币付（ETH、BNB 或 HYPE）。用稳定币出资时，打开 **Keep ETH**、**Keep BNB** 或 **Keep HYPE**，LP Agent 会自动帮你补 Gas。这个设置按代理钱包分别设置：在 Settings 顶部的 **Settings for**（设置对象）里选代理。跟单用什么币开仓，平仓时就换回什么币。在 Solana 上，平仓会兑换回 SOL。
+Gas 始终用这条链自己的币付（SOL、ETH、BNB 或 HYPE）。用稳定币出资时，**Keep SOL**、**Keep ETH**、**Keep BNB** 或 **Keep HYPE** 会自动用它帮你补 Gas。这个设置按代理钱包分别设置：在 Settings 顶部的 **Settings for**（设置对象）里选代理。跟单用什么币开仓，平仓时就换回什么币：USDC 跟单换回 USDC，SOL 跟单换回 SOL。
+
+Solana 上的 USDC 出资适用于 DLMM 和 DAMM v2 跟单（不含 DLMM Pro），跟单金额按美元计算。代理钱包里的 USDC 不够时，这次跟单会被跳过，什么都不会兑换：不会卖掉你的 SOL 来凑钱。用 USDC 出资的仓位不能自己加仓或再平衡，需要的话直接平仓。领取的手续费会兑换成 USDC，这些仓位的 LP Agent 费用也用 USDC 支付。
 
 BNB Chain 和 Elysium 上没有亏损上限（[资金保护](/zh/features/copy-management)只在 Solana 和 Robinhood Chain 上运行），所以请用小仓位，并设置止损。
 
