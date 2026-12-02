@@ -24,7 +24,7 @@ Every copy runs on one of your [agent wallets](/features/agent-wallets). You pic
 | **Copy Percentage** | Whole number from 1% to 10000%. Above 100% makes your positions bigger than the leader's. |
 | **Suggested** + **Apply** | The net worth of the agent wallet you picked for this copy, divided by the leader's. Copying at this share keeps each position the same fraction of your wallet as it is of theirs. |
 | **Max Increase Amount per Tx** | Optional cap on each copied open and each copied add, in your TP/SL currency. Leave it empty for no cap. |
-| **Funding currency** (Robinhood Chain, BNB Chain, Elysium) | Shows what new copies buy in with (ETH or USDG; BNB, USDT or USDC; HYPE or USDC) and your gas balance in the chain's coin. Change it in Settings. On BNB Chain and Elysium it also shows the picked agent wallet's address, to send funds on that network. |
+| **Funding currency** | Shows what new copies buy in with (SOL or USDC on Solana; ETH or USDG; BNB, USDT or USDC; HYPE or USDC) and your gas balance in the chain's coin. Change it in Settings. On BNB Chain and Elysium it also shows the picked agent wallet's address, to send funds on that network. |
 
 You need a Copy Percentage, a Max, or both. With only a Max, each copy matches the leader's amount, up to the Max. When the Max cuts an open short, the leader's later adds to that position are copied at the smaller share the open got. See [How sizing works](/features/copy-lp#how-sizing-works).
 
@@ -106,7 +106,7 @@ Some leaders pull a token out and put it back a moment later as that token alone
 
 ### Smart Token Retention
 
-Works on Solana DLMM copies, and on Robinhood Chain, BNB Chain and Elysium copies funded in the chain's coin (ETH, BNB or HYPE). A copy funded in a stable coin can't use it. Off by default. Leaders often pull liquidity, or close, and add the same token back a minute later. Normally your copy sells the token on exit and buys it again on the re-add. With Smart Token Retention on, your copy **keeps the token for a short time** instead, and reuses it if the same leader adds it back. That skips a sell and a buy. DAMM V2 exits still sell the token right away.
+Works on Solana DLMM copies funded in SOL, and on Robinhood Chain, BNB Chain and Elysium copies funded in the chain's coin (ETH, BNB or HYPE). A copy funded in a stable coin can't use it. Off by default. Leaders often pull liquidity, or close, and add the same token back a minute later. Normally your copy sells the token on exit and buys it again on the re-add. With Smart Token Retention on, your copy **keeps the token for a short time** instead, and reuses it if the same leader adds it back. That skips a sell and a buy. DAMM V2 exits still sell the token right away.
 
 | Option | Choices |
 | --- | --- |
@@ -147,12 +147,12 @@ Set per agent wallet (the copy uses the settings of the agent it runs on):
 
 - **Settings > Security** token filters: minimum market cap, minimum 24h volume, minimum holders and Jupiter organic score (Solana). A token that fails any of them is skipped.
 - **Settings > Swap > Slippage**: used for every swap the agent makes, including copies and swap backs.
-- **Keep ETH** / **Keep BNB** / **Keep HYPE** (Robinhood Chain, BNB Chain, Elysium): keeps the agent's gas topped up when you fund with a stable coin.
+- **Keep SOL** / **Keep ETH** / **Keep BNB** / **Keep HYPE**: keeps the agent's gas topped up when you fund with a stable coin.
 
 Shared by every agent wallet on the network:
 
 - Your token **Blacklist** (**Settings > Security**). A blacklisted token is skipped.
-- **Settings > General > Base Token** (Robinhood Chain, BNB Chain, Elysium): what funds your copies.
+- **Settings > General > Base Token**: what funds your copies.
 - **Settings > Security > Max Pool Fee** (Robinhood Chain, BNB Chain, Elysium): skips pools that charge this much or more each time the token is bought or sold. 15% by default. Each of these networks has its own limit.
 
 <Note>

@@ -27,7 +27,7 @@ Set per agent wallet:
 - **Slippage**
 - **Auto TP/SL** and its default **Take Profit** and **Stop Loss**
 - The token filters: **Jupiter Organic Score**, **Minimum Market Cap**, **Minimum 24h Volume** and **Minimum Holders**
-- **Keep ETH**, **Keep BNB** or **Keep HYPE**
+- **Keep SOL**, **Keep ETH**, **Keep BNB** or **Keep HYPE**
 
 Shared by every agent wallet on the chain: everything else, for example **Base Token**, the TP/SL **Currency**, **Method**, **Max Pool Fee** and **Blacklist**.
 
@@ -46,8 +46,9 @@ A new agent wallet starts with a copy of these per-agent settings from its chain
 
 | Setting | What it does |
 | --- | --- |
-| **Base Token** (Robinhood Chain, BNB Chain, Elysium) | Fund new positions, including copies, with **ETH** or **USDG** on Robinhood Chain, **BNB** (default), **USDT** or **USDC** on BNB Chain, and **HYPE** (default) or **USDC** on Elysium. Existing positions don't change. |
-| **Wallet balances** (Robinhood Chain, BNB Chain, Elysium) | Your capital (what funds positions) and your gas (ETH, BNB or HYPE). |
+| **Base Token** | What funds new positions. Solana: **SOL** (default) or **USDC**; USDC funds your copies, and positions you open yourself still use SOL. Robinhood Chain: **ETH** or **USDG**. BNB Chain: **BNB** (default), **USDT** or **USDC**. Elysium: **HYPE** (default) or **USDC**. Existing positions keep the coin they were opened with. |
+| **Wallet balances** | Your capital (what funds positions) and your gas (SOL, ETH, BNB or HYPE). |
+| **Keep SOL** (Solana, when Base Token is USDC) | Keeps SOL topped up for network fees and position rent. When SOL falls below **Refill below** (default 0.1 SOL), enough USDC is swapped to bring it back to **Refill up to** (default 0.2 SOL). An open that needs more rent tops up to what it needs. |
 | **Keep ETH** (Robinhood Chain, when Base Token is USDG) | Keeps ETH topped up for gas. When ETH falls below **Refill below** (default 0.002 ETH), enough USDG is swapped to bring it back to **Refill up to** (default 0.008 ETH). |
 | **Keep BNB** (BNB Chain, when Base Token is USDT or USDC) | Keeps BNB topped up for gas. When BNB falls below **Refill below** (default 0.005 BNB), enough of your stable coin is swapped to bring it back to **Refill up to** (default 0.015 BNB). |
 | **Keep HYPE** (Elysium, when Base Token is USDC) | Keeps HYPE topped up for gas. When HYPE falls below **Refill below** (default 0.08 HYPE), enough USDC is swapped to bring it back to **Refill up to** (default 0.15 HYPE). |
@@ -56,6 +57,11 @@ A new agent wallet starts with a copy of these per-agent settings from its chain
 | **Realtime Portfolio** (Solana) | Stream open positions live instead of refreshing every 10 seconds. Saved on this device. |
 | **Realtime Numbers** | **Highlight** or **Animate**: how live values react when they change. On a phone, values just update, without either effect. Saved on this device. |
 | **Position Sounds** | A short chime when a position opens or closes. On by default. Switching it on plays the chime once. Saved on this device. See [Notifications](/features/notifications#position-sounds). |
+
+<Frame>
+  ![Settings General on Solana with Base Token set to USDC](/images/app/settings-general-sol-usdc.png)
+  <em>General on Solana with Base Token set to USDC: the wallet balances and Keep SOL (Example data)</em>
+</Frame>
 
 <Frame>
   ![More General settings](/images/app/settings-general-more.png)
