@@ -52,13 +52,15 @@ description: "浏览、筛选和搜索 Solana、Robinhood Chain、BNB Chain 和 
 | **Type** / **Protocol** | All, DLMM, DAMM V2, DLMM Pro | All, Uniswap V3, Uniswap V4 | All, PancakeSwap V3, PancakeSwap Infinity | All, Uniswap V3, Uniswap V4 |
 | **Category** | - | All, Stocks | - | - |
 | **Small pools** | - | **Show pools under $5k**（默认关闭） | **Show pools under $5k**（默认关闭） | **Show pools under $5k**（默认关闭） |
-| **范围**（最小值和最大值） | 市值、流动性、24h 交易量、1h 交易量、24h 手续费、池龄（小时）、基础手续费（%）、bin step、有机评分 | 市值、流动性、24h 交易量、1h 交易量、24h 手续费、池龄（小时）、基础手续费（%） | 同 Robinhood Chain | 同 Robinhood Chain |
+| **范围**（最小值和最大值） | 市值、流动性、24h 交易量、1h 交易量、24h 手续费、池龄（小时）、基础手续费（%）、Swap fee（%）、bin step、有机评分 | 市值、流动性、24h 交易量、1h 交易量、24h 手续费、池龄（小时）、基础手续费（%）、Swap fee（%） | 同 Robinhood Chain | 同 Robinhood Chain |
 
 和这条链自己的币配对的池子，会列在它的包装代币下面（WETH、WBNB、WHYPE）。
 
 - 金额单位是 USD，可以直接输入 `500k`、`1.5m` 或 `2b`。
 - **Apply**（应用）会应用筛选条件、保存到当前网络，并关上表单。**Clear all** 全部重置。
 - **Copy link** 复制一个带表单里筛选条件的链接，方便你分享这个视图。
+- **Swap fee (%)**（交易费率）是一笔兑换经过这个池子要付的成本：池子的手续费，加上代币自身的税（Solana 代币的转账手续费，BNB Chain 代币的买入或卖出税）。在 Robinhood Chain 上，对于由 hook 设定手续费的 Uniswap V4 池子，取的是过去 24 小时内兑换实际被收取的最高手续费。还不知道手续费的池子不会被隐藏。
+- 在所有网络上，列表一开始都带有 **Swap fee** 不超过 20% 的门槛，让每笔兑换都抽很高比例的池子不挡在前面。它显示为小标签 `Swap fee ≤ 20%`；去掉它或者设成你自己的数值，就能看到这些池子。
 - 在 Solana 上，新用户一开始就带有最低流动性、24h 和 1h 交易量（各 $10k）以及有机评分（10）的门槛，免得列表被粉尘池刷屏。选择 **DLMM Pro** 时不带这些初始门槛，因为 DLMM Pro 的池子目前都还很小。
 - 在 Robinhood Chain 和 BNB Chain 上，低于 $5k 的池子默认隐藏，除非你打开 **Small pools**、搜索地址或者自己设最低流动性。在 Elysium 上这个门槛是 $1,000。在这三条链上，显示 TVL 在 $50k 以上、但几乎没有交易量的池子，浏览时也会被排除。
 - Elysium 池子的 TVL 和交易量数据来自 GeckoTerminal。
@@ -70,7 +72,7 @@ description: "浏览、筛选和搜索 Solana、Robinhood Chain、BNB Chain 和 
   <em>Type 和 Age 是手动设的；Solana 的初始门槛是虚线边框</em>
 </Frame>
 
-生效的筛选单独占一行，位于工具栏和表格之间，每项筛选一个小标签：`Type DLMM Pro`、`Liquidity ≥ $20k`、`Age ≤ 24h`。Solana 的初始门槛是虚线边框：它们不是你设的，但同样会隐藏池子。
+生效的筛选单独占一行，位于工具栏和表格之间，每项筛选一个小标签：`Type DLMM Pro`、`Liquidity ≥ $20k`、`Age ≤ 24h`、`Swap fee ≤ 20%`。Solana 的初始门槛是虚线边框：它们不是你设的，但同样会隐藏池子。
 
 - **点标签本身**，只修改这一项筛选。范围会打开 **Min** 和 **Max** 两个输入框，每个框都有自己的清除按钮，可以只去掉一端、保留另一端。**Quote Token**、**Type** 和 **Category** 会打开它们的选项。搜索或 **Small pools** 的标签会打开 **Filters** 表单。按 Esc 关闭，什么都不改。
 - **点标签上的叉号**，去掉这一项筛选。

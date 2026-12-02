@@ -52,13 +52,15 @@ Press **Filters** to open the whole form. The button shows how many filters are 
 | **Type** / **Protocol** | All, DLMM, DAMM V2, DLMM Pro | All, Uniswap V3, Uniswap V4 | All, PancakeSwap V3, PancakeSwap Infinity | All, Uniswap V3, Uniswap V4 |
 | **Category** | - | All, Stocks | - | - |
 | **Small pools** | - | **Show pools under $5k** (off by default) | **Show pools under $5k** (off by default) | **Show pools under $5k** (off by default) |
-| **Ranges** (min and max) | Market cap, liquidity, 24h volume, 1h volume, 24h fees, age (hours), base fee (%), bin step, organic score | Market cap, liquidity, 24h volume, 1h volume, 24h fees, age (hours), base fee (%) | Same as Robinhood Chain | Same as Robinhood Chain |
+| **Ranges** (min and max) | Market cap, liquidity, 24h volume, 1h volume, 24h fees, age (hours), base fee (%), swap fee (%), bin step, organic score | Market cap, liquidity, 24h volume, 1h volume, 24h fees, age (hours), base fee (%), swap fee (%) | Same as Robinhood Chain | Same as Robinhood Chain |
 
 Pools paired with the chain's own coin are listed under its wrapped token (WETH, WBNB, WHYPE).
 
 - Amounts are in USD. You can type `500k`, `1.5m` or `2b`.
 - **Apply** applies your filters, saves them for this network and closes the form. **Clear all** resets them.
 - **Copy link** copies a link with the filters in the form, so you can share a view.
+- **Swap fee (%)** is what a swap through the pool costs: the pool's fee plus the token's own tax where it has one (a Solana token's transfer fee, a BNB Chain token's buy or sell tax). On Robinhood Chain, for a Uniswap V4 pool whose hook sets the fee, it is the highest fee its swaps were charged in the last 24 hours. A pool whose fee is not known yet is not hidden.
+- On every network, the list starts with **Swap fee** at most 20%, so pools that take a big cut of every swap stay out of the way. It shows as the chip `Swap fee ≤ 20%`; remove it or set your own value to see them.
 - On Solana, new users start with a minimum liquidity, 24h and 1h volume ($10k each) and organic score (10) so the list is not flooded with dust pools. These starting filters are left off when you pick **DLMM Pro**, whose pools are small for now.
 - On Robinhood Chain and BNB Chain, pools under $5k are hidden unless you turn on **Small pools**, search an address or set your own minimum liquidity. On Elysium the floor is $1,000. On all three, pools showing $50k or more TVL with almost no volume are also left out of browsing.
 - Elysium pool TVL and volume come from GeckoTerminal.
@@ -70,7 +72,7 @@ Pools paired with the chain's own coin are listed under its wrapped token (WETH,
   <em>Type and Age set by hand; the Solana starting filters have a dashed outline</em>
 </Frame>
 
-The filters you have on sit on their own line between the toolbar and the table, one chip per filter: `Type DLMM Pro`, `Liquidity ≥ $20k`, `Age ≤ 24h`. The Solana starting filters have a dashed outline: you did not set them, but they still hide pools.
+The filters you have on sit on their own line between the toolbar and the table, one chip per filter: `Type DLMM Pro`, `Liquidity ≥ $20k`, `Age ≤ 24h`, `Swap fee ≤ 20%`. The Solana starting filters have a dashed outline: you did not set them, but they still hide pools.
 
 - **Click a chip** to change that filter alone. A range opens a **Min** and a **Max** box, each with its own clear button, so you can drop one end and keep the other. **Quote Token**, **Type** and **Category** open their choices. A search or **Small pools** chip opens the **Filters** form. Esc closes without changing anything.
 - **The cross** on a chip removes that filter.
