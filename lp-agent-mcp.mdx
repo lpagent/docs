@@ -206,7 +206,8 @@ It can also go through your worst closed positions together and find what they h
 - **Add** to a position, **withdraw** part of it or **close** it
 - **Rebalance** a Meteora DLMM position into a new range, including the sell or buy ladder of quick rebalance
 - **Claim** or **compound** fees
-- **Set TP/SL**, auto compound and auto rebalance on a position, and each agent wallet's defaults (TP/SL, slippage, auto TP/SL). Swap method and position currency are shared by every agent wallet on that chain.
+- **Set TP/SL**, auto compound and auto rebalance on a position, and each agent wallet's defaults (TP/SL, slippage, auto TP/SL, and Keep SOL or Keep ETH). Swap method, position currency and the funding currency are shared by every agent wallet on that chain.
+- **Pick what funds your copies**: SOL or USDC on Solana, ETH or USDG on Robinhood Chain. With a stable coin, Keep SOL or Keep ETH tops up gas from it. On Solana only copies buy in with USDC; a position you open yourself still pays in SOL. `get_account` shows which coin is set.
 - **Start, change, pause or stop copying** a wallet you choose, on the agent wallet you choose. Several agent wallets can each copy the same leader, each with its own settings. A copy can move to another agent wallet once it has no open copied positions.
 - **Move funds between your agent wallets** (see below)
 
@@ -269,7 +270,7 @@ It searches these docs to answer how-to questions, at any balance.
   | `get_rebalance_status` | Progress of a rebalance that runs in the background |
   | `get_position_settings` | A position's TP/SL and automation |
   | `update_position_settings` | Set a position's TP/SL and automation |
-  | `update_account_settings` | Change an agent wallet's default settings |
+  | `update_account_settings` | Change an agent wallet's default settings, the funding currency and Keep SOL / Keep ETH |
   | `list_copies` | The wallets you copy, and on which agent wallet |
   | `get_copy` | Your copy settings for one leader |
   | `start_copy` | Start copying a wallet |
@@ -298,6 +299,7 @@ It searches these docs to answer how-to questions, at any balance.
 - "Review my 5 worst positions and tell me what to change."
 - "Make a share card for my best position this week."
 - "Pause my copies and set a 10% stop loss on everything open."
+- "Fund my Solana copies with USDC, and keep SOL between 0.1 and 0.2."
 - "How much does the Open API cost?"
 
 ## Limits
