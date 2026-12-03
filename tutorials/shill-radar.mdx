@@ -1,0 +1,152 @@
+---
+title: "LP Shilled Tokens With Shill Radar"
+description: "Find the Solana memecoins people are calling right now, see which ones pass four LP checks, and open a position from the same screen"
+---
+
+## TL;DR
+
+- Open **Discover** on Solana and pick **Shilled now**: the tokens people are calling on pump.fun and Fomo right now.
+- Each token gets a verdict: **Good to LP**, **Wait** or **Avoid**, from four checks.
+- **Good** tokens sit at the top with a green edge. While another list is open, the **Shilled now** tab shows a green **1 Good** badge when one passes.
+- Click the verdict to see why, the suggested pool and an **Open position** button.
+- Good is rare and changes fast. It is a check, not a promise: an LP position on a memecoin can lose money.
+
+## Why shilled tokens
+
+A pool pays you a fee every time someone trades in it. Memecoins trade the most while people are talking about them: when a token is being called by dozens of wallets, its pools fill with trades and the fees add up fast. Once the talk stops, so do the trades, and you are left holding the token.
+
+Shill Radar watches those calls for you. It reads the public callouts on pump.fun (a post backed by a real position in the token) and on Fomo, counts who is calling what, and checks each token against what worked for LPs in the past week.
+
+## 1. Open the Shilled now list
+
+1. Open [Discover](https://app.lpagent.io/discover?chain=SOL&preset=shilled) and pick **Solana**.
+2. Pick the **Shilled now** preset. It lists the tokens called on pump.fun in the last hour.
+3. Use the **LP now** switch to show **All**, or only **Good**, **Wait** or **Avoid** tokens. Each choice shows how many tokens are in it.
+
+<Frame>
+  ![Shilled now on Solana: the LP now switch with its counts, and a verdict under each token (Example data)](/images/app/sol-shilled-now.jpg)
+  <em>Shilled now on Solana: the LP now switch with its counts, and a verdict under each token (Example data)</em>
+</Frame>
+
+Good tokens are pinned to the top with a green left edge, whatever column you sort by. The rest follow your sort.
+
+When you are on another list, such as **Trending**, the **Shilled now** tab shows a green badge like **1 Good** while at least one token passes. No badge means nothing passes right now.
+
+<Note>
+  Verdicts are given on Solana only: the past data behind the checks covers Solana tokens. Stocks never get a verdict.
+</Note>
+
+## 2. Read the verdict
+
+Under each token is one word:
+
+| Verdict | What it means |
+| --- | --- |
+| **Good to LP** | The token passes all four checks below |
+| **Wait** | It is still being called, but one check is not met yet, for example its market cap is still under $100K, or its price is dropping hard in the last hour |
+| **Avoid** | Tokens in this state lost LPs money in the past week: the talk is over (fewer than 5 callers in 2 h, a day or more after the first call), or the market cap is $10M or more, too big for the fees to matter |
+
+Hover the word to see each check with its number. Click it to open the sheet.
+
+<Frame>
+  ![Hovering a verdict shows each check with its number (Example data)](/images/app/sol-shill-verdict-hover.jpg)
+  <em>Hovering a verdict shows each check with its number (Example data)</em>
+</Frame>
+
+## 3. The four checks
+
+A token is **Good** when it passes all four:
+
+| Check | Tested number | Why |
+| --- | --- | --- |
+| **Lots of people calling it** | 30+ callers or 5+ KOLs in the last 2 h | No talk, no trades, no fees |
+| **Market cap** | Between $100K and $10M | Under $100K is noise, $10M and up lost money for LPs |
+| **Not falling** | Market cap now at or above 6 h ago | A token sliding down drags your position down with it |
+| **Fresh** | First call less than 24 h ago | Tokens called 1 to 3 days ago lost money in both halves of the test |
+
+A KOL here is a verified caller, or one with 10K or more followers.
+
+The checks come from a test on 135,356 real LP positions on 131 shilled tokens, from 2026-11-25 to 2026-12-02. Positions opened while a token passed all four made **+0.44%** on average, over 12 tokens. Positions opened after the talk died lost **0.26%**. That is a small sample: treat Good as "worth a look", not as a sure thing.
+
+## 4. Open the sheet
+
+Click the verdict, or **How it is shilled** on a row, to open the sheet for that token:
+
+- **The verdict** at the top, with each check and its number, and the average result of tokens like it.
+- **Suggested pool**: the pool with the highest Fee/TVL among the token's pools with $10K or more liquidity, with its Fee/TVL, liquidity and 24h volume. Click **Open position** to open it, or **See the pool** to look first.
+- **Callers every 15 minutes**: a chart of KOLs and everyone else. Click a bar to read the posts in it.
+- **Did the price follow?**: the market cap since the first call.
+- **First callers** and **Biggest callers**, with what each still holds, and **Similar posts**: the same wording posted from different wallets, a sign of a paid push.
+
+<Frame>
+  ![The sheet: the verdict with its checks, the callers and the callers chart (Example data)](/images/app/sol-shill-sheet.jpg)
+  <em>The sheet: the verdict with its checks, the callers and the callers chart (Example data)</em>
+</Frame>
+
+Press the up and down arrow keys to step through the tokens in the list without closing the sheet.
+
+<Frame>
+  ![Show all callout details: how the price moved after the calls, and the first and biggest callers (Example data, caller names blurred)](/images/app/sol-shill-callers.jpg)
+  <em>Show all callout details: how the price moved after the calls, and the first and biggest callers (Example data, caller names blurred)</em>
+</Frame>
+
+## 5. On the pool page
+
+When you open a pool whose main token is Good, a green line sits under the pool's header:
+
+```text
+Passes LP checks · 131 callers, 5 KOL in 2 h · first call 5 h ago · mcap $278K · See why
+```
+
+**See why** opens the same sheet. Wait, Avoid and stocks show no line. The line is about the token, not a promise of what this pool will earn.
+
+## 6. Set your own rules
+
+The tested numbers are a starting point. Click **Rules** next to the LP now switch to set your own:
+
+- Callers and KOLs in the last 2 h
+- The lowest and highest market cap
+- **Not falling over 6 h**: on or off
+- Hours since the first call
+
+<Frame>
+  ![Your LP rules, set to the tested numbers (Example data)](/images/app/sol-shill-rules.jpg)
+  <em>Your LP rules, set to the tested numbers (Example data)</em>
+</Frame>
+
+The button then reads **Your rules**, and verdicts read **Good by your rules**. Your rules were not tested on past data, so no average return is shown with them. **Use tested rules** brings back the tested numbers.
+
+## A real example
+
+TERMINUS was called by 131 wallets, 5 of them KOLs, in 2 hours, five hours after its first call, with a market cap of $278K. It showed as Good. A position opened from the suggested TERMINUS/SOL DLMM pool:
+
+| | |
+| --- | --- |
+| Invested | $71.10 |
+| Fees earned | $16.88 (23.73%) |
+| Unrealized PnL | +$16.85 (+23.70%) |
+| Time | About an hour |
+
+<Frame>
+  ![The TERMINUS/SOL position in Portfolio, about an hour after it was opened](/images/app/sol-shill-position.jpg)
+  <em>The TERMINUS/SOL position in Portfolio, about an hour after it was opened</em>
+</Frame>
+
+One position, on one good day. Many Good tokens will earn far less, and some will lose.
+
+## Before you LP a memecoin
+
+<Warning>
+  If the token drops, your position turns mostly into that token and loses value with it. Fees only make up for that while people keep trading. Use money you can afford to lose.
+</Warning>
+
+- **Watch the verdict after you open.** Good flips fast. When the token turns **Avoid**, the reason it worked is gone.
+- **Set a stop loss.** See [Take Profit and Stop Loss](/features/take-profit-stop-loss).
+- **Keep positions small** until you have seen a few play out.
+- **Read the Similar posts block.** Many wallets posting the same words is a paid push, and paid pushes end suddenly.
+
+## Related
+
+- [Discover](/features/discover)
+- [Create a position](/features/create-position)
+- [Take Profit and Stop Loss](/features/take-profit-stop-loss)
