@@ -99,7 +99,8 @@
                 "group": "Best Practices",
                 "pages": [
                   "tutorials/copy-lp-best-practices",
-                  "tutorials/copy-robinhood-best-practices"
+                  "tutorials/copy-robinhood-best-practices",
+                  "tutorials/shill-radar"
                 ]
               },
               {
@@ -253,7 +254,8 @@
                 "group": "最佳实践",
                 "pages": [
                   "zh/tutorials/copy-lp-best-practices",
-                  "zh/tutorials/copy-robinhood-best-practices"
+                  "zh/tutorials/copy-robinhood-best-practices",
+                  "zh/tutorials/shill-radar"
                 ]
               },
               {
