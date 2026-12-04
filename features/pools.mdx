@@ -22,7 +22,7 @@ The **Pools** page lists every pool LP Agent tracks on Solana, Robinhood Chain, 
 
 | Column | Meaning |
 | --- | --- |
-| **Pool** | Pair, swap fee, protocol (DLMM, DAMM V2, Uniswap V3, Uniswap V4, PancakeSwap V3, PancakeSwap Infinity), bin step on DLMM, organic score on Solana, address and quick links |
+| **Pool** | Pair, pool fee, protocol (DLMM, DAMM V2, Uniswap V3, Uniswap V4, PancakeSwap V3, PancakeSwap Infinity), bin step on DLMM, organic score on Solana, address and quick links |
 | **Category** | **Stock** for tokenized stocks (Robinhood Chain) |
 | **Fee/TVL** | Fees earned relative to liquidity over the window (24h, 6h, 1h or 5m on Solana; 24h on the EVM chains) |
 | **Liquidity** | Total value locked in the pool. On the EVM chains it also shows the token split and an estimated **APR** |
@@ -52,15 +52,19 @@ Press **Filters** to open the whole form. The button shows how many filters are 
 | **Type** / **Protocol** | All, DLMM, DAMM V2, DLMM Pro | All, Uniswap V3, Uniswap V4 | All, PancakeSwap V3, PancakeSwap Infinity | All, Uniswap V3, Uniswap V4 |
 | **Category** | - | All, Stocks | - | - |
 | **Small pools** | - | **Show pools under $5k** (off by default) | **Show pools under $5k** (off by default) | **Show pools under $5k** (off by default) |
-| **Ranges** (min and max) | Market cap, liquidity, 24h volume, 1h volume, 24h fees, age (hours), base fee (%), swap fee (%), bin step, organic score | Market cap, liquidity, 24h volume, 1h volume, 24h fees, age (hours), base fee (%), swap fee (%) | Same as Robinhood Chain | Same as Robinhood Chain |
+| **Ranges** (min and max) | Market cap, liquidity, 24h volume, 1h volume, 24h fees, age (hours), pool fee (%), token tax (%), bin step, organic score | Market cap, liquidity, 24h volume, 1h volume, 24h fees, age (hours), pool fee (%) | Same as Robinhood Chain, plus token tax (%) | Same as Robinhood Chain |
 
 Pools paired with the chain's own coin are listed under its wrapped token (WETH, WBNB, WHYPE).
 
 - Amounts are in USD. You can type `500k`, `1.5m` or `2b`.
 - **Apply** applies your filters, saves them for this network and closes the form. **Clear all** resets them.
 - **Copy link** copies a link with the filters in the form, so you can share a view.
-- **Swap fee (%)** is what a swap through the pool costs: the pool's fee plus the token's own tax where it has one (a Solana token's transfer fee, a BNB Chain token's buy or sell tax). On Robinhood Chain, for a Uniswap V4 pool whose hook sets the fee, it is the highest fee its swaps were charged in the last 24 hours. A pool whose fee is not known yet is not hidden.
-- On every network, the list starts with **Swap fee** at most 5%, so pools that take a big cut of every swap stay out of the way. It shows as the chip `Swap fee ≤ 5%`; remove it or set your own value to see them.
+- **Pool fee (%)** is what every swap through the pool pays, and what the pool's LPs earn from it, minus the protocol's cut. As an LP, a higher pool fee is more income for you. It is also a cost when your own swap goes through this pool. On Solana it is the base fee plus the dynamic fee. For a Uniswap V4 pool whose hook sets the fee, it is the highest fee its swaps were charged in the last 24 hours.
+- **Token tax (%)** (Solana, BNB Chain) is what a taxed token takes on each transfer, buy or sell: a Solana token's transfer fee, a BNB Chain token's buy or sell tax. It is money lost, not LP income, and it is never added to the pool fee. On Robinhood Chain and Elysium, a Uniswap V4 pool's hook can also keep part of a swap or a withdrawal: that tax shows on the pool's page, and is not in this filter yet.
+- A pool whose fee or tax is not known yet is kept by a maximum and left out by a minimum.
+- On Solana and BNB Chain, the list starts with **Token tax** at most 5% (the chip `Token tax ≤ 5%`), the line Discover's safety check fails a token at.
+- On Robinhood Chain, BNB Chain and Elysium, the list also starts with **Pool fee** at most 5% (the chip `Pool fee ≤ 5%`). There a copy buys the token through the pool and sells it back, so a pool that takes a big cut of every swap costs you on the way in and on the way out. Remove a chip or set your own value to see those pools.
+- A **Fee + tax** chip comes from a filter saved before pool fee and token tax were split, or from an older link. It caps the two added together. Remove it to use the two filters above.
 - On Solana, new users start with a minimum liquidity, 24h and 1h volume ($10k each) and organic score (10) so the list is not flooded with dust pools. These starting filters are left off when you pick **DLMM Pro**, whose pools are small for now.
 - On Robinhood Chain and BNB Chain, pools under $5k are hidden unless you turn on **Small pools**, search an address or set your own minimum liquidity. On Elysium the floor is $1,000. On all three, pools showing $50k or more TVL with almost no volume are also left out of browsing.
 - Elysium pool TVL and volume come from GeckoTerminal.
@@ -69,10 +73,10 @@ Pools paired with the chain's own coin are listed under its wrapped token (WETH,
 
 <Frame>
   ![Pools with the filters line](/images/app/sol-pools-filters-line.jpg)
-  <em>Type and Age set by hand; the Solana starting filters have a dashed outline</em>
+  <em>Type and Age set by hand; Token tax ≤ 5% is on from the start; the Solana starting minimums have a dashed outline</em>
 </Frame>
 
-The filters you have on sit on their own line between the toolbar and the table, one chip per filter: `Type DLMM Pro`, `Liquidity ≥ $20k`, `Age ≤ 24h`, `Swap fee ≤ 5%`. The Solana starting filters have a dashed outline: you did not set them, but they still hide pools.
+The filters you have on sit on their own line between the toolbar and the table, one chip per filter: `Type DLMM Pro`, `Liquidity ≥ $20k`, `Age ≤ 24h`, `Token tax ≤ 5%`. The Solana starting filters have a dashed outline: you did not set them, but they still hide pools.
 
 - **Click a chip** to change that filter alone. A range opens a **Min** and a **Max** box, each with its own clear button, so you can drop one end and keep the other. **Quote Token**, **Type** and **Category** open their choices. A search or **Small pools** chip opens the **Filters** form. Esc closes without changing anything.
 - **The cross** on a chip removes that filter.
@@ -159,7 +163,7 @@ Click a pool to open it.
   <em>A Meteora DLMM pool: price chart with your range and liquidity depth, positions in the pool, and the Create Position panel</em>
 </Frame>
 
-**Header:** pair, protocol, bin step and base fee, and live stats: price, market cap, TVL, 24h volume, 24h fees, Fee/TVL and estimated fee APR. Click the pair to switch to another pool of the same token. The link icon opens the pool on Meteora, Uniswap or PancakeSwap, either token on GMGN, the pool on DexScreener or the block explorer, and on Solana the main token's holder map on Bubblemaps.
+**Header:** pair, protocol, bin step and pool fee, and live stats: price, market cap, TVL, 24h volume, 24h fees, Fee/TVL and estimated fee APR. Click the pair to switch to another pool of the same token. The link icon opens the pool on Meteora, Uniswap or PancakeSwap, either token on GMGN, the pool on DexScreener or the block explorer, and on Solana the main token's holder map on Bubblemaps.
 
 **Tabs at the top:**
 

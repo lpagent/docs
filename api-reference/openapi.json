@@ -2667,7 +2667,7 @@
             "schema": {
               "type": "number"
             },
-            "description": "Minimum base fee filter"
+            "description": "Minimum pool fee in percent: the fee every swap through the pool pays, which the pool's LPs earn (on Solana the base fee plus the dynamic fee). A Uniswap V4 pool whose hook sets the fee counts the highest fee its swaps were charged in the last 24 hours. Pools whose fee is not known are left out."
           },
           {
             "in": "query",
@@ -2675,23 +2675,41 @@
             "schema": {
               "type": "number"
             },
-            "description": "Maximum base fee filter"
+            "description": "Maximum pool fee in percent, read the same way as `min_base_fee`. Pools whose fee is not known are kept."
+          },
+          {
+            "in": "query",
+            "name": "min_token_tax",
+            "schema": {
+              "type": "number"
+            },
+            "description": "Minimum token tax in percent: the highest tax either token of the pool takes (a Solana token's transfer fee, a BNB Chain token's buy or sell tax). It is money lost, not LP income, and is never added to the pool fee. Pools whose tax is not known are left out. On `ROBINHOOD` and `ELYSIUM` a Uniswap V4 hook's own swap or withdrawal tax is not in this filter yet, so no pool matches there."
+          },
+          {
+            "in": "query",
+            "name": "max_token_tax",
+            "schema": {
+              "type": "number"
+            },
+            "description": "Maximum token tax in percent, read the same way as `min_token_tax`. Pools whose tax is not known are kept. Example: `5` leaves out pools whose token takes more than 5% on a transfer, buy or sell."
           },
           {
             "in": "query",
             "name": "min_swap_fee",
+            "deprecated": true,
             "schema": {
               "type": "number"
             },
-            "description": "Minimum swap fee in percent: the pool's fee plus the token's tax where known (a Solana token's transfer fee, a BNB Chain token's buy or sell tax). On Robinhood Chain, a Uniswap V4 pool whose hook sets the fee counts the highest fee its swaps were charged in the last 24 hours."
+            "description": "Deprecated: use `min_base_fee` and `min_token_tax`. The pool fee plus the token tax, added together."
           },
           {
             "in": "query",
             "name": "max_swap_fee",
+            "deprecated": true,
             "schema": {
               "type": "number"
             },
-            "description": "Maximum swap fee in percent, read the same way as `min_swap_fee`. Pools whose fee is not known are kept. Example: `20` leaves out pools that take more than 20% of every swap."
+            "description": "Deprecated: use `max_base_fee` and `max_token_tax`. The pool fee plus the token tax, added together. Pools whose fee is not known are kept."
           },
           {
             "in": "query",
