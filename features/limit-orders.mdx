@@ -19,6 +19,11 @@ The orders are placed from the Solana agent wallet picked in the header, else yo
 
 ## Place an order
 
+<Frame>
+  <img src="/images/app/sol-limit-order-buy.png" alt="Limit Order tab, Buy below on JUP/SOL" width="380" />
+  <em>Buy below on JUP/SOL: the -5% ~ -20% preset, Spot shape and 0.02 SOL spread over 23 price steps. Example data.</em>
+</Frame>
+
 <Steps>
   <Step title="Pick a side">
     - **Buy below**: you pay SOL (or the pool's other token, such as USDC) and get the token when its price drops into your range.
@@ -47,6 +52,11 @@ The orders are placed from the Solana agent wallet picked in the header, else yo
     - **Bid-Ask**: more at the far end, so more of it fills at the best prices.
 
     The **Distribution** chart shows how much sits at each price.
+
+    <Frame>
+      <img src="/images/app/sol-limit-order-sell.png" alt="Limit Order tab, Sell above with the Curve shape" width="380" />
+      <em>Sell above with Curve: more of the order sits near the current price. Example data.</em>
+    </Frame>
   </Step>
   <Step title="Enter the amount">
     For a buy, how much SOL (or other token) to spend. For a sell, how many tokens to sell. The $ toggle in the header lets you type it in dollars.
