@@ -1,0 +1,115 @@
+---
+title: "Limit Orders"
+description: "Buy below or sell above the current price on a Meteora DLMM pool (Solana, beta)"
+---
+
+A limit order waits in the pool until the price reaches it. Pick a price range below the current price to buy the token cheaper, or above it to sell it higher. When the price moves into your range, the pool's traders fill your order.
+
+It is Meteora DLMM's own on-chain limit order. Your tokens sit in the pool's price bins, and LP Agent places it from your Solana [agent wallet](/features/agent-wallets), so there is nothing to sign.
+
+<Note>
+  Limit orders are in beta. Turn on **Beta tester** in **Settings** > **General** to see the **Limit Order** tab. It shows on Solana DLMM pools that take limit orders. Not every DLMM pool does: Meteora turns the feature on per pool. On a pool that does not, the tab is not there.
+</Note>
+
+## Where to find it
+
+Open a Solana DLMM pool from [Pools](/features/pools) or [Discover](/features/discover). The panel on the right has three tabs: **Create Position**, **Swap** and **Limit Order**.
+
+The orders are placed from the Solana agent wallet picked in the header, else your default Solana agent wallet (**Main Solana**). To use another agent wallet, pick it in the header first.
+
+## Place an order
+
+<Steps>
+  <Step title="Pick a side">
+    - **Buy below**: you pay SOL (or the pool's other token, such as USDC) and get the token when its price drops into your range.
+    - **Sell above**: you put in the token and get SOL (or the other token) when its price rises into your range.
+  </Step>
+  <Step title="Set the price range">
+    Prices are in the other token per token, for example SOL per token. The form shows the current price.
+
+    Start from a preset, measured from the current price:
+
+    | Buy below | Sell above |
+    | --- | --- |
+    | -2% to -10% | +2% to +10% |
+    | -5% to -20% (default) | +5% to +20% (default) |
+    | -10% to -30% | +10% to +30% |
+
+    A preset follows the price as it moves. Or type your own **Min price** and **Max price**. The **-** and **+** buttons move each end by one price step (one bin of the pool).
+
+    The form says how many price steps your range covers and where it fills: **Fills between X and Y SOL**.
+  </Step>
+  <Step title="Pick a shape">
+    How your amount is spread across the range:
+
+    - **Spot**: even across the range.
+    - **Curve**: more near the current price, so more of it fills first.
+    - **Bid-Ask**: more at the far end, so more of it fills at the best prices.
+
+    The **Distribution** chart shows how much sits at each price.
+  </Step>
+  <Step title="Enter the amount">
+    For a buy, how much SOL (or other token) to spend. For a sell, how many tokens to sell. The $ toggle in the header lets you type it in dollars.
+  </Step>
+  <Step title="Place the order">
+    Press **Place order**. The order shows under **Open orders**.
+
+    If your range reaches price bins that nobody has used yet in this pool, Meteora charges a one-time rent to open them. It is **not refunded**. The app shows the amount first, for example **One-time rent: 0.0714 SOL (not refunded)**, and places the order only when you press **Pay and place**.
+  </Step>
+</Steps>
+
+### Rules
+
+- A buy range must sit **below** the current price, and a sell range **above** it. An order on the wrong side would fill at once, so it is refused.
+- One order covers at most **50 price steps**. Narrow the range if the form says so.
+- Keep at least **0.01 SOL** in your agent wallet for fees after the order. The form leaves this out of what you can spend.
+
+## How an order fills
+
+When the price moves into your range, traders swap against your order bin by bin. An order can be partly filled: the row shows **x% filled** and the **Avg price** so far.
+
+- A part that filled stays filled, even if the price moves back out of your range. It is not turned back like an LP position.
+- The part that fills also earns a share of the pool's swap fee.
+- The order does not close itself when it is fully filled. It waits in **Open orders** until you claim it.
+
+## Open orders
+
+Each order shows:
+
+| Field | What it means |
+| --- | --- |
+| **Limit buy** / **Limit sell** | The side. |
+| **x% filled** | How much of the order has filled. |
+| **Avg price** | The average price of what filled. |
+| **Range** | The order's price range. |
+| **Amount** | What you put in. |
+| **Withdrawable** | What you get back if you close the order now: the unfilled part, what you got from the fills and the fee share. |
+
+The list shows the orders of the agent wallet picked in the header on this pool. Tokens locked in your sell orders still count as yours in the **Swap** tab's position.
+
+## Cancel or claim
+
+One button closes the order, and it pays out everything in it:
+
+- **Cancel**: nothing has filled yet. Your amount comes back in full.
+- **Claim**: some or all of it filled. You get what the fills bought or sold, plus the unfilled rest, and the order closes. A partly filled order is closed too: place a new one for the rest.
+
+Closing also returns the order's account rent to your agent wallet. Only the one-time bin rent, if you paid it, stays with the pool.
+
+## Fees
+
+| What | Fee |
+| --- | --- |
+| Placing or cancelling an order with nothing filled | 0% |
+| Claiming an order with fills | 1% of the filled part's value, paid in SOL when you claim |
+
+The toast after a claim says what was taken, for example **Order claimed. 1% fee: 0.012 SOL.** Solana network fees apply to every place, cancel and claim. See [Fees](/fee).
+
+## Several agent wallets
+
+Orders belong to the agent wallet that placed them. Pick a Solana agent wallet in the header to see, place and close its orders. See [Agent wallets](/features/agent-wallets).
+
+## Not available
+
+- Limit orders are on Solana DLMM pools only. DAMM v2 pools and the EVM chains do not have them.
+- They are in the app only, not in the [LP Agent MCP](/lp-agent-mcp) or the Open API.

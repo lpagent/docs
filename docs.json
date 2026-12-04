@@ -42,6 +42,7 @@
                   "features/portfolio",
                   "features/manage-positions",
                   "features/take-profit-stop-loss",
+                  "features/limit-orders",
                   "features/claim-sol"
                 ]
               },
@@ -197,6 +198,7 @@
                   "zh/features/portfolio",
                   "zh/features/manage-positions",
                   "zh/features/take-profit-stop-loss",
+                  "zh/features/limit-orders",
                   "zh/features/claim-sol"
                 ]
               },
