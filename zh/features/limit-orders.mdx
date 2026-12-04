@@ -1,0 +1,125 @@
+---
+title: "限价单"
+description: "在 Meteora DLMM 池子里低于现价买入、高于现价卖出（Solana，测试版）"
+---
+
+限价单会在池子里等着，直到价格走到它那里。把价格区间设在现价下面，就能更便宜地买到代币；设在现价上面，就能卖得更高。价格走进你的区间时，池子里的交易者会成交你的单子。
+
+这是 Meteora DLMM 自带的链上限价单。你的代币放在池子的价格 bin 里，LP Agent 从你的 Solana [代理钱包](/zh/features/agent-wallets)下单，所以你不用签名。
+
+<Note>
+  限价单还在测试阶段。在 **Settings** > **General** 里打开 **Beta tester**，就能看到 **Limit Order** 标签页。它出现在支持限价单的 Solana DLMM 池子上。不是每个 DLMM 池子都支持：Meteora 是按池子开启这个功能的。不支持的池子上没有这个标签页。
+</Note>
+
+## 在哪里找到
+
+从 [Pools](/zh/features/pools) 或 [Discover](/zh/features/discover) 打开一个 Solana DLMM 池子。右边的面板有三个标签页：**Create Position**、**Swap** 和 **Limit Order**。
+
+单子从顶栏里选中的 Solana 代理钱包下，没选的话就是你的默认 Solana 代理钱包（**Main Solana**）。想用别的代理钱包，先在顶栏里选它。
+
+## 下单
+
+<Frame>
+  <img src="/images/app/sol-limit-order-buy.png" alt="Limit Order 标签页，JUP/SOL 上的 Buy below" width="380" />
+  <em>JUP/SOL 上的 Buy below：-5% ~ -20% 预设、Spot 形状，0.02 SOL 分布在 23 个价格档上。示例数据（Example data）。</em>
+</Frame>
+
+<Steps>
+  <Step title="选方向">
+    - **Buy below**（低于现价买入）：你付 SOL（或池子里的另一个代币，比如 USDC），代币价格跌进你的区间时买到代币。
+    - **Sell above**（高于现价卖出）：你放入代币，价格涨进你的区间时换成 SOL（或另一个代币）。
+  </Step>
+  <Step title="设价格区间">
+    价格的单位是每个代币值多少另一个代币，比如每个代币多少 SOL。表单会显示现价。
+
+    可以从预设开始，按现价算：
+
+    | Buy below | Sell above |
+    | --- | --- |
+    | -2% 到 -10% | +2% 到 +10% |
+    | -5% 到 -20%（默认） | +5% 到 +20%（默认） |
+    | -10% 到 -30% | +10% 到 +30% |
+
+    预设会跟着价格移动。你也可以自己填 **Min price** 和 **Max price**。**-** 和 **+** 按钮每次把一端移动一个价格档（池子的一个 bin）。
+
+    表单会显示区间覆盖多少个价格档，以及在哪里成交：**Fills between X and Y SOL**。
+  </Step>
+  <Step title="选形状">
+    你的金额怎么分布在区间里：
+
+    - **Spot**：整个区间平均分布。
+    - **Curve**：靠近现价的地方多，所以更多会先成交。
+    - **Bid-Ask**：远端多，所以更多在最好的价格成交。
+
+    **Distribution** 图显示每个价格上放了多少。
+
+    <Frame>
+      <img src="/images/app/sol-limit-order-sell.png" alt="Limit Order 标签页，Sell above 加 Curve 形状" width="380" />
+      <em>Sell above 加 Curve：单子更多放在靠近现价的地方。示例数据（Example data）。</em>
+    </Frame>
+  </Step>
+  <Step title="填金额">
+    买单填要花多少 SOL（或另一个代币），卖单填要卖多少代币。顶栏里的 $ 开关可以让你按美元填。
+  </Step>
+  <Step title="下单">
+    按 **Place order**。单子会出现在 **Open orders** 下面。
+
+    如果你的区间用到了这个池子里还没人用过的价格 bin，Meteora 会收一笔开这些 bin 的一次性租金，**不退还**。App 会先显示金额，比如 **One-time rent: 0.0714 SOL (not refunded)**，你按 **Pay and place** 之后才下单。
+  </Step>
+</Steps>
+
+### 规则
+
+- 买单区间必须在现价**下面**，卖单区间必须在现价**上面**。方向放错的单子会马上成交，所以会被拒绝。
+- 一个单子最多覆盖 **50 个价格档**。表单提示时，把区间缩窄一点。
+- 下单后代理钱包里至少要留 **0.01 SOL** 付手续费。表单算你能花多少时已经扣掉这部分。
+
+## 单子怎么成交
+
+价格走进你的区间时，交易者会一个 bin 一个 bin 地和你的单子成交。单子可以部分成交：那一行会显示 **x% filled** 和目前的 **Avg price**（成交均价）。
+
+- 已经成交的部分就算成交了，价格再走出你的区间也不会变回去。它不像 LP 仓位那样会被换回来。
+- 成交的部分还能分到池子的一部分交易手续费。
+- 单子全部成交后不会自己关闭，会一直留在 **Open orders** 里，等你领取。
+
+## Open orders（未完成的单子）
+
+每个单子显示：
+
+| 字段 | 意思 |
+| --- | --- |
+| **Limit buy** / **Limit sell** | 方向。 |
+| **x% filled** | 成交了多少。 |
+| **Avg price** | 已成交部分的平均价格。 |
+| **Range** | 单子的价格区间。 |
+| **Amount** | 你放进去的金额。 |
+| **Withdrawable** | 现在关掉单子能拿回多少：没成交的部分、成交换到的代币和分到的手续费。 |
+
+列表显示的是顶栏里选中的代理钱包在这个池子里的单子。锁在卖单里的代币，在 **Swap** 标签页的持仓里仍然算你的。
+
+## 取消或领取
+
+一个按钮关闭单子，把里面的东西全部还给你：
+
+- **Cancel**（取消）：还没有任何成交。你的金额全额退回。
+- **Claim**（领取）：部分或全部成交了。你拿到成交买到或卖出得到的代币，加上没成交的剩余部分，单子关闭。部分成交的单子也会一起关闭：剩下的部分要重新下一个单子。
+
+关闭单子还会把单子账户的租金退回你的代理钱包。只有开 bin 的一次性租金（如果你付过）会留在池子里。
+
+## 费用
+
+| 什么 | 费用 |
+| --- | --- |
+| 下单，或者在没有成交时取消 | 0% |
+| 领取有成交的单子 | 成交部分价值的 1%，领取时用 SOL 支付 |
+
+领取后的提示会写明收了多少，比如 **Order claimed. 1% fee: 0.012 SOL.**。每次下单、取消和领取都要付 Solana 网络手续费。详见[费用](/zh/fee)。
+
+## 多个代理钱包
+
+单子属于下单的那个代理钱包。在顶栏里选一个 Solana 代理钱包，就能看、下和关闭它的单子。详见[代理钱包](/zh/features/agent-wallets)。
+
+## 暂不支持
+
+- 限价单只在 Solana DLMM 池子上有。DAMM v2 池子和 EVM 链上没有。
+- 只能在 App 里用，[LP Agent MCP](/zh/lp-agent-mcp) 和 Open API 里没有。
