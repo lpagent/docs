@@ -22,7 +22,7 @@ description: "浏览、筛选和搜索 Solana、Robinhood Chain、BNB Chain 和 
 
 | 列 | 含义 |
 | --- | --- |
-| **Pool** | 交易对、兑换手续费、协议（DLMM、DAMM V2、Uniswap V3、Uniswap V4、PancakeSwap V3、PancakeSwap Infinity）、DLMM 的 bin step、Solana 上的 organic score（有机评分）、地址和快捷链接 |
+| **Pool** | 交易对、池子手续费、协议（DLMM、DAMM V2、Uniswap V3、Uniswap V4、PancakeSwap V3、PancakeSwap Infinity）、DLMM 的 bin step、Solana 上的 organic score（有机评分）、地址和快捷链接 |
 | **Category** | 代币化股票标为 **Stock**（Robinhood Chain） |
 | **Fee/TVL** | 时间窗口内赚到的手续费相对流动性的比值（Solana 上可选 24h、6h、1h 或 5m；EVM 链上是 24h） |
 | **Liquidity** | 池子的总锁仓价值。在 EVM 链上还会显示两种代币的占比和预估 **APR** |
@@ -52,15 +52,19 @@ description: "浏览、筛选和搜索 Solana、Robinhood Chain、BNB Chain 和 
 | **Type** / **Protocol** | All, DLMM, DAMM V2, DLMM Pro | All, Uniswap V3, Uniswap V4 | All, PancakeSwap V3, PancakeSwap Infinity | All, Uniswap V3, Uniswap V4 |
 | **Category** | - | All, Stocks | - | - |
 | **Small pools** | - | **Show pools under $5k**（默认关闭） | **Show pools under $5k**（默认关闭） | **Show pools under $5k**（默认关闭） |
-| **范围**（最小值和最大值） | 市值、流动性、24h 交易量、1h 交易量、24h 手续费、池龄（小时）、基础手续费（%）、Swap fee（%）、bin step、有机评分 | 市值、流动性、24h 交易量、1h 交易量、24h 手续费、池龄（小时）、基础手续费（%）、Swap fee（%） | 同 Robinhood Chain | 同 Robinhood Chain |
+| **范围**（最小值和最大值） | 市值、流动性、24h 交易量、1h 交易量、24h 手续费、池龄（小时）、Pool fee（%）、Token tax（%）、bin step、有机评分 | 市值、流动性、24h 交易量、1h 交易量、24h 手续费、池龄（小时）、Pool fee（%） | 同 Robinhood Chain，另加 Token tax（%） | 同 Robinhood Chain |
 
 和这条链自己的币配对的池子，会列在它的包装代币下面（WETH、WBNB、WHYPE）。
 
 - 金额单位是 USD，可以直接输入 `500k`、`1.5m` 或 `2b`。
 - **Apply**（应用）会应用筛选条件、保存到当前网络，并关上表单。**Clear all** 全部重置。
 - **Copy link** 复制一个带表单里筛选条件的链接，方便你分享这个视图。
-- **Swap fee (%)**（交易费率）是一笔兑换经过这个池子要付的成本：池子的手续费，加上代币自身的税（Solana 代币的转账手续费，BNB Chain 代币的买入或卖出税）。在 Robinhood Chain 上，对于由 hook 设定手续费的 Uniswap V4 池子，取的是过去 24 小时内兑换实际被收取的最高手续费。还不知道手续费的池子不会被隐藏。
-- 在所有网络上，列表一开始都带有 **Swap fee** 不超过 5% 的门槛，让每笔兑换都抽很高比例的池子不挡在前面。它显示为小标签 `Swap fee ≤ 5%`；去掉它或者设成你自己的数值，就能看到这些池子。
+- **Pool fee (%)**（池子手续费）是每笔经过这个池子的兑换要付的费用，扣掉协议的抽成后归池子的 LP。作为 LP，池子手续费越高，你的收入越多；当你自己的兑换经过这个池子时，它也是你的成本。在 Solana 上它是基础手续费加动态手续费。对于由 hook 设定手续费的 Uniswap V4 池子，取的是过去 24 小时内兑换实际被收取的最高手续费。
+- **Token tax (%)**（代币税，Solana、BNB Chain）是带税代币在每次转账、买入或卖出时抽走的部分：Solana 代币的转账手续费，BNB Chain 代币的买入或卖出税。这是亏掉的钱，不是 LP 收入，也从不和池子手续费加在一起。
+- 还不知道手续费或税的池子，最大值不会把它隐藏，最小值会把它排除。
+- 在 Solana 和 BNB Chain 上，列表一开始带有 **Token tax** 不超过 5% 的门槛（小标签 `Token tax ≤ 5%`），这也是 Discover 安全检查判代币不合格的线。
+- 在 Robinhood Chain、BNB Chain 和 Elysium 上，列表一开始还带有 **Pool fee** 不超过 5% 的门槛（小标签 `Pool fee ≤ 5%`）。在这些网络上，跟单会经过池子买入代币，之后再卖回去，所以每笔兑换都抽很高比例的池子，进出两次都会让你付钱。去掉小标签或者设成你自己的数值，就能看到这些池子。
+- **Fee + tax** 小标签来自池子手续费和代币税拆开之前保存的筛选，或者旧链接。它限制的是两者相加的总和。去掉它就能用上面两个筛选。
 - 在 Solana 上，新用户一开始就带有最低流动性、24h 和 1h 交易量（各 $10k）以及有机评分（10）的门槛，免得列表被粉尘池刷屏。选择 **DLMM Pro** 时不带这些初始门槛，因为 DLMM Pro 的池子目前都还很小。
 - 在 Robinhood Chain 和 BNB Chain 上，低于 $5k 的池子默认隐藏，除非你打开 **Small pools**、搜索地址或者自己设最低流动性。在 Elysium 上这个门槛是 $1,000。在这三条链上，显示 TVL 在 $50k 以上、但几乎没有交易量的池子，浏览时也会被排除。
 - Elysium 池子的 TVL 和交易量数据来自 GeckoTerminal。
@@ -72,7 +76,7 @@ description: "浏览、筛选和搜索 Solana、Robinhood Chain、BNB Chain 和 
   <em>Type 和 Age 是手动设的；Solana 的初始门槛是虚线边框</em>
 </Frame>
 
-生效的筛选单独占一行，位于工具栏和表格之间，每项筛选一个小标签：`Type DLMM Pro`、`Liquidity ≥ $20k`、`Age ≤ 24h`、`Swap fee ≤ 5%`。Solana 的初始门槛是虚线边框：它们不是你设的，但同样会隐藏池子。
+生效的筛选单独占一行，位于工具栏和表格之间，每项筛选一个小标签：`Type DLMM Pro`、`Liquidity ≥ $20k`、`Age ≤ 24h`、`Token tax ≤ 5%`。Solana 的初始门槛是虚线边框：它们不是你设的，但同样会隐藏池子。
 
 - **点标签本身**，只修改这一项筛选。范围会打开 **Min** 和 **Max** 两个输入框，每个框都有自己的清除按钮，可以只去掉一端、保留另一端。**Quote Token**、**Type** 和 **Category** 会打开它们的选项。搜索或 **Small pools** 的标签会打开 **Filters** 表单。按 Esc 关闭，什么都不改。
 - **点标签上的叉号**，去掉这一项筛选。
@@ -159,7 +163,7 @@ description: "浏览、筛选和搜索 Solana、Robinhood Chain、BNB Chain 和 
   <em>一个 Meteora DLMM 池子：带你的价格区间和流动性深度的价格图、池子里的仓位，以及 Create Position 面板</em>
 </Frame>
 
-**顶部信息：** 交易对、协议、bin step 和基础手续费，以及实时数据：价格、市值、TVL、24h 交易量、24h 手续费、Fee/TVL 和预估手续费 APR。点交易对可以切换到同一个代币的其他池子。链接图标可以在 Meteora、Uniswap 或 PancakeSwap 上打开池子，在 GMGN 上打开任一代币，在 DexScreener 或区块浏览器上打开池子；在 Solana 上还能在 Bubblemaps 上打开主代币的持有人分布图。
+**顶部信息：** 交易对、协议、bin step 和池子手续费，以及实时数据：价格、市值、TVL、24h 交易量、24h 手续费、Fee/TVL 和预估手续费 APR。点交易对可以切换到同一个代币的其他池子。链接图标可以在 Meteora、Uniswap 或 PancakeSwap 上打开池子，在 GMGN 上打开任一代币，在 DexScreener 或区块浏览器上打开池子；在 Solana 上还能在 Bubblemaps 上打开主代币的持有人分布图。
 
 **上方的标签页：**
 
