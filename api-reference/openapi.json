@@ -2683,7 +2683,7 @@
             "schema": {
               "type": "number"
             },
-            "description": "Minimum token tax in percent: the highest tax either token of the pool takes (a Solana token's transfer fee, a BNB Chain token's buy or sell tax). It is money lost, not LP income, and is never added to the pool fee. Pools whose tax is not known are left out; on networks without tax data (`ROBINHOOD`, `ELYSIUM`) no pool matches."
+            "description": "Minimum token tax in percent: the highest tax either token of the pool takes (a Solana token's transfer fee, a BNB Chain token's buy or sell tax). It is money lost, not LP income, and is never added to the pool fee. Pools whose tax is not known are left out. On `ROBINHOOD` and `ELYSIUM` a Uniswap V4 hook's own swap or withdrawal tax is not in this filter yet, so no pool matches there."
           },
           {
             "in": "query",
