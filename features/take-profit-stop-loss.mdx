@@ -1,9 +1,11 @@
 ---
 title: "Take Profit & Stop Loss"
-description: "Close a position automatically when it is up or down by the percentage you choose"
+description: "Close a position automatically when it is up or down by the percentage you choose, or when a token reaches a market cap"
 ---
 
 Take profit (TP) and stop loss (SL) close a position for you when its PnL reaches your threshold. They work on all four networks (Solana, Robinhood Chain, BNB Chain and Elysium) and keep watching while you are offline.
+
+On Solana you can also close at a token's market cap, for example when it reaches $5M. See [Close at a market cap](#close-at-a-market-cap-solana).
 
 ## Set TP/SL on a position
 
@@ -11,7 +13,7 @@ In your [Portfolio](/features/portfolio), click the **Settings** badge on an ope
 
 | Option | What it does |
 | --- | --- |
-| **TP/SL Currency** | Measure PnL in the chain's coin or in USD: SOL (Solana), ETH (Robinhood Chain), BNB (BNB Chain) or HYPE (Elysium). |
+| **Profit or loss in** | Measure PnL in the chain's coin or in USD: SOL (Solana), ETH (Robinhood Chain), BNB (BNB Chain) or HYPE (Elysium). |
 | **Take Profit** | Close the position when it is up this many percent. |
 | **Stop Loss** | Close the position when it is down this many percent. |
 
@@ -22,6 +24,39 @@ Tick a box to turn that side on, then press **Save Changes**. Untick it to turn 
 </Tip>
 
 TP and SL work on positions in your agent wallets. A position sitting in your sign-in wallet can't use them.
+
+## Close at a market cap (Solana)
+
+On Solana you can also close a position when a token's market cap reaches a dollar amount, for example "take profit when MEME reaches a $5M market cap". It is in the same **Settings** dialog, under **MEME market cap** (your token's symbol).
+
+| Option | What it does |
+| --- | --- |
+| **Now** | The token's market cap right now. |
+| **Take Profit** | Close the position when the market cap reaches this amount. It has to be above now. |
+| **Stop Loss** | Close the position when the market cap falls to this amount. It has to be below now. |
+
+<Frame>
+  <img src="/images/app/sol-mcap-tpsl-settings.png" alt="Position Settings: MEME market cap now $2.41M, take profit at $5M, stop loss at $1.2M, next to a 50% / 20% PnL take profit and stop loss" width="420" />
+</Frame>
+
+Type an amount like `5M` or `5,000,000`, or tap a quick pick: **+25%**, **+50%**, **2x** or **5x** for take profit, **-25%**, **-50%** or **-75%** for stop loss. Tick a box to turn that side on, untick it to turn it off, then press **Save Changes**.
+
+- **Which token.** The pool's token that is not SOL or a stablecoin (USDC, USDT): on a MEME/SOL pool, that is MEME. On a SOL/USDC pool, or a pool of two other tokens, pick the token under **Market cap of**.
+- **How it is measured.** Market cap = the token's market price x its supply. LP Agent reads the supply when you save (the circulating supply, or the total supply when there is no circulating figure) and keeps that number, so the target only moves with the price. Save again to pick up a new supply.
+- **Together with a percent TP/SL.** You can set both. Whichever is reached first closes the position. The position's TP and SL badges show both targets; hover one to read it in full.
+- **How often.** LP Agent checks the market cap about once a minute, so in a fast move the close can land past your target.
+- **When the token has no price.** The targets are not checked while the token has no price, and the dialog tells you. They start again when the price is back.
+- **Per position only.** Auto TP/SL does not add market cap targets.
+
+<Frame>
+  <img src="/images/app/sol-mcap-tpsl-pills.png" alt="TP and SL badges reading 50.0% · $5M and 20.0% · $1.2M, with the take profit tooltip open" width="380" />
+</Frame>
+
+When a market cap target closes a position, the push says what happened, for example: *MEME market cap reached $5.02M, your take profit target was $5M*. Everything else is the same as any TP/SL close: see [What happens when it triggers](#what-happens-when-it-triggers).
+
+<Note>
+  Market cap targets are on Solana only for now. On Robinhood Chain, BNB Chain and Elysium the section shows **Soon**.
+</Note>
 
 ## Give every new position TP/SL: Auto TP/SL
 
