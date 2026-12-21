@@ -13,7 +13,7 @@ description: "仓位涨到或跌到你选的百分比时，或代币市值到达
 
 | 选项 | 作用 |
 | --- | --- |
-| **TP/SL Currency** | 用这条链的币或 USD 来算盈亏：SOL（Solana）、ETH（Robinhood Chain）、BNB（BNB Chain）或 HYPE（Elysium）。 |
+| **Profit or loss in** | 用这条链的币或 USD 来算盈亏：SOL（Solana）、ETH（Robinhood Chain）、BNB（BNB Chain）或 HYPE（Elysium）。 |
 | **Take Profit** | 仓位涨了这么多百分比时平仓。 |
 | **Stop Loss** | 仓位跌了这么多百分比时平仓。 |
 
@@ -27,7 +27,7 @@ TP 和 SL 适用于你所有代理钱包（agent wallet）里的仓位。放在�
 
 ## 按市值平仓（Solana）
 
-在 Solana 上，你还可以在某个代币的市值到达一个美元金额时平仓，比如“BONK 市值到 $5M 时止盈”。它在同一个 **Settings** 窗口里，标题是 **BONK market cap**（显示你的代币符号）。
+在 Solana 上，你还可以在某个代币的市值到达一个美元金额时平仓，比如“MEME 市值到 $5M 时止盈”。它在同一个 **Settings** 窗口里，标题是 **MEME market cap**（显示你的代币符号）。
 
 | 选项 | 作用 |
 | --- | --- |
@@ -35,16 +35,24 @@ TP 和 SL 适用于你所有代理钱包（agent wallet）里的仓位。放在�
 | **Take Profit** | 市值涨到这个金额时平仓。必须高于现在的市值。 |
 | **Stop Loss** | 市值跌到这个金额时平仓。必须低于现在的市值。 |
 
+<Frame>
+  <img src="/images/app/sol-mcap-tpsl-settings.png" alt="Position Settings：MEME 市值现在 $2.41M，止盈 $5M，止损 $1.2M，旁边是按盈亏的 50% / 20% 止盈止损" width="420" />
+</Frame>
+
 输入金额，比如 `5M` 或 `5,000,000`，或者点快捷选项：止盈用 **+25%**、**+50%**、**2x** 或 **5x**，止损用 **-25%**、**-50%** 或 **-75%**。勾选对应的框来开启，取消勾选就关闭，然后按 **Save Changes**。
 
-- **看哪个代币。** 池子里不是 SOL、也不是稳定币（USDC、USDT）的那个代币：BONK/SOL 池就是 BONK。SOL/USDC 池，或者两个都是其他代币的池子，要在 **Market cap of** 里自己选。
+- **看哪个代币。** 池子里不是 SOL、也不是稳定币（USDC、USDT）的那个代币：MEME/SOL 池就是 MEME。SOL/USDC 池，或者两个都是其他代币的池子，要在 **Market cap of** 里自己选。
 - **怎么算。** 市值 = 代币的市场价格 x 供应量。LP Agent 在你保存时读取供应量（流通供应量；没有流通数据时用总供应量），之后一直用这个数字，所以目标只跟着价格走。想更新供应量，再保存一次。
-- **和百分比 TP/SL 一起用。** 两种可以同时设。先到哪个，就按哪个平仓。
+- **和百分比 TP/SL 一起用。** 两种可以同时设。先到哪个，就按哪个平仓。仓位上的 TP 和 SL 标签会同时显示两种目标，把鼠标移上去可以看完整说明。
 - **多久检查一次。** LP Agent 大约每分钟检查一次市值，所以行情很快时，平仓价可能会越过你的目标。
 - **代币没有价格时。** 代币没有价格期间，目标不会被检查，窗口里会提示你。价格恢复后会自动继续检查。
 - **只能按仓位设置。** Auto TP/SL 不会自动加市值目标。
 
-市值目标帮你平仓时，推送会写明发生了什么，例如：*BONK market cap reached $5.02M, your take profit target was $5M*。其他和普通 TP/SL 平仓一样：见下方“触发后会发生什么”。
+<Frame>
+  <img src="/images/app/sol-mcap-tpsl-pills.png" alt="TP 和 SL 标签显示 50.0% · $5M 和 20.0% · $1.2M，止盈说明已展开" width="380" />
+</Frame>
+
+市值目标帮你平仓时，推送会写明发生了什么，例如：*MEME market cap reached $5.02M, your take profit target was $5M*。其他和普通 TP/SL 平仓一样：见下方“触发后会发生什么”。
 
 <Note>
   市值目标目前只支持 Solana。在 Robinhood Chain、BNB Chain 和 Elysium 上，这一栏显示 **Soon**。
