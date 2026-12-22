@@ -207,6 +207,7 @@ It can also go through your worst closed positions together and find what they h
 - **Rebalance** a Meteora DLMM position into a new range, including the sell or buy ladder of quick rebalance
 - **Claim** or **compound** fees
 - **Set TP/SL**, auto compound and auto rebalance on a position, and each agent wallet's defaults (TP/SL, slippage, auto TP/SL, and Keep SOL or Keep ETH). Swap method, position currency and the funding currency are shared by every agent wallet on that chain.
+- **Take profit or stop loss at a market cap** (Solana): name the dollar amount, and the position closes when the token's market cap gets there. Ask "what is the market cap now?" on a position to see the number it is checked against. On a SOL/USDC pool, or a pool of two other tokens, say which token you mean (there the number shows once a target is set). More in [Close at a market cap](/features/take-profit-stop-loss#close-at-a-market-cap-solana).
 - **Pick what funds your copies**: SOL or USDC on Solana, ETH or USDG on Robinhood Chain. With a stable coin, Keep SOL or Keep ETH tops up gas from it. On Solana only copies buy in with USDC; a position you open yourself still pays in SOL. `get_account` shows which coin is set.
 - **Start, change, pause or stop copying** a wallet you choose, on the agent wallet you choose. Several agent wallets can each copy the same leader, each with its own settings. A copy can move to another agent wallet once it has no open copied positions.
 - **Move funds between your agent wallets** (see below)
@@ -268,8 +269,8 @@ It searches these docs to answer how-to questions, at any balance.
   | `compound_fees` | Add a position's fees back into it |
   | `rebalance_position` | Move a position into a new range |
   | `get_rebalance_status` | Progress of a rebalance that runs in the background |
-  | `get_position_settings` | A position's TP/SL and automation |
-  | `update_position_settings` | Set a position's TP/SL and automation |
+  | `get_position_settings` | A position's TP/SL and automation. On Solana, also the token's market cap now |
+  | `update_position_settings` | Set a position's TP/SL (by PnL, or by market cap on Solana) and automation |
   | `update_account_settings` | Change an agent wallet's default settings, the funding currency and Keep SOL / Keep ETH |
   | `list_copies` | The wallets you copy, and on which agent wallet |
   | `get_copy` | Your copy settings for one leader |
@@ -299,6 +300,7 @@ It searches these docs to answer how-to questions, at any balance.
 - "Review my 5 worst positions and tell me what to change."
 - "Make a share card for my best position this week."
 - "Pause my copies and set a 10% stop loss on everything open."
+- "Close my MEME position if its market cap falls to $1.2M, or take profit at $5M."
 - "Fund my Solana copies with USDC, and keep SOL between 0.1 and 0.2."
 - "How much does the Open API cost?"
 
