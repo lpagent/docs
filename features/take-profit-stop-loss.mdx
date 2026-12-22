@@ -31,7 +31,7 @@ On Solana you can also close a position when a token's market cap reaches a doll
 
 | Option | What it does |
 | --- | --- |
-| **Now** | The token's market cap right now. |
+| **Now** | The token's market cap right now. It updates while the dialog is open. |
 | **Take Profit** | Close the position when the market cap reaches this amount. It has to be above now. |
 | **Stop Loss** | Close the position when the market cap falls to this amount. It has to be below now. |
 
@@ -42,9 +42,9 @@ On Solana you can also close a position when a token's market cap reaches a doll
 Type an amount like `5M` or `5,000,000`, or tap a quick pick: **+25%**, **+50%**, **2x** or **5x** for take profit, **-25%**, **-50%** or **-75%** for stop loss. Tick a box to turn that side on, untick it to turn it off, then press **Save Changes**.
 
 - **Which token.** The pool's token that is not SOL or a stablecoin (USDC, USDT): on a MEME/SOL pool, that is MEME. On a SOL/USDC pool, or a pool of two other tokens, pick the token under **Market cap of**.
-- **How it is measured.** Market cap = the token's market price x its supply. LP Agent reads the supply when you save (the circulating supply, or the total supply when there is no circulating figure) and keeps that number, so the target only moves with the price. Save again to pick up a new supply.
+- **How it is measured.** Market cap = the token's price x its supply. On Meteora DLMM and DLMM Pro pools paired with SOL, the price is the pool's own price. On other pools, or when the pool's live price is not available, it is the token's market price. LP Agent reads the supply when you save (the circulating supply, or the total supply when there is no circulating figure) and keeps that number, so the target only moves with the price. Save again to pick up a new supply.
 - **Together with a percent TP/SL.** You can set both. Whichever is reached first closes the position. The position's TP and SL badges show both targets; hover one to read it in full.
-- **How often.** LP Agent checks the market cap about once a minute, so in a fast move the close can land past your target.
+- **How often.** On Meteora DLMM and DLMM Pro pools paired with SOL, LP Agent checks the market cap in real time, as the pool's price moves. On other pools it checks about once a minute. Either way the close still has to go through on-chain, so in a fast move it can land past your target.
 - **When the token has no price.** The targets are not checked while the token has no price, and the dialog tells you. They start again when the price is back.
 - **Per position only.** Auto TP/SL does not add market cap targets.
 
