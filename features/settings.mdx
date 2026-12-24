@@ -97,7 +97,7 @@ These filters apply before any position is opened or copied. A token that fails 
 | **Minimum Market Cap** | $500,000 |
 | **Minimum 24h Volume** | $100,000 |
 | **Minimum Holders** | 100. Set 0 for no floor. |
-| **Minimum Token Age (hours)** | Off. Skips copies of tokens whose first pool opened less than this many hours ago. For example 24 skips tokens younger than a day, 0.5 skips the first 30 minutes. |
+| **Minimum Token Age (hours)** | Off. Skips copies of tokens created less than this many hours ago. Counted from when the token itself was created, not from when its pool opened. For example 24 skips tokens younger than a day, 0.5 skips the first 30 minutes. |
 | **Max Pool Fee** (Robinhood Chain, BNB Chain, Elysium) | 15% for buys and sells. A copy is skipped when the pool charges this much or more each time its token is bought or sold. Each network has its own limit. |
 | **Blacklist** | Tokens you never want to LP or copy. Press **Manage**, paste the token address and press **Add**. Each network has its own list. |
 
