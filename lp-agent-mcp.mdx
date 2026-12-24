@@ -158,15 +158,15 @@ Press **Make token**. The setup for your app shows up with the token already in 
   Treat a token like a password. Anyone who has a Read & trade token can trade from the agent wallets it may use, and move funds between them, until you revoke it. Never paste it into a chat, a screenshot or a shared file.
 </Warning>
 
-You can have up to 10 active tokens and connected apps. Make one token per app or machine, so you can revoke one without touching the others.
+You can have up to 10 active tokens and connected apps. Make one token per app or machine, so you can revoke one without touching the others. To make another, press **New token** next to **Your connections**.
 
 ### Which agent wallets a token can use
 
 - A token or connected app uses **only the agent wallets ticked for it**. Each one is listed on the token in **Access tokens** with its name, chain and full address.
-- **An agent wallet you add later is not added by itself.** To give it to a token or app, press **Edit agents** on it, tick the new agent wallet and press **Save**. The change works on the app's next request.
-- **Tokens and apps from before agent wallets** keep working on your main agent wallet of the chain you sign in with, and nothing else. They show **Main agent only**. Press **Edit agents** to give them more.
+- **An agent wallet you add later is not added by itself.** To give it to a token or app, press **Edit** on it, tick the new agent wallet and press **Save**. The change works on the app's next request.
+- **Tokens and apps from before agent wallets** keep working on your main agent wallet of the chain you sign in with, and nothing else. They show **Main agent only**. Press **Edit** to give them more.
 - **An archived agent wallet** stays on the token, marked **Archived**. The AI can still take money out of it (withdraw, close, claim, rebalance, pause or stop its copies), never put money in.
-- A token whose agent wallets are all gone shows **No agents. It can't read or trade anything.** Press **Edit agents** to pick new ones.
+- A token whose agent wallets are all gone shows **No agents. It can't read or trade anything.** Press **Edit** to pick new ones.
 
 ## What it can do
 
@@ -320,7 +320,7 @@ For pool data in bulk, use the [Open API](/api-key-dashboard/dashboard).
 
 ## Keep track of your tokens
 
-**Settings > Account > Access tokens** shows every token and connected app with its access, expiry and when and from which app it was last used. Open one to see its recent actions. Revoke a token or disconnect an app there and it stops working on its next request.
+**Settings > Account > Access tokens** shows every token and connected app with its access, expiry and when and from which app it was last used. Open one to see its recent actions. Press **Edit** to switch it between **Read & trade** and **Read only** or to change its agent wallets: the change works on its next request, and you do not need to reconnect the app or change the token. Revoke a token or disconnect an app there and it stops working on its next request.
 
 For security and support, LP Agent keeps a log of the requests and tool calls made with each token and connected app: which tool, its inputs, the time and the app.
 
@@ -331,8 +331,8 @@ For security and support, LP Agent keeps a log of the requests and tool calls ma
 | The token is not valid, expired or revoked | Make a new token in Settings and update your AI app. |
 | The sign-in page says it expired or was used | It lasts 10 minutes and works once. Start connecting again from the app. |
 | An app was disconnected | Connect it again from the app. Connecting again replaces the old connection. |
-| It can't look up pools, open, add, rebalance or start a copy | The agent wallets this app may use hold less than 1 SOL together (free balance plus open positions). Deposit to one of them in the app, or give the app another agent wallet with **Edit agents**; those open within a minute or two. |
-| "This access token cannot use that agent" or "This access token may not use ..." | The token or app was not given that agent wallet. In **Settings > Account > Access tokens**, press **Edit agents** on it, tick the agent wallet and press **Save**. |
+| It can't look up pools, open, add, rebalance or start a copy | The agent wallets this app may use hold less than 1 SOL together (free balance plus open positions). Deposit to one of them in the app, or give the app another agent wallet with **Edit**; those open within a minute or two. |
+| "This access token cannot use that agent" or "This access token may not use ..." | The token or app was not given that agent wallet. In **Settings > Account > Access tokens**, press **Edit** on it, tick the agent wallet and press **Save**. |
 | "... is archived: it can only exit" | Archived agent wallets can withdraw, close, claim and rebalance, but take no new money. Use an active agent wallet. |
 | It asks which agent wallet to use | Two agent wallets fit, or the app was not given the default agent wallet of that chain. Say the agent wallet's name, or its full address when two share a name. |
 | "... is not one of the agent wallets this access token may use" | Check the name with "which agent wallets do you have?". The agent wallet may have a different name, or the app was not given it. |
@@ -343,7 +343,7 @@ For security and support, LP Agent keeps a log of the requests and tool calls ma
 | "This quote has expired" or "The price moved since the quote" | Nothing moved. The AI gets a new quote; check the new numbers before you say yes. |
 | "Another move from this agent is still being sent" | Nothing was sent. Wait until the first move lands, then ask again. |
 | "LP Agent could not confirm the move" | It may have gone out. Check both agent wallets in the app before you ask for a new move. |
-| "This access token is read only" | Make a Read & trade token if you want the AI to act. |
+| "This access token is read only" | If you want the AI to act, press **Edit** on it in **Settings > Account > Access tokens**, pick **Read & trade** and press **Save**. |
 | "Limit reached" | Wait the time it says. Ask for a few pools, not every pool. |
 | An action was refused | The same rules as the app apply. Read the reason the AI gives, or try it in the app. |
 
