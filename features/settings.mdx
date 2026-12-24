@@ -26,7 +26,7 @@ Set per agent wallet:
 
 - **Slippage**
 - **Auto TP/SL** and its default **Take Profit** and **Stop Loss**
-- The token filters: **Jupiter Organic Score**, **Minimum Market Cap**, **Minimum 24h Volume** and **Minimum Holders**
+- The token filters: **Jupiter Organic Score**, **Minimum Market Cap**, **Minimum 24h Volume**, **Minimum Holders** and **Minimum Token Age**
 - **Keep SOL**, **Keep ETH**, **Keep BNB** or **Keep HYPE**
 
 Shared by every agent wallet on the chain: everything else, for example **Base Token**, the TP/SL **Currency**, **Method**, **Max Pool Fee** and **Blacklist**.
@@ -97,6 +97,7 @@ These filters apply before any position is opened or copied. A token that fails 
 | **Minimum Market Cap** | $500,000 |
 | **Minimum 24h Volume** | $100,000 |
 | **Minimum Holders** | 100. Set 0 for no floor. |
+| **Minimum Token Age (hours)** | Off. Skips copies of tokens whose first pool opened less than this many hours ago. For example 24 skips tokens younger than a day, 0.5 skips the first 30 minutes. |
 | **Max Pool Fee** (Robinhood Chain, BNB Chain, Elysium) | 15% for buys and sells. A copy is skipped when the pool charges this much or more each time its token is bought or sold. Each network has its own limit. |
 | **Blacklist** | Tokens you never want to LP or copy. Press **Manage**, paste the token address and press **Add**. Each network has its own list. |
 
